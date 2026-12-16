@@ -1,0 +1,117 @@
+.tarjeta {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2.5rem;
+  width: 100%;
+  min-height: clamp(220px, 26vw, 300px);
+  padding: 1.5rem;
+  text-align: left;
+  border-radius: var(--radio-suave);
+  background: linear-gradient(160deg, var(--tema-superficie-elevada), var(--tema-superficie) 60%);
+  overflow: hidden;
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+
+/* Borde metálico */
+.tarjeta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--metal-borde);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.6;
+  transition: opacity var(--duracion-media);
+  pointer-events: none;
+}
+
+/* Brillo de acento que sube desde abajo */
+.tarjeta::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% -60%;
+  height: 100%;
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--tema-acento-tenue), transparent);
+  opacity: 0;
+  transform: translateY(20%);
+  transition:
+    opacity var(--duracion-media) var(--curva-salida),
+    transform var(--duracion-media) var(--curva-salida);
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+}
+
+.tarjeta:hover::before {
+  opacity: 1;
+}
+
+.tarjeta:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cabecera,
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--tema-linea);
+  font-size: 0.72rem;
+  color: var(--tema-texto-secundario);
+}
+
+.titulo {
+  align-self: end;
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.pie {
+  font-size: 0.85rem;
+  color: var(--tema-texto-secundario);
+}
+
+.anio {
+  margin-left: auto;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+}
+
+.flecha {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--tema-linea);
+  color: var(--tema-texto);
+  transition:
+    background-color var(--duracion-media) var(--curva-salida),
+    color var(--duracion-media) var(--curva-salida),
+    transform var(--duracion-media) var(--curva-salida);
+}
+
+.tarjeta:hover .flecha {
+  background: var(--tema-acento);
+  color: var(--tema-fondo);
+  transform: rotate(45deg);
+}

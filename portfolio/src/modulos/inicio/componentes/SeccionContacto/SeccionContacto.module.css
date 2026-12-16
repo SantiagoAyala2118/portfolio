@@ -1,0 +1,64 @@
+.seccion {
+  position: relative;
+  padding-block: var(--espacio-seccion);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Arco metálico de fondo, muy tenue */
+.seccion::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -60%;
+  z-index: -1;
+  width: min(1400px, 140vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 0;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in oklab, var(--tema-metal-claro) 7%, transparent),
+    var(--tema-acento-tenue) 55%,
+    transparent
+  );
+  /* Funde el borde superior para que el halo no corte en seco */
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+
+.interior {
+  display: grid;
+  justify-items: center;
+  gap: 2rem;
+  text-align: center;
+}
+
+.indice {
+  color: var(--tema-acento);
+}
+
+.titulo {
+  display: grid;
+  font-size: var(--texto-gigante);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.pregunta {
+  font-weight: 200;
+}
+
+.invitacion {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.accion {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+}
+
+.texto {
+  color: var(--tema-texto-secundario);
+}

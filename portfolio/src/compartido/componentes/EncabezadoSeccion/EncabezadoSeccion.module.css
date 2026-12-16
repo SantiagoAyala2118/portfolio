@@ -1,0 +1,30 @@
+.encabezado {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.indice {
+  color: var(--tema-acento);
+}
+
+.descripcion {
+  max-width: 34ch;
+  color: var(--tema-texto-secundario);
+  font-size: 0.95rem;
+}
+
+.titulo {
+  font-size: var(--texto-titulo);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}

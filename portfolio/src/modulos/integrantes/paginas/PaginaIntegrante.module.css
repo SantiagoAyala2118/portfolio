@@ -1,0 +1,27 @@
+.pagina {
+  padding-top: calc(var(--altura-encabezado) + 1.5rem);
+}
+
+.barra {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--tema-linea);
+}
+
+.volver {
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tema-texto-secundario);
+  transition:
+    color var(--duracion-rapida),
+    transform var(--duracion-media) var(--curva-salida);
+}
+
+.volver:hover {
+  color: var(--tema-acento);
+  transform: translateX(-4px);
+}

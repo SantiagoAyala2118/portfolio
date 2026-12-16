@@ -1,0 +1,17 @@
+.texto {
+  display: block;
+}
+
+.mascara {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  /* Holgura para que los descendentes (g, p, y) no queden recortados */
+  padding-block: 0.06em 0.12em;
+  margin-block: -0.06em -0.12em;
+}
+
+.palabra {
+  display: inline-block;
+  will-change: transform;
+}

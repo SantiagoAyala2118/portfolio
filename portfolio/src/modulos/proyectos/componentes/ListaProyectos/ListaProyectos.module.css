@@ -1,0 +1,9 @@
+.seccion {
+  padding-block: var(--espacio-seccion);
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(0.85rem, 1.6vw, 1.25rem);
+}

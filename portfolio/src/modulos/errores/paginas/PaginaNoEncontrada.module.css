@@ -1,0 +1,20 @@
+.pagina {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 1.75rem;
+  padding-block: calc(var(--altura-encabezado) + 2rem) 4rem;
+}
+
+.titulo {
+  font-size: var(--texto-titulo);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+.texto {
+  max-width: 44ch;
+  color: var(--tema-texto-secundario);
+}

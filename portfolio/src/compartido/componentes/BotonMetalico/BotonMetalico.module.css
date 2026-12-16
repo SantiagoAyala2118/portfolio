@@ -1,0 +1,94 @@
+.boton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    transform var(--duracion-rapida) var(--curva-salida),
+    color var(--duracion-rapida) var(--curva-salida);
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.solido {
+  color: var(--paleta-negro);
+  background: var(--metal-gradiente);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 10px 30px -12px var(--tema-acento-tenue);
+  transition:
+    transform var(--duracion-rapida) var(--curva-salida),
+    background-position 1s var(--curva-salida);
+}
+
+.solido:hover {
+  background-position: 100% 50%;
+}
+
+.contorno {
+  color: var(--tema-texto);
+  background: transparent;
+}
+
+/* Borde metálico de 1px mediante máscara (sin imágenes extra) */
+.contorno::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--metal-borde);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.contorno:hover {
+  color: var(--tema-fondo);
+}
+
+/* Barrido de relleno al pasar el cursor (solo variante contorno) */
+.brillo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--metal-gradiente);
+  transform: translateY(101%);
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+
+.solido .brillo {
+  display: none;
+}
+
+.contorno:hover .brillo {
+  transform: translateY(0);
+}
+
+.texto {
+  position: relative;
+}
+
+.icono {
+  display: inline-flex;
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+
+.boton:hover .icono {
+  transform: translateX(4px);
+}

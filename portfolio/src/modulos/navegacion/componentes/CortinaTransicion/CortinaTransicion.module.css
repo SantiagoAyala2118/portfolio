@@ -1,0 +1,44 @@
+.cortina {
+  position: fixed;
+  inset: 0;
+  z-index: var(--capa-cortina);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+}
+
+.cortina:not([data-fase='inactiva']) {
+  pointer-events: all;
+  cursor: progress;
+}
+
+.panel {
+  display: block;
+  height: 100%;
+  /* Solapamiento de 1px para que no se vean costuras entre paneles */
+  margin-inline: -0.5px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 40%),
+    linear-gradient(
+      90deg,
+      var(--paleta-pizarra) 0%,
+      var(--paleta-plata) 38%,
+      #d9dcdf 50%,
+      var(--paleta-grafito) 72%,
+      var(--paleta-acero) 100%
+    );
+  will-change: transform;
+}
+
+.marca {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.4rem);
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--paleta-negro);
+  mix-blend-mode: multiply;
+}

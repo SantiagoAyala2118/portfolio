@@ -1,0 +1,92 @@
+.navegacion {
+  border-top: 1px solid var(--tema-linea);
+}
+
+.siguiente {
+  position: relative;
+  display: block;
+  padding-block: clamp(3rem, 8vw, 6rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.siguiente > :global(.contenedor) {
+  display: grid;
+  gap: 1rem;
+}
+
+/* Barrido con el color del próximo integrante: anticipa su tema */
+.relleno {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--color-integrante) 16%, transparent),
+    color-mix(in oklab, var(--color-integrante) 4%, transparent)
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s var(--curva-salida);
+}
+
+.siguiente:hover .relleno,
+.siguiente:focus-visible .relleno {
+  transform: scaleX(1);
+}
+
+.nombre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  font-size: var(--texto-titulo);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.flecha {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(3.5rem, 7vw, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--tema-linea);
+  transition:
+    background-color var(--duracion-media) var(--curva-salida),
+    color var(--duracion-media) var(--curva-salida),
+    transform var(--duracion-media) var(--curva-salida);
+}
+
+.siguiente:hover .flecha {
+  background: var(--color-integrante);
+  color: var(--paleta-negro);
+  transform: translateX(6px);
+}
+
+.siguiente:hover :global(.texto-metalico) {
+  background-position: 100% 50%;
+}
+
+.secundaria {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--tema-linea);
+}
+
+.anterior {
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tema-texto-secundario);
+  transition: color var(--duracion-rapida);
+}
+
+.anterior:hover {
+  color: var(--color-integrante, var(--tema-acento));
+}

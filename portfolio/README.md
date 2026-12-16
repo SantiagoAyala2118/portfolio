@@ -1,75 +1,222 @@
-# React + TypeScript + Vite
+# Portfolio del equipo (Cuatro Estudio)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Portfolio colectivo de un equipo freelance de cuatro integrantes. Tiene una página de inicio con el equipo y los servicios, y un perfil por integrante. Al entrar a un perfil, la paleta del sitio cambia levemente al color de esa persona. La estética es plateada y metálica, con animaciones ágiles y poco ruido visual.
 
-Currently, two official plugins are available:
+> El nombre "Cuatro Estudio", el correo y las redes son **provisorios**. Ver [`DUDAS.md`](./DUDAS.md).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Inicio rápido
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd portfolio
+npm install
+npm run dev        # servidor de desarrollo en http://localhost:5173
+npm run build      # typecheck (tsc -b) + build de producción en dist/
+npm run preview    # sirve dist/ para probar el build
+npm run lint       # ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Requisitos: Node 20 o superior (probado con Node 24).
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 1. Qué hay en el sitio
+
+| Ruta | Página | Qué muestra |
+|------|--------|-------------|
+| `/` | Inicio | Portada editorial, galería diagonal del equipo, cinta animada, servicios y contacto |
+| `/equipo/:slug` | Perfil | Nombre, rol, datos, retrato con paralaje, proyectos y enlace al siguiente integrante |
+| `*` | 404 | Mensaje de página inexistente y vuelta al inicio |
+
+| Integrante | Slug | Tema | Acento |
+|------------|------|------|--------|
+| Santiago Ayala | `santiago-ayala` | `grafito` (negro) | `#d4d7dc` |
+| Máximo Colman | `maximo-colman` | `celeste` | `#8ed1f2` |
+| Ramiro Pereyra | `ramiro-pereyra` | `azul` | `#6e91ff` |
+| Lucas Zigaran | `lucas-zigaran` | `morado` | `#aa8dfa` |
+
+El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.
+
+**Proyectos:** cada integrante tiene tres botones de proyecto. Por ahora, todos abren un modal que explica que los proyectos están deshabilitados.
+
+---
+
+## 2. Arquitectura: monolito modular
+
+Es una sola aplicación desplegable, organizada en **módulos por dominio**. Cada módulo expone su API pública en un `index.ts`, y los demás módulos importan solo desde ahí.
 
 ```
+src/
+├── app/                  Composición: enrutador, proveedores y rutas (lazy)
+├── nucleo/               Infraestructura transversal, sin conocer el dominio
+│   └── desplazamiento/   Scroll suave (fachada sobre Lenis)
+├── compartido/           Piezas reutilizables y agnósticas del negocio
+│   ├── animaciones/      Lenguaje de movimiento (curvas, duraciones, variantes)
+│   ├── componentes/      Modal, BotonMetalico, TextoRevelado, Revelar, CintaInfinita…
+│   ├── configuracion/    Datos institucionales del estudio
+│   ├── hooks/            useTituloDocumento, useTeclaEscape, useDestelloPuntero
+│   └── utilidades/       unirClases, formato, foco
+├── modulos/
+│   ├── tema/             Temas, fábrica de variables CSS y contexto
+│   ├── navegacion/       Rutas, cortina de transición, encabezado, pie y layout
+│   ├── integrantes/      Dominio, repositorio, galería y página de perfil
+│   ├── proyectos/        Tarjetas, lista y aviso de proyecto deshabilitado
+│   ├── inicio/           Secciones y contenido de la página de inicio
+│   └── errores/          Página 404
+├── estilos/              tokens.css (variables y @property) y base.css
+└── integrantes/          Fotos originales (PNG), convertidas a WebP al compilar
+```
+
+### Regla de dependencias
+
+```
+app  →  modulos  →  compartido  →  nucleo
+```
+
+- Una capa solo importa de las capas que están a su derecha. `nucleo` no importa nada del proyecto.
+- Un módulo usa otro **solo a través de su `index.ts`**. Por ejemplo, `integrantes` importa de `../../navegacion`, nunca de un archivo interno de ese módulo.
+- Las páginas se importan por ruta directa desde `app/RutasAplicacion.tsx` y no desde los barrels. Así no rompen el *code splitting*.
+
+### Estructura interna de un módulo
+
+| Carpeta | Contenido |
+|---------|-----------|
+| `dominio/` | Tipos y reglas puras, sin React |
+| `datos/` | Fuentes de datos y repositorios |
+| `contexto/` | `createContext` (`.ts`) y su proveedor (`.tsx`), en archivos separados |
+| `hooks/` | API de consumo del módulo |
+| `componentes/` | Una carpeta por componente: `Componente.tsx` y `Componente.module.css` |
+| `paginas/` | Componentes contenedores conectados a la ruta |
+
+---
+
+## 3. Patrones de diseño aplicados
+
+| Patrón | Dónde | Para qué |
+|--------|-------|----------|
+| **Repositorio** | `integrantes/datos/repositorioIntegrantes.ts` | La UI depende de la interfaz `RepositorioIntegrantes`. Pasar a una API o CMS implica cambiar una sola línea. |
+| **Fábrica** | `crearVariablesTema`, `crearTransicion`, `crearVariantesContenedor`, `crearRepositorioEnMemoria`, `crearProyectosPendientes` | Construye objetos consistentes sin duplicar la configuración. |
+| **Proveedor (Context)** | `ProveedorTema`, `ProveedorDesplazamiento`, `ProveedorTransicion` | Comparte estado transversal sin pasar props a través de muchos niveles. |
+| **Fachada** | `nucleo/desplazamiento` | Expone `irA / detener / reanudar` y oculta Lenis. |
+| **Contenedor / Presentación** | `paginas/*` y `GaleriaEquipo` / `ListaProyectos` (contenedores) frente a `ColumnaIntegrante`, `TarjetaProyecto` y `PerfilIntegrante` (presentación) | Los datos y las decisiones quedan separados del render. |
+| **Máquina de estados** | `ProveedorTransicion` (`inactiva → cubriendo → navegando → descubriendo`) | Hace predecible la transición de página. |
+| **Layout** | `navegacion/componentes/DisenoBase.tsx` | Mantiene una estructura común en todas las páginas. |
+| **Polimorfismo por props** | `BotonMetalico` (`<a>` si recibe `href`, `<button>` si no) | Comparte apariencia y respeta la semántica del elemento. |
+| **Observador** | `useDireccionDesplazamiento`, `useDestelloPuntero` | Escucha eventos del navegador y limita el trabajo a un cálculo por cuadro. |
+
+## 4. SOLID en la práctica
+
+| Principio | Cómo se aplica |
+|-----------|----------------|
+| **S**: responsabilidad única | Cada archivo hace una sola cosa. Por ejemplo, `Modal` solo resuelve el diálogo y `AvisoProyectoDeshabilitado` solo define el texto. |
+| **O**: abierto/cerrado | Para agregar un integrante o un tema se agregan **datos**, sin modificar componentes. |
+| **L**: sustitución | Cualquier implementación de `RepositorioIntegrantes` puede reemplazar a la de memoria. |
+| **I**: segregación de interfaces | La transición usa **dos contextos**: acciones (estables) y estado de la cortina. Los enlaces no se re-renderizan cuando cambia la fase. |
+| **D**: inversión de dependencias | Los hooks y las páginas dependen de la interfaz del repositorio y de la fachada de scroll, no de Lenis ni de los datos concretos. |
+
+## 5. Manejo del contexto
+
+| Contexto | Valor | Quién lo consume | Re-renders |
+|----------|-------|------------------|------------|
+| `ContextoTema` | `idTemaActivo`, `aplicarTema` | Páginas, mediante `useTemaDePagina(id)` | Solo cuando cambia el tema |
+| `ContextoDesplazamiento` | `irA`, `detener`, `reanudar` | Modal, encabezado, pie y restaurador | Nunca: el valor es estable y lee una `ref` |
+| `ContextoAccionesTransicion` | `navegarA` | Enlaces y botones | Prácticamente nunca |
+| `ContextoEstadoCortina` | `fase`, avisos de fin | Solo la cortina | En cada fase, sin afectar a los enlaces |
+
+El estado local queda local. Por ejemplo, el proyecto seleccionado vive en `ListaProyectos` porque nadie más necesita saberlo.
+
+---
+
+## 6. Sistemas clave
+
+### Temas por integrante
+
+1. Cada página declara su tema con `useTemaDePagina('azul')`.
+2. `ProveedorTema` escribe las variables `--tema-*` en `<html>`.
+3. `estilos/tokens.css` registra esas variables con `@property` (`syntax: '<color>'`). Así **el navegador interpola el color** en 0,9 s sin trabajo de JavaScript por cuadro.
+4. El brillo metálico (`--metal-gradiente`) se calcula a partir del tema activo. Por eso el "plateado" toma un matiz leve de cada integrante.
+
+### Transición entre páginas (misma pestaña)
+
+`EnlaceTransicion` es un `<a href>` real. Con un clic simple, cuatro paneles metálicos (uno por integrante) cubren la pantalla, se navega con React Router y la cortina se retira **recién cuando la nueva ubicación ya existe**. Ctrl/Cmd + clic sigue abriendo una pestaña nueva.
+
+### Movimiento
+
+Las curvas, duraciones y variantes están centralizadas en `compartido/animaciones/configuracion.ts`, con espejo en `tokens.css`. Para que el sitio sea más rápido o más lento, se ajustan esos dos archivos. El scroll suave (Lenis) usa `lerp: 0.13`, un poco más ágil que el valor por defecto.
+
+---
+
+## 7. Rendimiento
+
+| Técnica | Resultado |
+|---------|-----------|
+| `vite-imagetools` convierte las fotos a WebP de 1000 px al compilar | ~1,8 MB a **~25 KB** por foto. Los PNG originales no se tocan. |
+| *Code splitting* del perfil y del 404, con precarga en reposo (`requestIdleCallback`) | La home carga menos y el clic al perfil responde enseguida |
+| `LazyMotion` + `domAnimation` + `m.*` (modo `strict`) | Solo se incluyen las funciones de animación que se usan |
+| Marquesina, hovers, rodillos y cambio de tema en **CSS puro** | Cero JavaScript por cuadro |
+| Scroll y puntero con `requestAnimationFrame` y variables CSS | Sin re-renders de React mientras se desplaza la página |
+| Fuente variable self-hosted (`@fontsource-variable/outfit`) | Una sola fuente para todos los pesos, sin peticiones a terceros |
+
+Bundle principal: ~134 KB gzip. Casi todo el peso corresponde a React DOM, React Router y Motion. El código propio pesa unos 63 KB sin minificar.
+
+## 8. Accesibilidad
+
+- Respeta `prefers-reduced-motion`: `MotionConfig reducedMotion="user"`, Lenis, la cortina se omite y las animaciones CSS se desactivan.
+- El modal tiene `role="dialog"`, `aria-modal`, foco atrapado, cierre con Escape y devolución del foco al cerrar.
+- `TextoRevelado` incluye una copia legible para lectores de pantalla y oculta las palabras animadas.
+- Hay estados `:focus-visible` en todos los elementos interactivos.
+
+---
+
+## 9. Guías rápidas
+
+### Agregar un integrante
+
+1. Copiar su foto en `src/integrantes/`.
+2. Si necesita un color nuevo, agregar el tema en `modulos/tema/dominio/temas.ts`, sumar su id al tipo `IdTema` y registrar las mismas variables en `tokens.css` (solo si se suma un rol nuevo).
+3. Agregar el integrante en `modulos/integrantes/datos/integrantesDatos.ts`.
+
+No hace falta tocar ningún componente.
+
+### Habilitar los proyectos reales
+
+1. Completar los proyectos de cada integrante en `integrantesDatos.ts` y marcarlos con `habilitado: true`.
+2. Decidir qué hace el clic en `ListaProyectos` (página de detalle, enlace externo, etc.). Hoy siempre muestra el aviso.
+
+### Cambiar textos
+
+| Qué | Dónde |
+|-----|-------|
+| Nombre del estudio, correo y redes | `compartido/configuracion/datosEstudio.ts` |
+| Textos de inicio | `modulos/inicio/datos/contenidoInicio.ts` |
+| Rol y descripción de cada integrante | `modulos/integrantes/datos/integrantesDatos.ts` |
+
+## 10. Convenciones
+
+- Variables, funciones y archivos en **español** y **camelCase**: `navegarA`, `crearVariablesTema`, `useTemaDePagina`.
+- Componentes en PascalCase, porque React lo exige: `ColumnaIntegrante`.
+- Los hooks mantienen el prefijo `use`, que exige React (`useIntegrantes`).
+- Clases de CSS Modules en camelCase: `estilos.columnaActiva`.
+- Las utilidades globales de CSS (`texto-metalico`, `etiqueta-meta`, `contenedor`) usan kebab-case.
+
+## 11. Despliegue
+
+Es una SPA con `BrowserRouter`: el servidor debe responder con `index.html` en cualquier ruta.
+
+| Plataforma | Configuración |
+|------------|---------------|
+| Vercel | `vercel.json` con `{"rewrites":[{"source":"/(.*)","destination":"/"}]}` |
+| Netlify | `public/_redirects` con `/* /index.html 200` |
+
+Estos archivos todavía no están incluidos porque falta definir la plataforma (ver `DUDAS.md`).
+
+## 12. Grafo de módulos
+
+El grafo de conexiones entre módulos se generó con **graphify** y está en `graphify-out/` en la raíz del repositorio.
+
+## Checklist de verificación
+
+- [x] `npm run lint` sin errores
+- [x] `npm run build` (incluye `tsc -b` en modo `strict`) sin errores
+- [x] Navegación inicio → perfil → siguiente perfil → `/#equipo` probada en el navegador
+- [x] Modal de proyectos: abre, atrapa el foco, bloquea el scroll y cierra con Escape
+- [x] Diseño responsive probado en 1440 px y 375 px

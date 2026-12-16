@@ -1,0 +1,95 @@
+/*
+ * Tokens de diseño.
+ *
+ * Las variables `--tema-*` se registran con @property para que el navegador
+ * pueda INTERPOLARLAS: así el cambio de tema entre integrantes es una
+ * transición de color real, sin JavaScript por cuadro.
+ * Los nombres deben coincidir con `modulos/tema/dominio/crearVariablesTema.ts`.
+ */
+@property --tema-fondo { syntax: '<color>'; inherits: true; initial-value: #100f11; }
+@property --tema-superficie { syntax: '<color>'; inherits: true; initial-value: #191b20; }
+@property --tema-superficie-elevada { syntax: '<color>'; inherits: true; initial-value: #2e333a; }
+@property --tema-linea { syntax: '<color>'; inherits: true; initial-value: rgba(154, 157, 161, 0.18); }
+@property --tema-acento { syntax: '<color>'; inherits: true; initial-value: #fc946d; }
+@property --tema-acento-tenue { syntax: '<color>'; inherits: true; initial-value: rgba(252, 148, 109, 0.14); }
+@property --tema-texto { syntax: '<color>'; inherits: true; initial-value: #e9eaec; }
+@property --tema-texto-secundario { syntax: '<color>'; inherits: true; initial-value: #9a9da1; }
+@property --tema-metal-claro { syntax: '<color>'; inherits: true; initial-value: #eef0f2; }
+@property --tema-metal-oscuro { syntax: '<color>'; inherits: true; initial-value: #60666d; }
+
+:root {
+  /* Paleta de referencia (constantes, no cambian con el tema) */
+  --paleta-coral: #fc946d;
+  --paleta-negro: #100f11;
+  --paleta-carbon: #191b20;
+  --paleta-pizarra: #2e333a;
+  --paleta-acero: #3d434a;
+  --paleta-grafito: #60666d;
+  --paleta-plata: #9a9da1;
+
+  /* Metal: derivado del tema activo para que el brillo herede su matiz */
+  --metal-medio: color-mix(in oklab, var(--tema-metal-claro) 55%, var(--tema-metal-oscuro));
+  --metal-gradiente: linear-gradient(
+    100deg,
+    var(--tema-metal-oscuro) 0%,
+    var(--tema-metal-claro) 22%,
+    var(--metal-medio) 40%,
+    var(--tema-metal-claro) 54%,
+    var(--tema-metal-oscuro) 76%,
+    var(--metal-medio) 100%
+  );
+  --metal-borde: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--tema-metal-claro) 55%, transparent),
+    color-mix(in oklab, var(--tema-metal-oscuro) 25%, transparent) 45%,
+    color-mix(in oklab, var(--tema-metal-claro) 35%, transparent)
+  );
+
+  /* Tipografía */
+  --fuente-principal: 'Outfit Variable', system-ui, 'Segoe UI', sans-serif;
+  --fuente-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, monospace;
+  --texto-meta: 0.72rem;
+  --texto-cuerpo: clamp(0.98rem, 0.94rem + 0.2vw, 1.08rem);
+  --texto-titulo: clamp(2.4rem, 1.4rem + 4.2vw, 5.4rem);
+  --texto-gigante: clamp(2.4rem, 0.6rem + 7.4vw, 7.6rem);
+
+  /* Espaciado y estructura */
+  --margen-lateral: clamp(1.25rem, 4vw, 3.5rem);
+  --ancho-maximo: 1440px;
+  --espacio-seccion: clamp(5rem, 12vw, 10rem);
+  --radio-suave: 14px;
+  --altura-encabezado: 72px;
+
+  /* Movimiento (espejo de compartido/animaciones/configuracion.ts) */
+  --curva-salida: cubic-bezier(0.22, 1, 0.36, 1);
+  --curva-entrada-salida: cubic-bezier(0.65, 0, 0.35, 1);
+  --duracion-rapida: 0.3s;
+  --duracion-media: 0.55s;
+  --duracion-tema: 0.9s;
+
+  /* Capas */
+  --capa-grano: 90;
+  --capa-encabezado: 100;
+  --capa-modal: 200;
+  --capa-cortina: 300;
+
+  transition:
+    --tema-fondo var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-superficie var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-superficie-elevada var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-linea var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-acento var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-acento-tenue var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-texto var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-texto-secundario var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-metal-claro var(--duracion-tema) var(--curva-entrada-salida),
+    --tema-metal-oscuro var(--duracion-tema) var(--curva-entrada-salida);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duracion-rapida: 0.01s;
+    --duracion-media: 0.01s;
+    --duracion-tema: 0.01s;
+  }
+}

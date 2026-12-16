@@ -1,0 +1,12 @@
+.linea {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--tema-linea);
+  transform-origin: left center;
+}
+
+.acentuada {
+  height: 2px;
+  background: var(--tema-acento);
+}
