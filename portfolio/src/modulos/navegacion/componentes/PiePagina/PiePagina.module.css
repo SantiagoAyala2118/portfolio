@@ -11,25 +11,6 @@
   padding-top: 2rem;
 }
 
-.redes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
-.red {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.88rem;
-  color: var(--tema-texto-secundario);
-  transition: color var(--duracion-rapida);
-}
-
-.red:hover {
-  color: var(--tema-acento);
-}
-
 .arriba {
   transition: color var(--duracion-rapida);
 }

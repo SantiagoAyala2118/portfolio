@@ -34,6 +34,11 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoSanti,
     encuadreFoto: '50% 30%',
     idTema: 'grafito',
+    redes: [
+      { tipo: 'github', url: 'https://github.com/SantiagoAyala2118' },
+      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/santiagoayala-dev/' },
+      { tipo: 'instagram', url: 'https://www.instagram.com/ssanti21_/' },
+    ],
     proyectos: crearProyectosPendientes('santiago'),
   },
   {
@@ -49,6 +54,11 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoMaximo,
     encuadreFoto: '50% 25%',
     idTema: 'celeste',
+    redes: [
+      { tipo: 'github', url: 'https://github.com/MaxiColmena' },
+      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/m%C3%A1ximo-colman-5214a9390/' },
+      { tipo: 'instagram', url: 'https://www.instagram.com/maxi_colmena/' },
+    ],
     proyectos: crearProyectosPendientes('maximo'),
   },
   {
@@ -64,6 +74,11 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoRamiro,
     encuadreFoto: '50% 20%',
     idTema: 'azul',
+    redes: [
+      { tipo: 'github', url: 'https://github.com/ramirorn' },
+      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/ramiro-roman-179702320/' },
+      { tipo: 'instagram', url: 'https://www.instagram.com/ramiro.rroman/' },
+    ],
     proyectos: crearProyectosPendientes('ramiro'),
   },
   {
@@ -79,6 +94,11 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoLucas,
     encuadreFoto: '50% 30%',
     idTema: 'morado',
+    redes: [
+      { tipo: 'github', url: 'https://github.com/Simetriq' },
+      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/lucas-natanael-zigaran-595b44321/' },
+      { tipo: 'instagram', url: 'https://www.instagram.com/luca.sz9946/' },
+    ],
     proyectos: crearProyectosPendientes('lucas'),
   },
 ]

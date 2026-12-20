@@ -1,6 +1,13 @@
 import type { Proyecto } from '../../proyectos'
 import type { IdTema } from '../../tema'
 
+export type TipoRedSocial = 'github' | 'linkedin' | 'instagram'
+
+export interface RedSocial {
+  tipo: TipoRedSocial
+  url: string
+}
+
 export interface Integrante {
   slug: string
   nombre: string
@@ -14,6 +21,8 @@ export interface Integrante {
   /** Encuadre de la foto (`object-position`) para que la cara quede centrada. */
   encuadreFoto: string
   idTema: IdTema
+  /** Perfiles públicos, en el orden en que se muestran. */
+  redes: RedSocial[]
   proyectos: Proyecto[]
 }
 

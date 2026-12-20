@@ -1,0 +1,46 @@
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.red {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  color: var(--tema-texto-secundario);
+  transition:
+    color var(--duracion-rapida),
+    transform var(--duracion-media) var(--curva-salida);
+}
+
+/* Borde metálico fino, igual que el resto de los controles */
+.red::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--metal-borde);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0.55;
+  transition: opacity var(--duracion-rapida);
+  pointer-events: none;
+}
+
+.red:hover {
+  color: var(--tema-acento);
+  transform: translateY(-2px);
+}
+
+.red:hover::before {
+  opacity: 1;
+}

@@ -6,6 +6,7 @@ import {
   TextoRevelado,
 } from '../../../../compartido'
 import type { Integrante } from '../../dominio/tipos'
+import { RedesIntegrante } from '../RedesIntegrante/RedesIntegrante'
 import estilos from './PerfilIntegrante.module.css'
 
 interface PropiedadesPerfilIntegrante {
@@ -49,6 +50,10 @@ export function PerfilIntegrante({ integrante }: PropiedadesPerfilIntegrante) {
               </div>
             ))}
           </dl>
+        </Revelar>
+
+        <Revelar retraso={0.6}>
+          <RedesIntegrante redes={integrante.redes} nombreCompleto={`${nombre} ${apellido}`} />
         </Revelar>
       </div>
 

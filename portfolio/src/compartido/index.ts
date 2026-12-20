@@ -10,7 +10,15 @@ export { BotonMetalico } from './componentes/BotonMetalico/BotonMetalico'
 export { CintaInfinita } from './componentes/CintaInfinita/CintaInfinita'
 export { EncabezadoSeccion } from './componentes/EncabezadoSeccion/EncabezadoSeccion'
 export { GranoPelicula } from './componentes/GranoPelicula/GranoPelicula'
-export { IconoCandado, IconoCerrar, IconoFlecha, IconoFlechaDiagonal } from './componentes/Iconos/Iconos'
+export {
+  IconoCandado,
+  IconoCerrar,
+  IconoFlecha,
+  IconoFlechaDiagonal,
+  IconoGithub,
+  IconoInstagram,
+  IconoLinkedin,
+} from './componentes/Iconos/Iconos'
 export { LineaAnimada } from './componentes/LineaAnimada/LineaAnimada'
 export { Modal } from './componentes/Modal/Modal'
 export { Revelar } from './componentes/Revelar/Revelar'
