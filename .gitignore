@@ -3,3 +3,7 @@ graphify-out/.graphify_python
 graphify-out/.graphify_root
 **/graphify-out/cache/
 portfolio/src/graphify-out/
+
+# Herramientas locales del editor/agente (no forman parte del proyecto)
+.claude/
+.atl/
