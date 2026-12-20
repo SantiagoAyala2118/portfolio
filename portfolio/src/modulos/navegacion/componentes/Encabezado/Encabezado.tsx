@@ -25,10 +25,9 @@ export function Encabezado() {
         <Logotipo />
         <nav aria-label="Principal">
           <ul className={estilos.menu}>
-            {enlacesMenu.map((idSeccion, posicion) => (
+            {enlacesMenu.map((idSeccion) => (
               <li key={idSeccion}>
                 <button type="button" className={estilos.enlace} onClick={() => irASeccion(idSeccion)}>
-                  <span className={estilos.numero}>0{posicion + 1}</span>
                   <span className={estilos.etiqueta}>
                     <span className={estilos.rodillo} data-texto={seccionesInicio[idSeccion].etiqueta}>
                       {seccionesInicio[idSeccion].etiqueta}

@@ -33,7 +33,7 @@ export default function PaginaIntegrante() {
         </EnlaceTransicion>
       </div>
       <div className="contenedor">
-        <PerfilIntegrante integrante={integrante} posicion={resultado.posicion} total={resultado.total} />
+        <PerfilIntegrante integrante={integrante} />
         <ListaProyectos proyectos={integrante.proyectos} nombreAutor={integrante.nombre} />
       </div>
       <NavegacionIntegrantes anterior={resultado.anterior} siguiente={resultado.siguiente} />

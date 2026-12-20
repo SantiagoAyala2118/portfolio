@@ -1,9 +1,7 @@
 import { m, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import {
   crearTransicion,
-  formatearIndice,
   LineaAnimada,
-  rellenarConCeros,
   Revelar,
   TextoRevelado,
 } from '../../../../compartido'
@@ -12,12 +10,10 @@ import estilos from './PerfilIntegrante.module.css'
 
 interface PropiedadesPerfilIntegrante {
   integrante: Integrante
-  posicion: number
-  total: number
 }
 
 /** Cabecera del perfil: nombre editorial, datos y retrato con paralaje suave. */
-export function PerfilIntegrante({ integrante, posicion, total }: PropiedadesPerfilIntegrante) {
+export function PerfilIntegrante({ integrante }: PropiedadesPerfilIntegrante) {
   const { nombre, apellido, rol, descripcion, foto, encuadreFoto } = integrante
   const reducirMovimiento = useReducedMotion()
   const { scrollY } = useScroll()
@@ -32,10 +28,6 @@ export function PerfilIntegrante({ integrante, posicion, total }: PropiedadesPer
   return (
     <section className={estilos.perfil}>
       <div className={estilos.texto}>
-        <p className="etiqueta-meta">
-          Integrante <span className={estilos.acento}>{formatearIndice(posicion)}</span> / {rellenarConCeros(total)}
-        </p>
-
         <h1 className={estilos.nombre}>
           <TextoRevelado texto={nombre} alMontar retraso={0.15} className={estilos.nombreLigero} />
           <TextoRevelado texto={apellido} alMontar retraso={0.25} metalico className={estilos.apellido} />

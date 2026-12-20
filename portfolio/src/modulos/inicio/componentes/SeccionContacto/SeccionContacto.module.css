@@ -33,8 +33,16 @@
   text-align: center;
 }
 
-.indice {
-  color: var(--tema-acento);
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.marca {
+  width: 1.5rem;
+  height: 1px;
+  background: var(--tema-acento);
 }
 
 .titulo {

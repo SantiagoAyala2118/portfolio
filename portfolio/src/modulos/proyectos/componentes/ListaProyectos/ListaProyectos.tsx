@@ -22,7 +22,6 @@ export function ListaProyectos({ proyectos, nombreAutor }: PropiedadesListaProye
   return (
     <section className={estilos.seccion} aria-labelledby="titulo-proyectos">
       <EncabezadoSeccion
-        indice="01"
         etiqueta="Proyectos personales"
         titulo="Proyectos"
         idTitulo="titulo-proyectos"
@@ -35,11 +34,10 @@ export function ListaProyectos({ proyectos, nombreAutor }: PropiedadesListaProye
         viewport={vistaUnaVez}
         variants={crearVariantesContenedor()}
       >
-        {proyectos.map((proyecto, posicion) => (
+        {proyectos.map((proyecto) => (
           <TarjetaProyecto
             key={proyecto.id}
             proyecto={proyecto}
-            posicion={posicion}
             alSeleccionar={setProyectoSeleccionado}
           />
         ))}

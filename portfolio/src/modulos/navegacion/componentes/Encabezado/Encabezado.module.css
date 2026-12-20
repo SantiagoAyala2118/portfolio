@@ -35,12 +35,6 @@
   text-transform: uppercase;
 }
 
-.numero {
-  font-family: var(--fuente-mono);
-  font-size: 0.65rem;
-  color: var(--tema-acento);
-}
-
 /* Rodillo vertical: el texto sube y lo reemplaza una copia idéntica */
 .etiqueta {
   display: inline-block;

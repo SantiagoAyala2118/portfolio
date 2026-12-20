@@ -16,8 +16,10 @@ export function SeccionContacto() {
   return (
     <section id={id} className={estilos.seccion} aria-labelledby="titulo-contacto">
       <div className={unirClases('contenedor', estilos.interior)}>
-        <p className="etiqueta-meta">
-          <span className={estilos.indice}>03</span> — {etiqueta}
+        <p className={`etiqueta-meta ${estilos.etiqueta}`}>
+          <span className={estilos.marca} aria-hidden="true" />
+          {etiqueta}
+          <span className={estilos.marca} aria-hidden="true" />
         </p>
         <h2 id="titulo-contacto" className={estilos.titulo}>
           <TextoRevelado texto={contenidoContacto.pregunta} className={estilos.pregunta} />

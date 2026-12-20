@@ -10,7 +10,6 @@ export function SeccionEquipo() {
   return (
     <section id={id} className={`contenedor ${estilos.seccion}`} aria-labelledby="titulo-equipo">
       <EncabezadoSeccion
-        indice="01"
         etiqueta={etiqueta}
         titulo={contenidoEquipo.titulo}
         descripcion={contenidoEquipo.descripcion}

@@ -3,12 +3,10 @@ import {
   crearTransicion,
   datosEstudio,
   LineaAnimada,
-  rellenarConCeros,
   TextoRevelado,
   unirClases,
   useDestelloPuntero,
 } from '../../../../compartido'
-import { useIntegrantes } from '../../../integrantes'
 import { useIrASeccion } from '../../../navegacion'
 import { contenidoPortada } from '../../datos/contenidoInicio'
 import estilos from './SeccionPortada.module.css'
@@ -16,11 +14,10 @@ import estilos from './SeccionPortada.module.css'
 const retrasoBase = 0.15
 const separacionLineas = 0.1
 
-/** Portada editorial: grilla de líneas finas, título metálico y contador. */
+/** Portada editorial: grilla de líneas finas y título metálico. */
 export function SeccionPortada() {
   const referenciaPortada = useDestelloPuntero<HTMLElement>()
   const irASeccion = useIrASeccion()
-  const totalIntegrantes = useIntegrantes().length
   const retrasoFinal = retrasoBase + contenidoPortada.lineasTitulo.length * separacionLineas
 
   const aparecer = (retraso: number) => ({
@@ -38,9 +35,6 @@ export function SeccionPortada() {
             © {datosEstudio.anio} — {datosEstudio.nombre}
           </span>
           <span className="etiqueta-meta">{datosEstudio.ubicacion}</span>
-          <span className="etiqueta-meta">
-            Portfolio <span className={estilos.acento}>01</span>
-          </span>
         </m.div>
 
         <div className={estilos.cuerpo}>
@@ -56,14 +50,6 @@ export function SeccionPortada() {
               />
             ))}
           </h1>
-
-          <m.div className={estilos.contador} {...aparecer(retrasoFinal)}>
-            <span className={estilos.cuadroAcento} aria-hidden="true" />
-            <span className={unirClases(estilos.numero, 'texto-metalico')}>
-              {rellenarConCeros(totalIntegrantes, 5)}
-            </span>
-            <span className="etiqueta-meta">Integrantes</span>
-          </m.div>
         </div>
 
         <LineaAnimada retraso={retrasoFinal} />

@@ -2,7 +2,6 @@ import { m } from 'motion/react'
 import {
   crearVariantesContenedor,
   EncabezadoSeccion,
-  formatearIndice,
   variantesAparecer,
   vistaUnaVez,
 } from '../../../../compartido'
@@ -16,7 +15,6 @@ export function SeccionServicios() {
   return (
     <section id={id} className={`contenedor ${estilos.seccion}`} aria-labelledby="titulo-servicios">
       <EncabezadoSeccion
-        indice="02"
         etiqueta={etiqueta}
         titulo={contenidoServicios.titulo}
         descripcion={contenidoServicios.descripcion}
@@ -29,9 +27,8 @@ export function SeccionServicios() {
         viewport={vistaUnaVez}
         variants={crearVariantesContenedor()}
       >
-        {contenidoServicios.servicios.map((servicio, posicion) => (
+        {contenidoServicios.servicios.map((servicio) => (
           <m.li key={servicio.titulo} className={estilos.fila} variants={variantesAparecer}>
-            <span className={`etiqueta-meta ${estilos.indice}`}>{formatearIndice(posicion)}</span>
             <h3 className={estilos.titulo}>{servicio.titulo}</h3>
             <p className={estilos.descripcion}>{servicio.descripcion}</p>
             <p className={estilos.etiquetas}>{servicio.etiquetas.join(' / ')}</p>

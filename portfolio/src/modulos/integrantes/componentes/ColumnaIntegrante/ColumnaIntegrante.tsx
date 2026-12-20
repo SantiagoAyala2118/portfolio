@@ -1,6 +1,6 @@
 import { m } from 'motion/react'
 import type { CSSProperties } from 'react'
-import { formatearIndice, IconoFlecha, unirClases, variantesAparecer } from '../../../../compartido'
+import { IconoFlecha, variantesAparecer } from '../../../../compartido'
 import { EnlaceTransicion, rutas } from '../../../navegacion'
 import { obtenerTema } from '../../../tema'
 import type { Integrante } from '../../dominio/tipos'
@@ -8,11 +8,10 @@ import estilos from './ColumnaIntegrante.module.css'
 
 interface PropiedadesColumnaIntegrante {
   integrante: Integrante
-  posicion: number
 }
 
-/** Columna diagonal de la galería: foto, índice, nombre y color del integrante. */
-export function ColumnaIntegrante({ integrante, posicion }: PropiedadesColumnaIntegrante) {
+/** Columna diagonal de la galería: foto, nombre, rol y color del integrante. */
+export function ColumnaIntegrante({ integrante }: PropiedadesColumnaIntegrante) {
   const { nombre, apellido, rol, foto, encuadreFoto } = integrante
   const colorIntegrante = obtenerTema(integrante.idTema).paleta.acento
 
@@ -38,7 +37,6 @@ export function ColumnaIntegrante({ integrante, posicion }: PropiedadesColumnaIn
           style={{ objectPosition: encuadreFoto }}
         />
         <span className={estilos.tinte} aria-hidden="true" />
-        <span className={unirClases('etiqueta-meta', estilos.indice)}>{formatearIndice(posicion)}</span>
         <span className={estilos.ver} aria-hidden="true">
           Ver perfil <IconoFlecha width={14} height={14} />
         </span>

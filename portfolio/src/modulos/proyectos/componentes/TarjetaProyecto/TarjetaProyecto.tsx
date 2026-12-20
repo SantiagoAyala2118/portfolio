@@ -1,16 +1,15 @@
 import { m } from 'motion/react'
-import { formatearIndice, IconoCandado, IconoFlechaDiagonal, variantesAparecer } from '../../../../compartido'
+import { IconoCandado, IconoFlechaDiagonal, variantesAparecer } from '../../../../compartido'
 import type { Proyecto } from '../../dominio/tipos'
 import estilos from './TarjetaProyecto.module.css'
 
 interface PropiedadesTarjetaProyecto {
   proyecto: Proyecto
-  posicion: number
   alSeleccionar: (proyecto: Proyecto) => void
 }
 
 /** Botón de proyecto (componente de presentación: no decide qué pasa al hacer clic). */
-export function TarjetaProyecto({ proyecto, posicion, alSeleccionar }: PropiedadesTarjetaProyecto) {
+export function TarjetaProyecto({ proyecto, alSeleccionar }: PropiedadesTarjetaProyecto) {
   return (
     <m.li variants={variantesAparecer}>
       <button
@@ -20,7 +19,6 @@ export function TarjetaProyecto({ proyecto, posicion, alSeleccionar }: Propiedad
         aria-haspopup={proyecto.habilitado ? undefined : 'dialog'}
       >
         <span className={estilos.cabecera}>
-          <span className="etiqueta-meta">P.{formatearIndice(posicion)}</span>
           {!proyecto.habilitado && (
             <span className={estilos.estado}>
               <IconoCandado width={13} height={13} /> Próximamente

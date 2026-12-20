@@ -13,10 +13,6 @@
   align-content: center;
 }
 
-.acento {
-  color: var(--tema-acento);
-}
-
 .nombre {
   display: grid;
   font-size: clamp(2.8rem, 0.8rem + 5.6vw, 7rem);

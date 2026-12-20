@@ -77,17 +77,6 @@
   opacity: 1;
 }
 
-.indice {
-  position: absolute;
-  top: 1.4rem;
-  left: calc(var(--sesgo) + 0.6rem);
-  color: var(--tema-texto);
-}
-
-.columna:first-child .indice {
-  left: 1.4rem;
-}
-
 .ver {
   position: absolute;
   top: 1.25rem;
@@ -173,11 +162,6 @@
   .columna:last-child .enlace {
     clip-path: none;
     border-radius: var(--radio-suave);
-  }
-
-  .indice,
-  .columna:first-child .indice {
-    left: 1rem;
   }
 
   .pie {

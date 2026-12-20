@@ -16,8 +16,8 @@ export function GaleriaEquipo() {
       viewport={vistaUnaVez}
       variants={crearVariantesContenedor(0.09)}
     >
-      {integrantes.map((integrante, posicion) => (
-        <ColumnaIntegrante key={integrante.slug} integrante={integrante} posicion={posicion} />
+      {integrantes.map((integrante) => (
+        <ColumnaIntegrante key={integrante.slug} integrante={integrante} />
       ))}
     </m.ul>
   )
