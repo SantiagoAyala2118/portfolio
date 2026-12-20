@@ -1,0 +1,9 @@
+# Finales de línea LF en el repositorio, sin importar el sistema operativo:
+# el servidor de build (Linux) siempre recibe los archivos tal como se versionan.
+* text=auto eol=lf
+
+# Binarios: nunca convertir
+*.png binary
+*.jpg binary
+*.webp binary
+*.woff2 binary

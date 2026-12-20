@@ -11,7 +11,8 @@
     "prebuild": "node scripts/verificarNode.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "verificar-mayusculas": "node scripts/verificarMayusculas.mjs"
   },
   "dependencies": {
     "@fontsource-variable/outfit": "^5.3.1",

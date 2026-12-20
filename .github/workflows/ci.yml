@@ -1,0 +1,46 @@
+# Verifica cada push y pull request en Linux, igual que el servidor de build.
+# Atrapa lo que en Windows pasa desapercibido: mayúsculas en imports,
+# versión de Node y diferencias entre el lockfile y package.json.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Verificar (${{ matrix.etiqueta }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - etiqueta: Node mínimo 22.22
+            version: '22.22'
+          - etiqueta: Node de .nvmrc
+            version: ''
+    defaults:
+      run:
+        working-directory: portfolio
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # Si `version` está vacío, se usa la versión de portfolio/.nvmrc
+          node-version: ${{ matrix.version }}
+          node-version-file: portfolio/.nvmrc
+          cache: npm
+          cache-dependency-path: portfolio/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run verificar-mayusculas
+      - run: npm run build
