@@ -36,7 +36,7 @@ Requisitos: Node 20 o superior (probado con Node 24).
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.
 
-**Proyectos:** cada integrante tiene tres botones de proyecto. Por ahora, todos abren un modal que explica que los proyectos están deshabilitados.
+**Proyectos:** cada integrante tiene tres tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y el enlace a GitHub. Mientras no haya capturas reales, la vista previa es una ilustración isométrica hecha en CSS que toma el color de cada integrante. Los textos son lorem ipsum.
 
 ---
 
@@ -59,7 +59,7 @@ src/
 │   ├── tema/             Temas, fábrica de variables CSS y contexto
 │   ├── navegacion/       Rutas, cortina de transición, encabezado, pie y layout
 │   ├── integrantes/      Dominio, repositorio, galería y página de perfil
-│   ├── proyectos/        Tarjetas, lista y aviso de proyecto deshabilitado
+│   ├── proyectos/        Tarjetas, lista, ilustración CSS y modal de detalle
 │   ├── inicio/           Secciones y contenido de la página de inicio
 │   └── errores/          Página 404
 ├── estilos/              tokens.css (variables y @property) y base.css
@@ -94,12 +94,13 @@ app  →  modulos  →  compartido  →  nucleo
 | Patrón | Dónde | Para qué |
 |--------|-------|----------|
 | **Repositorio** | `integrantes/datos/repositorioIntegrantes.ts` | La UI depende de la interfaz `RepositorioIntegrantes`. Pasar a una API o CMS implica cambiar una sola línea. |
-| **Fábrica** | `crearVariablesTema`, `crearTransicion`, `crearVariantesContenedor`, `crearRepositorioEnMemoria`, `crearProyectosPendientes` | Construye objetos consistentes sin duplicar la configuración. |
+| **Fábrica** | `crearVariablesTema`, `crearTransicion`, `crearVariantesContenedor`, `crearRepositorioEnMemoria`, `crearProyectosDeEjemplo`, `crearRedes` | Construye objetos consistentes sin duplicar la configuración. |
 | **Proveedor (Context)** | `ProveedorTema`, `ProveedorDesplazamiento`, `ProveedorTransicion` | Comparte estado transversal sin pasar props a través de muchos niveles. |
 | **Fachada** | `nucleo/desplazamiento` | Expone `irA / detener / reanudar` y oculta Lenis. |
 | **Contenedor / Presentación** | `paginas/*` y `GaleriaEquipo` / `ListaProyectos` (contenedores) frente a `ColumnaIntegrante`, `TarjetaProyecto` y `PerfilIntegrante` (presentación) | Los datos y las decisiones quedan separados del render. |
 | **Máquina de estados** | `ProveedorTransicion` (`inactiva → cubriendo → navegando → descubriendo`) | Hace predecible la transición de página. |
 | **Layout** | `navegacion/componentes/DisenoBase.tsx` | Mantiene una estructura común en todas las páginas. |
+| **Estrategia** | `IlustracionProyecto` (un renderizador por tipo de ilustración) y `RedesIntegrante` (presentación por tipo de red) | Agregar un tipo nuevo es sumar una entrada al mapa, sin tocar el componente. |
 | **Polimorfismo por props** | `BotonMetalico` (`<a>` si recibe `href`, `<button>` si no) | Comparte apariencia y respeta la semántica del elemento. |
 | **Observador** | `useDireccionDesplazamiento`, `useDestelloPuntero` | Escucha eventos del navegador y limita el trabajo a un cálculo por cuadro. |
 
@@ -107,7 +108,7 @@ app  →  modulos  →  compartido  →  nucleo
 
 | Principio | Cómo se aplica |
 |-----------|----------------|
-| **S**: responsabilidad única | Cada archivo hace una sola cosa. Por ejemplo, `Modal` solo resuelve el diálogo y `AvisoProyectoDeshabilitado` solo define el texto. |
+| **S**: responsabilidad única | Cada archivo hace una sola cosa. Por ejemplo, `Modal` solo resuelve la carcasa del diálogo (foco, Escape, scroll) y `DetalleProyecto` solo define su contenido. |
 | **O**: abierto/cerrado | Para agregar un integrante o un tema se agregan **datos**, sin modificar componentes. |
 | **L**: sustitución | Cualquier implementación de `RepositorioIntegrantes` puede reemplazar a la de memoria. |
 | **I**: segregación de interfaces | La transición usa **dos contextos**: acciones (estables) y estado de la cortina. Los enlaces no se re-renderizan cuando cambia la fase. |
@@ -180,8 +181,9 @@ No hace falta tocar ningún componente.
 
 ### Habilitar los proyectos reales
 
-1. Completar los proyectos de cada integrante en `integrantesDatos.ts` y marcarlos con `habilitado: true`.
-2. Decidir qué hace el clic en `ListaProyectos` (página de detalle, enlace externo, etc.). Hoy siempre muestra el aviso.
+1. Reemplazar `crearProyectosDeEjemplo(...)` en `integrantesDatos.ts` por la lista real de proyectos (tipo `Proyecto` en `modulos/proyectos/dominio/tipos.ts`).
+2. Completar `repositorio` con la URL del repositorio y `detalle` con Problema, Solución, Arquitectura y Tecnologías.
+3. Opcional: agregar `imagen` con una captura. Si falta, se muestra la ilustración según `ilustracion` (`interfaz`, `datos`, `gestion` o `iconos`).
 
 ### Cambiar textos
 
@@ -219,5 +221,5 @@ El grafo de conexiones entre módulos se generó con **graphify** y está en `gr
 - [x] `npm run lint` sin errores
 - [x] `npm run build` (incluye `tsc -b` en modo `strict`) sin errores
 - [x] Navegación inicio → perfil → siguiente perfil → `/#equipo` probada en el navegador
-- [x] Modal de proyectos: abre, atrapa el foco, bloquea el scroll y cierra con Escape
+- [x] Modal de proyectos: abre, atrapa el foco, bloquea el scroll de la página, scrollea por dentro y cierra con Escape
 - [x] Diseño responsive probado en 1440 px y 375 px

@@ -11,7 +11,7 @@ Decisiones que tomé por mi cuenta mientras trabajaba solo, para revisarlas junt
 | 3 | ~~¿Qué redes mostramos y con qué URL?~~ | **Resuelto:** GitHub, LinkedIn e Instagram personales en el perfil de cada integrante; se quitaron del pie | `integrantesDatos.ts` (`redes`) |
 | 4 | ~~¿Cuál es el rol real de cada integrante?~~ | **Resuelto:** roles y responsabilidades definidos por el equipo | `src/modulos/integrantes/datos/integrantesDatos.ts` |
 | 5 | Herramientas de cada uno | Descripción y especialidades salen de las responsabilidades. Las **herramientas** siguen siendo provisorias (p. ej. Docker / GitHub Actions / Python para Ramiro) | `integrantesDatos.ts` |
-| 6 | ¿Cuántos proyectos tiene cada uno y cómo se llaman? | Tres por persona: "Proyecto 01–03" | `integrantesDatos.ts` (`crearProyectosPendientes`) |
+| 6 | ¿Cuáles son los proyectos reales de cada uno? | Tres de ejemplo por persona ("Plataforma web", "Panel de métricas", "Sistema de gestión") con lorem ipsum | `src/modulos/proyectos/datos/proyectosDeEjemplo.ts` |
 | 7 | ¿Qué servicios ofrecemos? | Diseño UI/UX, Desarrollo web, Sistemas a medida, Mantenimiento | `src/modulos/inicio/datos/contenidoInicio.ts` |
 | 8 | ¿Prometemos "respuesta en menos de 48 h hábiles"? | Sí, en la sección de contacto | `contenidoInicio.ts` |
 
@@ -38,7 +38,8 @@ Decisiones que tomé por mi cuenta mientras trabajaba solo, para revisarlas junt
 | 20 | Nombres que React obliga a mantener en inglés | Prefijo `use` de los hooks y props nativas (`className`, `children`, `onClick`). El resto está en español |
 | 21 | Hosting | No definido. Vercel o Netlify necesitan una regla de *rewrite* para la SPA (ver README §11). ¿Dónde lo publicamos? |
 | 22 | Formulario de contacto | Por ahora es un `mailto:`. ¿Quieren un formulario real (Formspree, EmailJS o backend propio)? |
-| 23 | Página de detalle de proyecto | Los botones solo abren el aviso. Cuando se habiliten, ¿abren una página interna `/equipo/:slug/:proyecto` o un enlace externo? |
+| 23 | Enlace a GitHub de cada proyecto | El botón "Ver en GitHub" apunta, por ahora, al **perfil** de GitHub del integrante. Hace falta la URL de cada repositorio |
+| 29 | Capturas de los proyectos | Mientras no haya imágenes, se muestra una ilustración isométrica en CSS. ¿Tienen capturas para cada proyecto? |
 | 24 | ¿Agregamos SEO (Open Graph, sitemap) y analítica? | No se agregó nada todavía |
 
 ## Técnicas

@@ -1,0 +1,104 @@
+.detalle {
+  background: var(--tema-superficie);
+}
+
+.portada {
+  position: relative;
+}
+
+.vista {
+  aspect-ratio: 16 / 7;
+}
+
+/* Leyenda centrada al pie de la portada, sobre un degradado */
+.leyenda {
+  position: absolute;
+  /* -1px: tapa la costura de subpíxel entre la portada y el cuerpo */
+  inset: auto 0 -1px;
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  padding: 4rem 1.5rem 1.5rem;
+  text-align: center;
+  background: linear-gradient(to top, var(--tema-superficie), transparent);
+}
+
+.leyendaTitulo {
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+
+.presentacion {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 1.1rem;
+}
+
+.titulo {
+  font-size: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  font-weight: 200;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.resumen {
+  color: var(--tema-texto-secundario);
+  margin-bottom: 0.4rem;
+}
+
+.secciones {
+  display: grid;
+  gap: 1.4rem;
+  margin: 0;
+}
+
+.seccion {
+  display: grid;
+  gap: 0.45rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--tema-linea);
+}
+
+.seccion:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.seccion dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--tema-texto-secundario);
+}
+
+.tecnologias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tecnologia {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--tema-linea);
+  font-size: 0.78rem;
+  color: var(--tema-texto);
+}
+
+@media (max-width: 820px) {
+  .vista {
+    aspect-ratio: 16 / 10;
+  }
+
+  .cuerpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

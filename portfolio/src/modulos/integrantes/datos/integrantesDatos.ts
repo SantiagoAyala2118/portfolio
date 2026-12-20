@@ -2,19 +2,38 @@ import fotoLucas from '../../../integrantes/portfolio-lucas.png'
 import fotoMaximo from '../../../integrantes/portfolio-maximo.png'
 import fotoRamiro from '../../../integrantes/portfolio-ramiro.png'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
-import type { Proyecto } from '../../proyectos'
-import type { Integrante } from '../dominio/tipos'
+import { crearProyectosDeEjemplo } from '../../proyectos'
+import type { Integrante, RedSocial, TipoRedSocial } from '../dominio/tipos'
 
-/**
- * Proyectos de ejemplo: los botones existen pero están deshabilitados
- * hasta que cada integrante cargue sus casos reales (ver DUDAS.md).
- */
-const crearProyectosPendientes = (prefijo: string): Proyecto[] =>
-  [
-    { titulo: 'Proyecto 01', categoria: 'Caso de estudio', anio: 2026 },
-    { titulo: 'Proyecto 02', categoria: 'Desarrollo web', anio: 2026 },
-    { titulo: 'Proyecto 03', categoria: 'Producto digital', anio: 2025 },
-  ].map((proyecto, posicion) => ({ ...proyecto, id: `${prefijo}-${posicion + 1}`, habilitado: false }))
+/** Perfiles públicos de cada integrante: única fuente de sus URLs. */
+const perfiles = {
+  santiago: {
+    github: 'https://github.com/SantiagoAyala2118',
+    linkedin: 'https://www.linkedin.com/in/santiagoayala-dev/',
+    instagram: 'https://www.instagram.com/ssanti21_/',
+  },
+  maximo: {
+    github: 'https://github.com/MaxiColmena',
+    linkedin: 'https://www.linkedin.com/in/m%C3%A1ximo-colman-5214a9390/',
+    instagram: 'https://www.instagram.com/maxi_colmena/',
+  },
+  ramiro: {
+    github: 'https://github.com/ramirorn',
+    linkedin: 'https://www.linkedin.com/in/ramiro-roman-179702320/',
+    instagram: 'https://www.instagram.com/ramiro.rroman/',
+  },
+  lucas: {
+    github: 'https://github.com/Simetriq',
+    linkedin: 'https://www.linkedin.com/in/lucas-natanael-zigaran-595b44321/',
+    instagram: 'https://www.instagram.com/luca.sz9946/',
+  },
+} satisfies Record<string, Record<TipoRedSocial, string>>
+
+/** Orden en que se muestran las redes en el perfil. */
+const ordenRedes: TipoRedSocial[] = ['github', 'linkedin', 'instagram']
+
+const crearRedes = (perfil: Record<TipoRedSocial, string>): RedSocial[] =>
+  ordenRedes.map((tipo) => ({ tipo, url: perfil[tipo] }))
 
 /**
  * Fuente de datos estática. Los roles y responsabilidades son los definidos
@@ -34,12 +53,8 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoSanti,
     encuadreFoto: '50% 30%',
     idTema: 'grafito',
-    redes: [
-      { tipo: 'github', url: 'https://github.com/SantiagoAyala2118' },
-      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/santiagoayala-dev/' },
-      { tipo: 'instagram', url: 'https://www.instagram.com/ssanti21_/' },
-    ],
-    proyectos: crearProyectosPendientes('santiago'),
+    redes: crearRedes(perfiles.santiago),
+    proyectos: crearProyectosDeEjemplo('santiago', perfiles.santiago.github),
   },
   {
     slug: 'maximo-colman',
@@ -54,12 +69,8 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoMaximo,
     encuadreFoto: '50% 25%',
     idTema: 'celeste',
-    redes: [
-      { tipo: 'github', url: 'https://github.com/MaxiColmena' },
-      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/m%C3%A1ximo-colman-5214a9390/' },
-      { tipo: 'instagram', url: 'https://www.instagram.com/maxi_colmena/' },
-    ],
-    proyectos: crearProyectosPendientes('maximo'),
+    redes: crearRedes(perfiles.maximo),
+    proyectos: crearProyectosDeEjemplo('maximo', perfiles.maximo.github),
   },
   {
     slug: 'ramiro-roman',
@@ -74,12 +85,8 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoRamiro,
     encuadreFoto: '50% 20%',
     idTema: 'azul',
-    redes: [
-      { tipo: 'github', url: 'https://github.com/ramirorn' },
-      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/ramiro-roman-179702320/' },
-      { tipo: 'instagram', url: 'https://www.instagram.com/ramiro.rroman/' },
-    ],
-    proyectos: crearProyectosPendientes('ramiro'),
+    redes: crearRedes(perfiles.ramiro),
+    proyectos: crearProyectosDeEjemplo('ramiro', perfiles.ramiro.github),
   },
   {
     slug: 'lucas-zigaran',
@@ -94,11 +101,7 @@ export const integrantesDatos: Integrante[] = [
     foto: fotoLucas,
     encuadreFoto: '50% 30%',
     idTema: 'morado',
-    redes: [
-      { tipo: 'github', url: 'https://github.com/Simetriq' },
-      { tipo: 'linkedin', url: 'https://www.linkedin.com/in/lucas-natanael-zigaran-595b44321/' },
-      { tipo: 'instagram', url: 'https://www.instagram.com/luca.sz9946/' },
-    ],
-    proyectos: crearProyectosPendientes('lucas'),
+    redes: crearRedes(perfiles.lucas),
+    proyectos: crearProyectosDeEjemplo('lucas', perfiles.lucas.github),
   },
 ]

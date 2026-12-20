@@ -53,9 +53,8 @@ export const IconoInstagram = (propiedades: PropiedadesIcono) => (
   </svg>
 )
 
-export const IconoCandado = (propiedades: PropiedadesIcono) => (
+export const IconoCarpeta = (propiedades: PropiedadesIcono) => (
   <svg {...propiedadesBase} {...propiedades}>
-    <rect x="5" y="11" width="14" height="9" rx="2" />
-    <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+    <path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.6l2 2h8.4A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z" />
   </svg>
 )

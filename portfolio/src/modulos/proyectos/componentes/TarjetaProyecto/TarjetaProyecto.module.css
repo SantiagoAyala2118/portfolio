@@ -1,21 +1,18 @@
 .tarjeta {
   position: relative;
-  isolation: isolate;
   display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 2.5rem;
+  grid-template-rows: auto 1fr;
   width: 100%;
-  min-height: clamp(220px, 26vw, 300px);
-  padding: 1.5rem;
+  height: 100%;
   text-align: left;
   border-radius: var(--radio-suave);
-  background: linear-gradient(160deg, var(--tema-superficie-elevada), var(--tema-superficie) 60%);
+  background: var(--tema-superficie);
   overflow: hidden;
   transition: transform var(--duracion-media) var(--curva-salida);
 }
 
-/* Borde metálico */
-.tarjeta::before {
+/* Borde metálico fino que se enciende en hover */
+.tarjeta::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -26,92 +23,73 @@
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
-  opacity: 0.6;
+  opacity: 0.35;
   transition: opacity var(--duracion-media);
   pointer-events: none;
 }
 
-/* Brillo de acento que sube desde abajo */
-.tarjeta::after {
-  content: '';
-  position: absolute;
-  inset: auto -20% -60%;
-  height: 100%;
-  z-index: -1;
-  background: radial-gradient(closest-side, var(--tema-acento-tenue), transparent);
-  opacity: 0;
-  transform: translateY(20%);
-  transition:
-    opacity var(--duracion-media) var(--curva-salida),
-    transform var(--duracion-media) var(--curva-salida);
-}
-
 .tarjeta:hover {
-  transform: translateY(-6px);
-}
-
-.tarjeta:hover::before {
-  opacity: 1;
+  transform: translateY(-4px);
 }
 
 .tarjeta:hover::after {
   opacity: 1;
-  transform: translateY(0);
 }
 
-.cabecera,
-.pie {
+.vista {
+  aspect-ratio: 16 / 10;
+}
+
+/* La ilustración se desliza levemente: solo transform, sin repintar */
+.tarjeta:hover .vista {
+  --desplazamiento-y: -5%;
+}
+
+.cuerpo {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding: 1.1rem 1.25rem 1.35rem;
+}
+
+.cabecera {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  gap: 0.6rem;
 }
 
-.estado {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: 999px;
-  border: 1px solid var(--tema-linea);
-  font-size: 0.72rem;
+.carpeta {
+  flex: none;
   color: var(--tema-texto-secundario);
+  transition: color var(--duracion-rapida);
+}
+
+.tarjeta:hover .carpeta {
+  color: var(--tema-acento);
 }
 
 .titulo {
-  align-self: end;
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.2rem);
-  font-weight: 300;
-  letter-spacing: -0.03em;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
-.pie {
-  font-size: 0.85rem;
+.resumen {
+  font-size: 0.88rem;
   color: var(--tema-texto-secundario);
 }
 
-.anio {
-  margin-left: auto;
-  font-family: var(--fuente-mono);
-  font-size: 0.75rem;
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
 }
 
-.flecha {
-  display: grid;
-  place-items: center;
-  width: 2.2rem;
-  height: 2.2rem;
-  border-radius: 50%;
-  border: 1px solid var(--tema-linea);
+.etiqueta {
+  padding: 0.3rem 0.65rem;
+  border-radius: 5px;
+  font-size: 0.74rem;
   color: var(--tema-texto);
-  transition:
-    background-color var(--duracion-media) var(--curva-salida),
-    color var(--duracion-media) var(--curva-salida),
-    transform var(--duracion-media) var(--curva-salida);
-}
-
-.tarjeta:hover .flecha {
-  background: var(--tema-acento);
-  color: var(--tema-fondo);
-  transform: rotate(45deg);
+  background: color-mix(in oklab, var(--tema-superficie-elevada) 75%, transparent);
 }

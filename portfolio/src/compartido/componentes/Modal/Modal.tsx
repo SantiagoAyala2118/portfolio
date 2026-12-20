@@ -1,30 +1,31 @@
 import { AnimatePresence, m } from 'motion/react'
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { useBloqueoDesplazamiento } from '../../../nucleo/desplazamiento'
 import { crearTransicion, duraciones } from '../../animaciones/configuracion'
 import { useTeclaEscape } from '../../hooks/useTeclaEscape'
+import { unirClases } from '../../utilidades/clases'
 import { atraparFoco } from '../../utilidades/foco'
 import { IconoCerrar } from '../Iconos/Iconos'
 import estilos from './Modal.module.css'
 
+export type AnchoModal = 'compacto' | 'amplio'
+
 interface PropiedadesModal {
   abierto: boolean
   alCerrar: () => void
-  titulo: string
+  /** `id` del título que renderiza el contenido (para `aria-labelledby`). */
+  idTitulo: string
   children: ReactNode
-  /** Texto pequeño sobre el título (p. ej. "Proyecto 01"). */
-  etiqueta?: string
-  /** Botones del pie del diálogo. */
-  acciones?: ReactNode
+  ancho?: AnchoModal
 }
 
 /**
- * Diálogo accesible y genérico: no sabe nada del contenido que muestra.
- * Cierra con Escape o clic en el fondo, atrapa el foco y bloquea el scroll.
+ * Carcasa de diálogo accesible: fondo, animación, foco atrapado, cierre con
+ * Escape o clic afuera y bloqueo del scroll. NO decide el contenido: cada
+ * consumidor compone el suyo y le pasa el `id` de su título.
  */
-export function Modal({ abierto, alCerrar, titulo, children, etiqueta, acciones }: PropiedadesModal) {
-  const idTitulo = useId()
+export function Modal({ abierto, alCerrar, idTitulo, children, ancho = 'compacto' }: PropiedadesModal) {
   const referenciaDialogo = useRef<HTMLDivElement>(null)
 
   useTeclaEscape(alCerrar, abierto)
@@ -55,7 +56,7 @@ export function Modal({ abierto, alCerrar, titulo, children, etiqueta, acciones 
             aria-modal="true"
             aria-labelledby={idTitulo}
             tabIndex={-1}
-            className={estilos.dialogo}
+            className={unirClases(estilos.dialogo, estilos[ancho])}
             onClick={(evento) => evento.stopPropagation()}
             onKeyDown={(evento) => atraparFoco(evento, referenciaDialogo.current)}
             initial={{ opacity: 0, y: 32, scale: 0.97 }}
@@ -68,12 +69,7 @@ export function Modal({ abierto, alCerrar, titulo, children, etiqueta, acciones 
             <button type="button" className={estilos.cerrar} onClick={alCerrar} aria-label="Cerrar diálogo">
               <IconoCerrar />
             </button>
-            {etiqueta && <p className="etiqueta-meta">{etiqueta}</p>}
-            <h2 id={idTitulo} className={estilos.titulo}>
-              {titulo}
-            </h2>
             <div className={estilos.contenido}>{children}</div>
-            {acciones && <div className={estilos.acciones}>{acciones}</div>}
           </m.div>
         </m.div>
       )}

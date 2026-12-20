@@ -1,6 +1,7 @@
 import { m } from 'motion/react'
-import { IconoCandado, IconoFlechaDiagonal, variantesAparecer } from '../../../../compartido'
+import { IconoCarpeta, variantesAparecer } from '../../../../compartido'
 import type { Proyecto } from '../../dominio/tipos'
+import { IlustracionProyecto } from '../IlustracionProyecto/IlustracionProyecto'
 import estilos from './TarjetaProyecto.module.css'
 
 interface PropiedadesTarjetaProyecto {
@@ -8,7 +9,10 @@ interface PropiedadesTarjetaProyecto {
   alSeleccionar: (proyecto: Proyecto) => void
 }
 
-/** Botón de proyecto (componente de presentación: no decide qué pasa al hacer clic). */
+/**
+ * Tarjeta de proyecto: vista previa arriba; carpeta, título, resumen y
+ * etiquetas abajo. Es de presentación: no decide qué pasa al hacer clic.
+ */
 export function TarjetaProyecto({ proyecto, alSeleccionar }: PropiedadesTarjetaProyecto) {
   return (
     <m.li variants={variantesAparecer}>
@@ -16,21 +20,21 @@ export function TarjetaProyecto({ proyecto, alSeleccionar }: PropiedadesTarjetaP
         type="button"
         className={estilos.tarjeta}
         onClick={() => alSeleccionar(proyecto)}
-        aria-haspopup={proyecto.habilitado ? undefined : 'dialog'}
+        aria-haspopup="dialog"
       >
-        <span className={estilos.cabecera}>
-          {!proyecto.habilitado && (
-            <span className={estilos.estado}>
-              <IconoCandado width={13} height={13} /> Próximamente
-            </span>
-          )}
-        </span>
-        <span className={estilos.titulo}>{proyecto.titulo}</span>
-        <span className={estilos.pie}>
-          <span>{proyecto.categoria}</span>
-          <span className={estilos.anio}>{proyecto.anio}</span>
-          <span className={estilos.flecha} aria-hidden="true">
-            <IconoFlechaDiagonal />
+        <IlustracionProyecto tipo={proyecto.ilustracion} imagen={proyecto.imagen} className={estilos.vista} />
+        <span className={estilos.cuerpo}>
+          <span className={estilos.cabecera}>
+            <IconoCarpeta width={17} height={17} className={estilos.carpeta} />
+            <span className={estilos.titulo}>{proyecto.titulo}</span>
+          </span>
+          <span className={estilos.resumen}>{proyecto.resumen}</span>
+          <span className={estilos.etiquetas}>
+            {proyecto.etiquetas.map((etiqueta) => (
+              <span key={etiqueta} className={estilos.etiqueta}>
+                {etiqueta}
+              </span>
+            ))}
           </span>
         </span>
       </button>

@@ -1,0 +1,76 @@
+import { useId } from 'react'
+import { BotonMetalico, IconoGithub, Modal } from '../../../../compartido'
+import type { Proyecto } from '../../dominio/tipos'
+import { IlustracionProyecto } from '../IlustracionProyecto/IlustracionProyecto'
+import estilos from './DetalleProyecto.module.css'
+
+interface PropiedadesDetalleProyecto {
+  proyecto: Proyecto | null
+  nombreAutor: string
+  alCerrar: () => void
+}
+
+/**
+ * Modal de detalle: portada con la vista del proyecto y, debajo, el título
+ * a la izquierda y Problema / Solución / Arquitectura / Tecnologías a la derecha.
+ */
+export function DetalleProyecto({ proyecto, nombreAutor, alCerrar }: PropiedadesDetalleProyecto) {
+  const idTitulo = useId()
+
+  return (
+    <Modal abierto={proyecto !== null} alCerrar={alCerrar} idTitulo={idTitulo} ancho="amplio">
+      {proyecto && (
+        <article className={estilos.detalle}>
+          <header className={estilos.portada}>
+            <IlustracionProyecto tipo={proyecto.ilustracion} imagen={proyecto.imagen} className={estilos.vista} />
+            <div className={estilos.leyenda}>
+              <span className={estilos.leyendaTitulo}>{proyecto.titulo}</span>
+              <span className="etiqueta-meta">{proyecto.etiquetas.join(' · ')}</span>
+            </div>
+          </header>
+
+          <div className={estilos.cuerpo}>
+            <div className={estilos.presentacion}>
+              <p className="etiqueta-meta">Proyecto de {nombreAutor}</p>
+              <h2 id={idTitulo} className={estilos.titulo}>
+                {proyecto.titulo}
+              </h2>
+              <p className={estilos.resumen}>{proyecto.resumen}</p>
+              <BotonMetalico
+                href={proyecto.repositorio}
+                target="_blank"
+                rel="noreferrer"
+                icono={<IconoGithub width={17} height={17} />}
+              >
+                Ver en GitHub
+              </BotonMetalico>
+            </div>
+
+            <dl className={estilos.secciones}>
+              {[
+                { titulo: 'Problema', texto: proyecto.detalle.problema },
+                { titulo: 'Solución', texto: proyecto.detalle.solucion },
+                { titulo: 'Arquitectura', texto: proyecto.detalle.arquitectura },
+              ].map((seccion) => (
+                <div key={seccion.titulo} className={estilos.seccion}>
+                  <dt className="etiqueta-meta">{seccion.titulo}</dt>
+                  <dd>{seccion.texto}</dd>
+                </div>
+              ))}
+              <div className={estilos.seccion}>
+                <dt className="etiqueta-meta">Tecnologías</dt>
+                <dd className={estilos.tecnologias}>
+                  {proyecto.detalle.tecnologias.map((tecnologia) => (
+                    <span key={tecnologia} className={estilos.tecnologia}>
+                      {tecnologia}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      )}
+    </Modal>
+  )
+}

@@ -11,7 +11,7 @@ export { CintaInfinita } from './componentes/CintaInfinita/CintaInfinita'
 export { EncabezadoSeccion } from './componentes/EncabezadoSeccion/EncabezadoSeccion'
 export { GranoPelicula } from './componentes/GranoPelicula/GranoPelicula'
 export {
-  IconoCandado,
+  IconoCarpeta,
   IconoCerrar,
   IconoFlecha,
   IconoFlechaDiagonal,

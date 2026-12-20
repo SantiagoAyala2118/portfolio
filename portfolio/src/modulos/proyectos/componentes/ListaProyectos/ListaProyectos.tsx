@@ -2,7 +2,7 @@ import { m } from 'motion/react'
 import { useCallback, useState } from 'react'
 import { crearVariantesContenedor, EncabezadoSeccion, vistaUnaVez } from '../../../../compartido'
 import type { Proyecto } from '../../dominio/tipos'
-import { AvisoProyectoDeshabilitado } from '../AvisoProyectoDeshabilitado/AvisoProyectoDeshabilitado'
+import { DetalleProyecto } from '../DetalleProyecto/DetalleProyecto'
 import { TarjetaProyecto } from '../TarjetaProyecto/TarjetaProyecto'
 import estilos from './ListaProyectos.module.css'
 
@@ -17,7 +17,7 @@ interface PropiedadesListaProyectos {
  */
 export function ListaProyectos({ proyectos, nombreAutor }: PropiedadesListaProyectos) {
   const [proyectoSeleccionado, setProyectoSeleccionado] = useState<Proyecto | null>(null)
-  const cerrarAviso = useCallback(() => setProyectoSeleccionado(null), [])
+  const cerrarDetalle = useCallback(() => setProyectoSeleccionado(null), [])
 
   return (
     <section className={estilos.seccion} aria-labelledby="titulo-proyectos">
@@ -42,7 +42,7 @@ export function ListaProyectos({ proyectos, nombreAutor }: PropiedadesListaProye
           />
         ))}
       </m.ul>
-      <AvisoProyectoDeshabilitado proyecto={proyectoSeleccionado} nombreAutor={nombreAutor} alCerrar={cerrarAviso} />
+      <DetalleProyecto proyecto={proyectoSeleccionado} nombreAutor={nombreAutor} alCerrar={cerrarDetalle} />
     </section>
   )
 }

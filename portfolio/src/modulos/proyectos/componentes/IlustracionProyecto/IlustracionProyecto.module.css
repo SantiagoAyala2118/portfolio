@@ -1,0 +1,145 @@
+/*
+ * Ilustración isométrica: una grilla de "pantallas" claras inclinada sobre
+ * un fondo oscuro, con el acento del tema. Todo es CSS: cero imágenes.
+ * `--desplazamiento-y` permite que el contenedor (tarjeta) la anime en hover.
+ */
+.ilustracion {
+  --papel: color-mix(in oklab, var(--tema-metal-claro) 92%, var(--tema-acento));
+  --tinta: color-mix(in oklab, var(--tema-metal-oscuro) 55%, var(--tema-metal-claro));
+  --desplazamiento-y: 0%;
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 100% 100%, color-mix(in oklab, var(--tema-acento) 12%, transparent), transparent 60%),
+    linear-gradient(150deg, #0b0b0c 0%, #0b0b0c 35%, var(--tema-superficie-elevada) 100%);
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.plano {
+  position: absolute;
+  top: -12%;
+  left: 6%;
+  width: 135%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3.5%;
+  transform: translateY(var(--desplazamiento-y)) rotateX(56deg) rotateZ(-34deg);
+  transform-origin: 30% 30%;
+  transition: transform 0.9s var(--curva-salida);
+  will-change: transform;
+}
+
+.panel {
+  /* Grid y flex vuelven "bloque" a sus hijos <i>: no hace falta display extra */
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  aspect-ratio: 4 / 3;
+  padding: 0.7rem;
+  border-radius: 6px;
+  background: var(--papel);
+  box-shadow: 0 18px 30px -16px rgba(0, 0, 0, 0.8);
+}
+
+.barraTitulo {
+  width: 45%;
+  height: 0.45rem;
+  border-radius: 99px;
+  background: var(--tinta);
+}
+
+.linea,
+.lineaCorta {
+  height: 0.3rem;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--tinta) 45%, var(--papel));
+}
+
+.linea {
+  width: 90%;
+}
+
+.lineaCorta {
+  width: 60%;
+}
+
+.boton {
+  justify-self: end;
+  width: 38%;
+  height: 0.75rem;
+  margin-top: 0.3rem;
+  border-radius: 4px;
+  background: var(--tema-acento);
+}
+
+/* Paneles alternos con el botón apagado: rompe la repetición */
+.panel:nth-child(3n + 2) .boton {
+  background: var(--tinta);
+  opacity: 0.35;
+}
+
+.columnas {
+  display: flex;
+  align-items: flex-end;
+  gap: 8%;
+  height: 3.2rem;
+}
+
+.columnas i {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: color-mix(in oklab, var(--tinta) 55%, var(--papel));
+}
+
+.columnas i:nth-child(4) {
+  background: var(--tema-acento);
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.casilla {
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  border: 1.5px solid var(--tinta);
+}
+
+.panel:nth-child(odd) .tarea:first-of-type .casilla {
+  border-color: var(--tema-acento);
+  background: var(--tema-acento);
+}
+
+/* Variante de iconos: grilla de cuadros sobre fondo oscuro */
+.iconos .plano {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5%;
+}
+
+.icono {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid color-mix(in oklab, var(--tema-metal-claro) 35%, transparent);
+}
+
+.icono:nth-child(15) {
+  background: var(--tema-acento);
+  border-color: var(--tema-acento);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plano {
+    transition: none;
+  }
+}
