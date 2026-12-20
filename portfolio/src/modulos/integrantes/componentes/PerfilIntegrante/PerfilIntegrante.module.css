@@ -101,12 +101,6 @@
   filter: grayscale(0.35) contrast(1.06) brightness(0.92);
 }
 
-.leyenda {
-  position: absolute;
-  left: 0;
-  bottom: 0.5rem;
-}
-
 @media (max-width: 900px) {
   .perfil {
     grid-template-columns: 1fr;

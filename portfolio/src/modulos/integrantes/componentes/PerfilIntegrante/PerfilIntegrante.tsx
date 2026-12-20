@@ -79,9 +79,6 @@ export function PerfilIntegrante({ integrante, posicion, total }: PropiedadesPer
             fetchPriority="high"
           />
         </m.div>
-        <figcaption className={`etiqueta-meta ${estilos.leyenda}`}>
-          {nombre} {apellido} — {rol}
-        </figcaption>
       </figure>
     </section>
   )

@@ -17,20 +17,20 @@ const crearProyectosPendientes = (prefijo: string): Proyecto[] =>
   ].map((proyecto, posicion) => ({ ...proyecto, id: `${prefijo}-${posicion + 1}`, habilitado: false }))
 
 /**
- * Fuente de datos estática. Roles, descripciones y herramientas son
- * MARCADORES DE POSICIÓN a confirmar por cada integrante (ver DUDAS.md).
+ * Fuente de datos estática. Los roles y responsabilidades son los definidos
+ * por el equipo; las herramientas siguen siendo provisorias (ver DUDAS.md).
  */
 export const integrantesDatos: Integrante[] = [
   {
     slug: 'santiago-ayala',
     nombre: 'Santiago',
     apellido: 'Ayala',
-    rol: 'Desarrollo Full Stack',
+    rol: 'Desarrollador backend y analista de seguridad y de negocio',
     descripcion:
-      'Diseña la arquitectura de cada proyecto y la lleva de punta a punta: desde la base de datos hasta la última animación de la interfaz.',
+      'Desarrolla la API de cada proyecto, analiza sus reglas de negocio y releva los riesgos de seguridad según OWASP para aplicar las mitigaciones necesarias.',
     ubicacion: 'Argentina',
-    especialidades: ['Arquitectura', 'Frontend', 'Backend'],
-    herramientas: ['React', 'TypeScript', 'Node.js'],
+    especialidades: ['Desarrollo de APIs', 'Seguridad (OWASP)', 'Reglas de negocio'],
+    herramientas: ['Node.js', 'TypeScript', 'SQL'],
     foto: fotoSanti,
     encuadreFoto: '50% 30%',
     idTema: 'grafito',
@@ -40,27 +40,27 @@ export const integrantesDatos: Integrante[] = [
     slug: 'maximo-colman',
     nombre: 'Máximo',
     apellido: 'Colman',
-    rol: 'Diseño UI / UX',
+    rol: 'Scrum Master y enlace con los interesados',
     descripcion:
-      'Transforma ideas en interfaces claras y agradables, cuidando cada detalle de la experiencia de quien las usa.',
+      'Conduce las entrevistas, releva los requerimientos funcionales y los comunica al equipo y a los interesados, además de acompañar la metodología de trabajo.',
     ubicacion: 'Argentina',
-    especialidades: ['Interfaces', 'Prototipado', 'Sistemas de diseño'],
-    herramientas: ['Figma', 'React', 'CSS'],
+    especialidades: ['Scrum', 'Relevamiento de requerimientos', 'Comunicación con interesados'],
+    herramientas: ['Jira', 'Notion', 'Figma'],
     foto: fotoMaximo,
     encuadreFoto: '50% 25%',
     idTema: 'celeste',
     proyectos: crearProyectosPendientes('maximo'),
   },
   {
-    slug: 'ramiro-pereyra',
+    slug: 'ramiro-roman',
     nombre: 'Ramiro',
-    apellido: 'Pereyra',
-    rol: 'Desarrollo Frontend',
+    apellido: 'Román',
+    rol: 'DevOps y analista de datos',
     descripcion:
-      'Construye interfaces rápidas, accesibles y fluidas, con foco en el rendimiento y la calidad del código.',
+      'Arma el entorno de contenedores y la integración continua, y analiza los datos para construir métricas, estadísticas y mapas de impacto.',
     ubicacion: 'Argentina',
-    especialidades: ['Frontend', 'Accesibilidad', 'Rendimiento'],
-    herramientas: ['React', 'TypeScript', 'Vite'],
+    especialidades: ['Contenedores', 'Integración continua', 'Análisis de datos'],
+    herramientas: ['Docker', 'GitHub Actions', 'Python'],
     foto: fotoRamiro,
     encuadreFoto: '50% 20%',
     idTema: 'azul',
@@ -70,12 +70,12 @@ export const integrantesDatos: Integrante[] = [
     slug: 'lucas-zigaran',
     nombre: 'Lucas',
     apellido: 'Zigaran',
-    rol: 'Desarrollo Backend',
+    rol: 'Desarrollador frontend y de base de datos',
     descripcion:
-      'Diseña servicios sólidos y escalables: APIs, datos e integraciones que sostienen cada producto.',
+      'Desarrolla la interfaz web de cada proyecto y se encarga del diseño y el mantenimiento de su modelo de datos.',
     ubicacion: 'Argentina',
-    especialidades: ['APIs', 'Bases de datos', 'Integraciones'],
-    herramientas: ['Node.js', 'SQL', 'Docker'],
+    especialidades: ['Interfaces web', 'Modelado de datos', 'Bases de datos'],
+    herramientas: ['React', 'TypeScript', 'SQL'],
     foto: fotoLucas,
     encuadreFoto: '50% 30%',
     idTema: 'morado',

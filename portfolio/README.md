@@ -31,7 +31,7 @@ Requisitos: Node 20 o superior (probado con Node 24).
 |------------|------|------|--------|
 | Santiago Ayala | `santiago-ayala` | `grafito` (negro) | `#d4d7dc` |
 | Máximo Colman | `maximo-colman` | `celeste` | `#8ed1f2` |
-| Ramiro Pereyra | `ramiro-pereyra` | `azul` | `#6e91ff` |
+| Ramiro Román | `ramiro-roman` | `azul` | `#6e91ff` |
 | Lucas Zigaran | `lucas-zigaran` | `morado` | `#aa8dfa` |
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.

@@ -31,7 +31,6 @@ export default function PaginaIntegrante() {
         <EnlaceTransicion ruta={rutas.seccionInicio('equipo')} className={estilos.volver}>
           ← Todo el equipo
         </EnlaceTransicion>
-        <span className="etiqueta-meta">{integrante.rol}</span>
       </div>
       <div className="contenedor">
         <PerfilIntegrante integrante={integrante} posicion={resultado.posicion} total={resultado.total} />

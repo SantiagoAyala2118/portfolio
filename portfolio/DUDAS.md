@@ -9,8 +9,8 @@ Decisiones que tomé por mi cuenta mientras trabajaba solo, para revisarlas junt
 | 1 | ¿Cómo se llama el equipo/estudio? | "Cuatro Estudio" (monograma "C4") | `src/compartido/configuracion/datosEstudio.ts`, `index.html` (`<title>`) y `public/favicon.svg` |
 | 2 | ¿Qué correo de contacto usamos? | `contacto@cuatroestudio.dev` (no existe) | `datosEstudio.ts` |
 | 3 | ¿Qué redes mostramos y con qué URL? | GitHub, LinkedIn e Instagram, apuntando a las portadas genéricas | `datosEstudio.ts` |
-| 4 | ¿Cuál es el rol real de cada integrante? | Santiago: Full Stack · Máximo: UI/UX · Ramiro: Frontend · Lucas: Backend | `src/modulos/integrantes/datos/integrantesDatos.ts` |
-| 5 | Descripción, especialidades y herramientas de cada uno | Textos genéricos escritos por mí | `integrantesDatos.ts` |
+| 4 | ~~¿Cuál es el rol real de cada integrante?~~ | **Resuelto:** roles y responsabilidades definidos por el equipo | `src/modulos/integrantes/datos/integrantesDatos.ts` |
+| 5 | Herramientas de cada uno | Descripción y especialidades salen de las responsabilidades. Las **herramientas** siguen siendo provisorias (p. ej. Docker / GitHub Actions / Python para Ramiro) | `integrantesDatos.ts` |
 | 6 | ¿Cuántos proyectos tiene cada uno y cómo se llaman? | Tres por persona: "Proyecto 01–03" | `integrantesDatos.ts` (`crearProyectosPendientes`) |
 | 7 | ¿Qué servicios ofrecemos? | Diseño UI/UX, Desarrollo web, Sistemas a medida, Mantenimiento | `src/modulos/inicio/datos/contenidoInicio.ts` |
 | 8 | ¿Prometemos "respuesta en menos de 48 h hábiles"? | Sí, en la sección de contacto | `contenidoInicio.ts` |
