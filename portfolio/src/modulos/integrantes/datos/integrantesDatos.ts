@@ -52,7 +52,7 @@ export const integrantesDatos: Integrante[] = [
     herramientas: ['Node.js', 'TypeScript', 'SQL'],
     foto: fotoSanti,
     encuadreFoto: '50% 30%',
-    idTema: 'grafito',
+    idTema: 'naranja',
     redes: crearRedes(perfiles.santiago),
     proyectos: crearProyectosDeEjemplo('santiago', perfiles.santiago.github),
   },

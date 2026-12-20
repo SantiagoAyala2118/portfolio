@@ -29,7 +29,7 @@ Requisitos: Node 20 o superior (probado con Node 24).
 
 | Integrante | Slug | Tema | Acento |
 |------------|------|------|--------|
-| Santiago Ayala | `santiago-ayala` | `grafito` (negro) | `#d4d7dc` |
+| Santiago Ayala | `santiago-ayala` | `naranja` (en prueba; `grafito` sigue disponible) | `#ff8c5a` |
 | Máximo Colman | `maximo-colman` | `celeste` | `#8ed1f2` |
 | Ramiro Román | `ramiro-roman` | `azul` | `#6e91ff` |
 | Lucas Zigaran | `lucas-zigaran` | `morado` | `#aa8dfa` |

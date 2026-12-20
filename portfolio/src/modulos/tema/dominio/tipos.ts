@@ -1,5 +1,5 @@
 /** Identificadores de todos los temas disponibles en el sitio. */
-export type IdTema = 'base' | 'grafito' | 'celeste' | 'azul' | 'morado'
+export type IdTema = 'base' | 'naranja' | 'grafito' | 'celeste' | 'azul' | 'morado'
 
 /**
  * Paleta semántica: cada propiedad describe un ROL visual, no un color concreto.

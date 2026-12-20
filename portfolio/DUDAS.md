@@ -20,7 +20,7 @@ Decisiones que tomé por mi cuenta mientras trabajaba solo, para revisarlas junt
 | # | Duda | Qué decidí | Alternativa |
 |---|------|------------|-------------|
 | 9 | No pude abrir los links de Pinterest: Pinterest bloquea la lectura automática | Me guié por las 4 imágenes adjuntas: grilla editorial, columnas de artistas, franjas diagonales y lujo oscuro | Mandarme capturas o el link original (Dribbble/Behance) de esos pines |
-| 10 | Color de Santiago: "negro" | Fondo casi negro con acento **platino** (`#d4d7dc`), porque un acento negro sobre negro no se ve | Mantener el coral (`#FC946D`) como acento de Santiago |
+| 10 | Color de Santiago | **En prueba:** tema `naranja` (acento `#ff8c5a` y fondos cálidos), porque el negro quedaba "muerto" | Volver a `grafito` o probar otro: se cambia `idTema` en `integrantesDatos.ts` |
 | 11 | Tonos de Celeste/Azul/Morado | `#8ed1f2` / `#6e91ff` / `#aa8dfa`, con fondos levemente teñidos | Ajustarlos en `src/modulos/tema/dominio/temas.ts` |
 | 12 | Las fotos tienen fondo gris de estudio | En la galería van en escala de grises y se colorean al pasar el cursor. En el perfil el retrato va casi a color, con el borde inferior fundido | Recortar los fondos (PNG sin fondo) para un look más "editorial" |
 | 13 | Grano tipo película sobre el sitio | Opacidad 4,5 %, casi imperceptible | Quitarlo si lo sienten como "ruido visual" (`GranoPelicula`) |

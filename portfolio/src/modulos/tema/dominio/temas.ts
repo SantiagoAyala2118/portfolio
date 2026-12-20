@@ -26,6 +26,27 @@ export const temas: Record<IdTema, Tema> = {
       metalOscuro: '#60666d',
     },
   },
+  /*
+   * Naranja: mismo coral de la marca pero más encendido, con fondos
+   * cálidos, para que el perfil se distinga del inicio.
+   */
+  naranja: {
+    id: 'naranja',
+    nombre: 'Naranja',
+    paleta: {
+      fondo: '#130d0b',
+      superficie: '#1d1411',
+      superficieElevada: '#35241c',
+      linea: 'rgba(255, 140, 90, 0.17)',
+      acento: '#ff8c5a',
+      acentoTenue: 'rgba(255, 140, 90, 0.16)',
+      texto: '#f3ece8',
+      textoSecundario: '#ab9b93',
+      metalClaro: '#fbf0ea',
+      metalOscuro: '#73594d',
+    },
+  },
+  /* Grafito: el negro original de Santiago, disponible para volver a usarlo */
   grafito: {
     id: 'grafito',
     nombre: 'Negro grafito',
