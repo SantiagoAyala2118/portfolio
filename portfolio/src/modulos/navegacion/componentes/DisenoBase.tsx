@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { GranoPelicula } from '../../../compartido'
+import { FondoAmbiente, GranoPelicula } from '../../../compartido'
 import { CortinaTransicion } from './CortinaTransicion/CortinaTransicion'
 import { Encabezado } from './Encabezado/Encabezado'
 import { PiePagina } from './PiePagina/PiePagina'
@@ -10,6 +10,7 @@ export function DisenoBase({ children }: { children: ReactNode }) {
   return (
     <>
       <RestauradorDesplazamiento />
+      <FondoAmbiente />
       <Encabezado />
       {children}
       <PiePagina />

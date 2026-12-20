@@ -135,6 +135,7 @@ El estado local queda local. Por ejemplo, el proyecto seleccionado vive en `List
 2. `ProveedorTema` escribe las variables `--tema-*` en `<html>`.
 3. `estilos/tokens.css` registra esas variables con `@property` (`syntax: '<color>'`). Así **el navegador interpola el color** en 0,9 s sin trabajo de JavaScript por cuadro.
 4. El brillo metálico (`--metal-gradiente`) se calcula a partir del tema activo. Por eso el "plateado" toma un matiz leve de cada integrante.
+5. El naranja de la marca (o el acento de cada integrante) aparece como **luz, no como bloques**: luz ambiente fija (`FondoAmbiente`), un reflejo cálido dentro del metal, divisores que nacen en el acento y rótulos. Los resplandores siempre llegan a transparente antes de tocar un borde, así nunca se ve un corte de color.
 
 ### Transición entre páginas (misma pestaña)
 

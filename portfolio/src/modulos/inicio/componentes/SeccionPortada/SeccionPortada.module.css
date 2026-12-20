@@ -84,6 +84,10 @@
   border-left: 1px solid var(--tema-linea);
 }
 
+.filaMeta dt {
+  color: var(--tema-acento);
+}
+
 .filaMeta dd {
   margin: 0;
   font-size: 0.82rem;

@@ -62,6 +62,10 @@
   border-bottom: 1px solid var(--tema-linea);
 }
 
+.dato dt {
+  color: var(--tema-acento);
+}
+
 .dato dd {
   margin: 0;
   font-size: 0.95rem;

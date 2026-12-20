@@ -9,6 +9,7 @@ export { atraparFoco } from './utilidades/foco'
 export { BotonMetalico } from './componentes/BotonMetalico/BotonMetalico'
 export { CintaInfinita } from './componentes/CintaInfinita/CintaInfinita'
 export { EncabezadoSeccion } from './componentes/EncabezadoSeccion/EncabezadoSeccion'
+export { FondoAmbiente } from './componentes/FondoAmbiente/FondoAmbiente'
 export { GranoPelicula } from './componentes/GranoPelicula/GranoPelicula'
 export {
   IconoCarpeta,

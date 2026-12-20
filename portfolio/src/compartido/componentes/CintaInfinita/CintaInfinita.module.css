@@ -29,7 +29,7 @@
 
 .contorno {
   color: transparent;
-  -webkit-text-stroke: 1px var(--tema-metal-oscuro);
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--tema-acento) 55%, var(--tema-metal-oscuro));
 }
 
 .separador {

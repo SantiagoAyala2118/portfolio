@@ -29,13 +29,15 @@
 
   /* Metal: derivado del tema activo para que el brillo herede su matiz */
   --metal-medio: color-mix(in oklab, var(--tema-metal-claro) 55%, var(--tema-metal-oscuro));
+  --metal-calido: color-mix(in oklab, var(--tema-acento) 55%, var(--tema-metal-claro));
   --metal-gradiente: linear-gradient(
     100deg,
     var(--tema-metal-oscuro) 0%,
-    var(--tema-metal-claro) 22%,
-    var(--metal-medio) 40%,
-    var(--tema-metal-claro) 54%,
-    var(--tema-metal-oscuro) 76%,
+    var(--tema-metal-claro) 20%,
+    var(--metal-medio) 36%,
+    var(--tema-metal-claro) 48%,
+    var(--metal-calido) 63%,
+    var(--tema-metal-oscuro) 82%,
     var(--metal-medio) 100%
   );
   --metal-borde: linear-gradient(

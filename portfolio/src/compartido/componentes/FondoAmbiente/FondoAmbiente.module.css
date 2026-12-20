@@ -1,0 +1,21 @@
+/*
+ * Cada elipse llega a transparente bien adentro del viewport: el color
+ * nunca termina en un borde visible, solo se desvanece.
+ */
+.fondo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 55% 50% at 100% 0%,
+      color-mix(in oklab, var(--tema-acento) 15%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 50% 45% at 0% 100%,
+      color-mix(in oklab, var(--tema-acento) 11%, transparent),
+      transparent 70%
+    );
+}
