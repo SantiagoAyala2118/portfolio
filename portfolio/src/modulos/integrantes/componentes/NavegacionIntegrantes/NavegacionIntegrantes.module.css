@@ -15,24 +15,23 @@
   gap: 1rem;
 }
 
-/* Barrido con el color del próximo integrante: anticipa su tema */
+/* Resplandor con el color del próximo integrante: anticipa su tema sin bordes duros */
 .relleno {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(
-    90deg,
-    color-mix(in oklab, var(--color-integrante) 16%, transparent),
-    color-mix(in oklab, var(--color-integrante) 4%, transparent)
+  background: radial-gradient(
+    ellipse 55% 42% at 20% 50%,
+    color-mix(in oklab, var(--color-integrante) 22%, transparent),
+    transparent 75%
   );
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.8s var(--curva-salida);
+  opacity: 0;
+  transition: opacity 0.8s var(--curva-salida);
 }
 
 .siguiente:hover .relleno,
 .siguiente:focus-visible .relleno {
-  transform: scaleX(1);
+  opacity: 1;
 }
 
 .nombre {

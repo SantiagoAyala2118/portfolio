@@ -20,6 +20,8 @@
       transparent 60%
     ),
     radial-gradient(900px circle at 85% 10%, var(--tema-acento-tenue), transparent 60%);
+  /* En pantallas bajas el resplandor llegaría al borde inferior: se funde antes */
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
 
 .marco {

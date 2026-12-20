@@ -5,25 +5,27 @@
   isolation: isolate;
 }
 
-/* Arco metálico de fondo, muy tenue */
+/*
+ * Resplandor cálido detrás del llamado a la acción. Las elipses llegan a
+ * transparente ANTES de tocar cualquier borde de la sección: así el recorte
+ * de `overflow: hidden` nunca se ve como una línea.
+ */
 .seccion::before {
   content: '';
   position: absolute;
-  left: 50%;
-  bottom: -60%;
+  inset: 0;
   z-index: -1;
-  width: min(1400px, 140vw);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  translate: -50% 0;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--tema-metal-claro) 7%, transparent),
-    var(--tema-acento-tenue) 55%,
-    transparent
-  );
-  /* Funde el borde superior para que el halo no corte en seco */
-  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+  background:
+    radial-gradient(
+      ellipse 50% 42% at 50% 62%,
+      color-mix(in oklab, var(--tema-acento) 20%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      ellipse 32% 26% at 50% 66%,
+      color-mix(in oklab, var(--tema-metal-claro) 6%, transparent),
+      transparent 75%
+    );
 }
 
 .interior {
