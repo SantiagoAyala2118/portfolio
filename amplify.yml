@@ -1,0 +1,30 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  AWS Amplify Hosting CLÁSICO — configuración de build
+#  Si desplegaste con el NUEVO Amplify, borrá este archivo y customHttp.yml
+#  (ver guia_despliegue.md, paso "Limpieza").
+# ─────────────────────────────────────────────────────────────────────────────
+version: 1
+applications:
+  # La app vive en la subcarpeta portfolio/ del repositorio (monorepo).
+  # Amplify exige que la variable AMPLIFY_MONOREPO_APP_ROOT valga lo mismo.
+  - appRoot: portfolio
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            # Instala y activa la versión de Node definida en portfolio/.nvmrc
+            - nvm install
+            - nvm use
+            - node --version
+            - npm ci --cache .npm --prefer-offline
+        build:
+          commands:
+            # "prebuild" verifica la versión de Node antes de compilar
+            - npm run build
+      artifacts:
+        baseDirectory: dist
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .npm/**/*
