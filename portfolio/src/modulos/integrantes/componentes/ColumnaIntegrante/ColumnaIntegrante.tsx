@@ -26,17 +26,29 @@ export function ColumnaIntegrante({ integrante }: PropiedadesColumnaIntegrante) 
         className={estilos.enlace}
         aria-label={`Ver el perfil de ${nombre} ${apellido}, ${rol}`}
       >
-        <img
-          src={foto}
-          alt=""
-          width={1000}
-          height={1250}
-          loading="lazy"
-          decoding="async"
-          className={estilos.foto}
-          style={{ objectPosition: encuadreFoto }}
-        />
-        <span className={estilos.tinte} aria-hidden="true" />
+        {/*
+          Capas de tamaño fijo (no dependen del ancho de la columna): el hover
+          solo anima opacidad y transform, que la GPU compone sin repintar.
+          Las dos imágenes comparten URL, así que se descargan una sola vez.
+        */}
+        <span className={estilos.capas} aria-hidden="true">
+          <span className={estilos.fotos}>
+            {[estilos.fotoGris, estilos.fotoColor].map((claseFoto) => (
+              <img
+                key={claseFoto}
+                src={foto}
+                alt=""
+                width={1000}
+                height={1250}
+                loading="lazy"
+                decoding="async"
+                className={claseFoto}
+                style={{ objectPosition: encuadreFoto }}
+              />
+            ))}
+          </span>
+          <span className={estilos.tinte} />
+        </span>
         <span className={estilos.ver} aria-hidden="true">
           Ver perfil <IconoFlecha width={14} height={14} />
         </span>

@@ -153,6 +153,7 @@ Las curvas, duraciones y variantes están centralizadas en `compartido/animacion
 | *Code splitting* del perfil y del 404, con precarga en reposo (`requestIdleCallback`) | La home carga menos y el clic al perfil responde enseguida |
 | `LazyMotion` + `domAnimation` + `m.*` (modo `strict`) | Solo se incluyen las funciones de animación que se usan |
 | Marquesina, hovers, rodillos y cambio de tema en **CSS puro** | Cero JavaScript por cuadro |
+| Hover de la galería con capas de **tamaño fijo** (`cqw`), filtros estáticos y crossfade de `opacity` | La foto no se re-escala ni se re-rasteriza: el peor cuadro bajó de ~49 ms a ~14 ms |
 | Scroll y puntero con `requestAnimationFrame` y variables CSS | Sin re-renders de React mientras se desplaza la página |
 | Fuente variable self-hosted (`@fontsource-variable/outfit`) | Una sola fuente para todos los pesos, sin peticiones a terceros |
 

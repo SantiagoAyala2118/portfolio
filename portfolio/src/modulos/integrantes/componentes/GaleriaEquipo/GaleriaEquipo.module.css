@@ -1,8 +1,13 @@
 .galeria {
   --sesgo: clamp(36px, 5vw, 80px);
   --ranura: 6px;
+  /* Más ancho que la columna expandida: la foto nunca deja huecos */
+  --ancho-foto: 52cqw;
   display: flex;
   height: clamp(460px, 76vh, 760px);
+  /* Unidades `cqw` relativas a la galería + aislamiento del recálculo */
+  container-type: inline-size;
+  contain: layout paint;
 }
 
 @media (max-width: 860px) {
