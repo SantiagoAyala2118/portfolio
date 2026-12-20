@@ -102,10 +102,10 @@
     "semantic_hash": "7d04cf464172a306391688a6bc3515c2"
   },
   "portfolio/src/compartido/index.ts": {
-    "mtime": 1797744038.1391847,
-    "seen": 1797744226.9494214,
-    "ast_hash": "0271dcf544274135773bfeb7b203986d",
-    "semantic_hash": "0271dcf544274135773bfeb7b203986d"
+    "mtime": 1797745658.9280295,
+    "seen": 1797745775.6896005,
+    "ast_hash": "345dff0a61be6dc6c7bbbd585a90e6fc",
+    "semantic_hash": "345dff0a61be6dc6c7bbbd585a90e6fc"
   },
   "portfolio/src/compartido/utilidades/clases.ts": {
     "mtime": 1797369847.6438653,
@@ -126,10 +126,10 @@
     "semantic_hash": "1d9174c4736b8fb4af90d3d56e24596b"
   },
   "portfolio/src/main.tsx": {
-    "mtime": 1797370418.0628717,
-    "seen": 1797370878.4524486,
-    "ast_hash": "14c4cd3ad88afd52abd3dd25db3854b7",
-    "semantic_hash": "14c4cd3ad88afd52abd3dd25db3854b7"
+    "mtime": 1797745696.9954772,
+    "seen": 1797745775.6896005,
+    "ast_hash": "08505721834d5e83ac7567d0b5896d12",
+    "semantic_hash": "08505721834d5e83ac7567d0b5896d12"
   },
   "portfolio/src/modulos/errores/paginas/PaginaNoEncontrada.tsx": {
     "mtime": 1797370323.600245,
@@ -198,10 +198,10 @@
     "semantic_hash": "a7eff85f017cf451035d7e65e25d1756"
   },
   "portfolio/src/modulos/integrantes/datos/integrantesDatos.ts": {
-    "mtime": 1797744065.9154043,
-    "seen": 1797744226.9494214,
-    "ast_hash": "475a10ac77d833764b826c397a486849",
-    "semantic_hash": "475a10ac77d833764b826c397a486849"
+    "mtime": 1797745555.312654,
+    "seen": 1797745775.6896005,
+    "ast_hash": "5116e99b0ad4fd13de0d57a6bfe8889a",
+    "semantic_hash": "5116e99b0ad4fd13de0d57a6bfe8889a"
   },
   "portfolio/src/modulos/integrantes/datos/repositorioIntegrantes.ts": {
     "mtime": 1797370150.7421665,
@@ -240,10 +240,10 @@
     "semantic_hash": "50c92d9a88a41784ae0193e94075a6b3"
   },
   "portfolio/src/modulos/navegacion/componentes/DisenoBase.tsx": {
-    "mtime": 1797370125.5333087,
-    "seen": 1797370878.4524486,
-    "ast_hash": "cd75938ba376da7a6800c919615d6c97",
-    "semantic_hash": "cd75938ba376da7a6800c919615d6c97"
+    "mtime": 1797745658.9294724,
+    "seen": 1797745775.6896005,
+    "ast_hash": "ed16e6c1c0cd20738d5ffea30d545cd4",
+    "semantic_hash": "ed16e6c1c0cd20738d5ffea30d545cd4"
   },
   "portfolio/src/modulos/navegacion/componentes/Encabezado/Encabezado.tsx": {
     "mtime": 1797743674.7209885,
@@ -354,16 +354,16 @@
     "semantic_hash": "c668cf60fecaee8f32fcbc6a0bab8485"
   },
   "portfolio/src/modulos/tema/dominio/temas.ts": {
-    "mtime": 1797369794.4386635,
-    "seen": 1797370878.4524486,
-    "ast_hash": "8c1fd9c63e13a3801d0c23bee3fac557",
-    "semantic_hash": "8c1fd9c63e13a3801d0c23bee3fac557"
+    "mtime": 1797745555.3116474,
+    "seen": 1797745775.6896005,
+    "ast_hash": "8f32ea84092847bd3116ed1c0781c9ff",
+    "semantic_hash": "8f32ea84092847bd3116ed1c0781c9ff"
   },
   "portfolio/src/modulos/tema/dominio/tipos.ts": {
-    "mtime": 1797369794.3388062,
-    "seen": 1797370878.4524486,
-    "ast_hash": "18d705126401d20ab940b7f6b2809f92",
-    "semantic_hash": "18d705126401d20ab940b7f6b2809f92"
+    "mtime": 1797745555.3104434,
+    "seen": 1797745775.6896005,
+    "ast_hash": "cdaa326b588053ce67f03b1248623013",
+    "semantic_hash": "cdaa326b588053ce67f03b1248623013"
   },
   "portfolio/src/modulos/tema/hooks/useTema.ts": {
     "mtime": 1797369805.845961,
@@ -436,5 +436,11 @@
     "seen": 1797744226.9494214,
     "ast_hash": "a973086212e50e3cf5e01c6ee1d2679e",
     "semantic_hash": "a973086212e50e3cf5e01c6ee1d2679e"
+  },
+  "portfolio/src/compartido/componentes/FondoAmbiente/FondoAmbiente.tsx": {
+    "mtime": 1797745658.7347405,
+    "seen": 1797745775.6896005,
+    "ast_hash": "390021d73e7e835377b9adcca433c028",
+    "semantic_hash": "390021d73e7e835377b9adcca433c028"
   }
 }
