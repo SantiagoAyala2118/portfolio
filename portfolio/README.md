@@ -13,9 +13,10 @@ npm run dev        # servidor de desarrollo en http://localhost:5173
 npm run build      # typecheck (tsc -b) + build de producción en dist/
 npm run preview    # sirve dist/ para probar el build
 npm run lint       # ESLint
+npm run verificar-mayusculas   # imports que fallarían en Linux por mayúsculas
 ```
 
-Requisitos: Node 20 o superior (probado con Node 24).
+Requisitos: **Node 22.22 o superior**; la versión de referencia está en `.nvmrc` (Node 24). Con nvm: `nvm install && nvm use`. El build corta con un mensaje claro si la versión no alcanza.
 
 ---
 
@@ -202,16 +203,25 @@ No hace falta tocar ningún componente.
 - Clases de CSS Modules en camelCase: `estilos.columnaActiva`.
 - Las utilidades globales de CSS (`texto-metalico`, `etiqueta-meta`, `contenedor`) usan kebab-case.
 
-## 11. Despliegue
+## 11. Despliegue (AWS Amplify)
 
-Es una SPA con `BrowserRouter`: el servidor debe responder con `index.html` en cualquier ruta.
+El paso a paso completo está en [`guia_despliegue.md`](../guia_despliegue.md), en la raíz del repositorio.
 
-| Plataforma | Configuración |
-|------------|---------------|
-| Vercel | `vercel.json` con `{"rewrites":[{"source":"/(.*)","destination":"/"}]}` |
-| Netlify | `public/_redirects` con `/* /index.html 200` |
+| Archivo | Para qué sirve |
+|---------|----------------|
+| `amplify.yml` (raíz) | Build en **Amplify clásico**: monorepo (`appRoot: portfolio`), Node de `.nvmrc` y caché de npm |
+| `customHttp.yml` (raíz) | Cabeceras de seguridad y caché en **Amplify clásico** |
+| `portfolio/amplify.jsonc` | Build y `spa_fallback` en el **nuevo Amplify** |
+| `portfolio/.nvmrc` | Versión de Node usada en Amplify, CI y desarrollo local |
+| `.github/workflows/ci.yml` | En cada push: lint, mayúsculas y build en Linux con Node 22.22 y el de `.nvmrc` |
 
-Estos archivos todavía no están incluidos porque falta definir la plataforma (ver `DUDAS.md`).
+Una vez desplegado, el archivo del Amplify que no se usó se borra (ver la guía, paso "Limpieza").
+
+**Protecciones incluidas:**
+
+- **SPA:** las rutas como `/equipo/santiago-ayala` se sirven con `index.html` (`spa_fallback` o regla de reescritura).
+- **CSP:** se inyecta como `<meta>` en el `index.html` durante el build (`vite.config.ts`), así funciona en cualquier hosting.
+- **Despliegues nuevos:** si alguien tenía el sitio abierto y los archivos cambiaron, la página se recarga una vez (`app/importarConRecarga.ts`).
 
 ## 12. Grafo de módulos
 
@@ -219,7 +229,7 @@ El grafo de conexiones entre módulos se generó con **graphify** y está en `gr
 
 ## Checklist de verificación
 
-- [x] `npm run lint` sin errores
+- [x] `npm run lint` y `npm run verificar-mayusculas` sin errores
 - [x] `npm run build` (incluye `tsc -b` en modo `strict`) sin errores
 - [x] Navegación inicio → perfil → siguiente perfil → `/#equipo` probada en el navegador
 - [x] Modal de proyectos: abre, atrapa el foco, bloquea el scroll de la página, scrollea por dentro y cierra con Escape

@@ -20,7 +20,7 @@ const esMenor = (a, b) => {
 if (minima && esMenor(actual, minima)) {
   console.error(
     `\n✖ Node ${process.versions.node} es demasiado viejo: este proyecto necesita Node ${requisito}.\n` +
-      '  Usá la versión indicada en .nvmrc (por ejemplo: "nvm install && nvm use").\n',
+      '  Usa la versión indicada en .nvmrc (por ejemplo: "nvm install && nvm use").\n',
   )
   process.exit(1)
 }
