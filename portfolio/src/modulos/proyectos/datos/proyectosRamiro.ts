@@ -1,3 +1,7 @@
+import capturaMenu from '../../../capturas/catan-shinobi/menu.jpg'
+import capturaPartida from '../../../capturas/catan-shinobi/partida.jpg'
+import capturaTablero from '../../../capturas/catan-shinobi/tablero.jpg'
+import capturaTutorial from '../../../capturas/catan-shinobi/tutorial.jpg'
 import capturaDashboard from '../../../capturas/infinity-f5/dashboard.jpg'
 import capturaEmergencia from '../../../capturas/infinity-f5/emergenciaClimatica.jpg'
 import capturaFinanzas from '../../../capturas/infinity-f5/finanzas.jpg'
@@ -20,6 +24,7 @@ export const proyectosRamiro: Proyecto[] = [
       formato: 'movil',
       imagenes: [capturaPiezas, capturaInicio, capturaCalendario, capturaEstadisticas],
     },
+    repositorioPrivado: true,
     detalle: {
       problema: {
         texto:
@@ -79,6 +84,7 @@ export const proyectosRamiro: Proyecto[] = [
       formato: 'web',
       imagenes: [capturaDashboard, capturaEmergencia, capturaFinanzas, capturaPanel],
     },
+    repositorioPrivado: true,
     detalle: {
       problema: {
         texto:
@@ -140,6 +146,88 @@ export const proyectosRamiro: Proyecto[] = [
         'Mercado Pago',
         'Cloudinary',
         'Brevo',
+      ],
+    },
+  },
+  {
+    id: 'ramiro-catan-shinobi',
+    titulo: 'Catán Shinobi',
+    resumen: 'Juego de Catán multijugador en tiempo real para el navegador, con un estilo ninja propio.',
+    etiquetas: ['Aplicación web', 'Multijugador', 'Tablero 3D'],
+    ilustracion: 'interfaz',
+    capturas: {
+      formato: 'web',
+      imagenes: [capturaPartida, capturaMenu, capturaTutorial, capturaTablero],
+    },
+    sitio: 'https://catan-jqnb.onrender.com/',
+    repositorio: 'https://github.com/ramirorn/catan',
+    detalle: {
+      problema: {
+        texto: 'Catán es un juego de mesa de 3 o 4 personas, y tiene varias barreras:',
+        puntos: [
+          {
+            titulo: 'Presencialidad',
+            texto: 'hay que estar en el mismo lugar, con el tablero físico.',
+          },
+          {
+            titulo: 'Cuesta empezar',
+            texto:
+              'las reglas (producción, ladrón, puertos, cartas de desarrollo) son complicadas para quien nunca jugó.',
+          },
+          {
+            titulo: 'Conteo manual',
+            texto: 'llevar la cuenta a mano de recursos, puntos y turnos lleva a errores y discusiones.',
+          },
+          {
+            titulo: 'Versiones digitales limitadas',
+            texto: 'suelen ser de pago, exigen instalar algo o no se adaptan bien al celular.',
+          },
+        ],
+      },
+      solucion: {
+        texto:
+          'Catán Shinobi es una aplicación web multijugador en tiempo real, con un estilo ninja propio:',
+        puntos: [
+          {
+            titulo: 'Salas con código',
+            texto:
+              'cualquiera entra desde el navegador, como invitado o con cuenta, sin instalar nada (también se puede instalar como app).',
+          },
+          {
+            titulo: 'El servidor aplica todas las reglas',
+            texto:
+              'valida cada jugada, reparte recursos y lleva la cuenta de turnos y puntos. No hay trampas ni errores de conteo.',
+          },
+          { titulo: 'Tutorial interactivo', texto: '13 lecciones para aprender a jugar.' },
+          {
+            titulo: 'Tablero en 2D o 3D',
+            texto:
+              'con animaciones de dados, resaltado de las casillas que producen, ladrón, comercio, pactos de paz y sonidos originales.',
+          },
+          {
+            titulo: 'Cuentas y tienda',
+            texto:
+              'se gana moneda del juego (Ryō) para comprar fichas y tableros, hay ranking, y un panel de administración.',
+          },
+          {
+            titulo: 'Diseño adaptable',
+            texto: 'funciona en computadora, tablet y celular, también en horizontal.',
+          },
+        ],
+      },
+      arquitectura: {
+        texto:
+          'Cliente en React y Vite, con el tablero 3D en Three.js, y servidor en Node.js con Express. Ambos se comunican en tiempo real con Socket.IO, y las cuentas y los resultados se guardan en PostgreSQL (Neon).',
+      },
+      tecnologias: [
+        'React',
+        'Vite',
+        'Three.js',
+        'Tailwind CSS',
+        'Node.js',
+        'Express',
+        'Socket.IO',
+        'PostgreSQL',
       ],
     },
   },
