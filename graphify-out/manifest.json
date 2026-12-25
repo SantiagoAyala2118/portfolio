@@ -198,10 +198,10 @@
     "semantic_hash": "847431899d34511bb1e085246ddc1299"
   },
   "portfolio/src/modulos/integrantes/datos/integrantesDatos.ts": {
-    "mtime": 1798211089.3570068,
-    "seen": 1798211217.5565524,
-    "ast_hash": "15a3452b8700052a4a469b0fabcdafae",
-    "semantic_hash": "15a3452b8700052a4a469b0fabcdafae"
+    "mtime": 1798212221.7443879,
+    "seen": 1798212336.3208296,
+    "ast_hash": "4f7eb7622c6388a986e751da195528f7",
+    "semantic_hash": "4f7eb7622c6388a986e751da195528f7"
   },
   "portfolio/src/modulos/integrantes/datos/repositorioIntegrantes.ts": {
     "mtime": 1797796708.9076295,
@@ -318,22 +318,22 @@
     "semantic_hash": "fae637bb9282a65087bd025c00e06fa7"
   },
   "portfolio/src/modulos/proyectos/componentes/TarjetaProyecto/TarjetaProyecto.tsx": {
-    "mtime": 1797796708.9366045,
-    "seen": 1798211217.5565524,
-    "ast_hash": "9b23de6f6312b224d41a581c23516eb2",
-    "semantic_hash": "9b23de6f6312b224d41a581c23516eb2"
+    "mtime": 1798212221.7495992,
+    "seen": 1798212336.3208296,
+    "ast_hash": "f01f13650ab80416130195821e37d504",
+    "semantic_hash": "f01f13650ab80416130195821e37d504"
   },
   "portfolio/src/modulos/proyectos/dominio/tipos.ts": {
-    "mtime": 1798211089.3539977,
-    "seen": 1798211217.5565524,
-    "ast_hash": "117f1398a6b18d3c8343375d9e979f82",
-    "semantic_hash": "117f1398a6b18d3c8343375d9e979f82"
+    "mtime": 1798212221.7463872,
+    "seen": 1798212336.3208296,
+    "ast_hash": "1d36b92748be33f9874f1f9abc0f9305",
+    "semantic_hash": "1d36b92748be33f9874f1f9abc0f9305"
   },
   "portfolio/src/modulos/proyectos/index.ts": {
-    "mtime": 1798211089.356006,
-    "seen": 1798211217.5565524,
-    "ast_hash": "88516b8ef81451cc97772d9001ed5225",
-    "semantic_hash": "88516b8ef81451cc97772d9001ed5225"
+    "mtime": 1798212221.7475944,
+    "seen": 1798212336.3208296,
+    "ast_hash": "6d08d7d04ac5e79ed9e513eb59e1c57e",
+    "semantic_hash": "6d08d7d04ac5e79ed9e513eb59e1c57e"
   },
   "portfolio/src/modulos/tema/contexto/ContextoTema.ts": {
     "mtime": 1797796708.9441018,
@@ -420,16 +420,16 @@
     "semantic_hash": "13a3df8d696bfc8113d3f6b32443f055"
   },
   "portfolio/src/modulos/proyectos/componentes/DetalleProyecto/DetalleProyecto.tsx": {
-    "mtime": 1798211089.3580053,
-    "seen": 1798211217.5565524,
-    "ast_hash": "396a4af292550cf04614219ca4eab473",
-    "semantic_hash": "396a4af292550cf04614219ca4eab473"
+    "mtime": 1798212221.7495992,
+    "seen": 1798212336.3208296,
+    "ast_hash": "e0280f05f6789bac2d1c6c3abaa866d4",
+    "semantic_hash": "e0280f05f6789bac2d1c6c3abaa866d4"
   },
   "portfolio/src/modulos/proyectos/componentes/IlustracionProyecto/IlustracionProyecto.tsx": {
-    "mtime": 1797796708.9329593,
-    "seen": 1798211217.5565524,
-    "ast_hash": "12178d412ac24e854539b3f927f923f2",
-    "semantic_hash": "12178d412ac24e854539b3f927f923f2"
+    "mtime": 1798212221.7512755,
+    "seen": 1798212336.3208296,
+    "ast_hash": "479e9ae0936edb0af31beeb2c3a270b0",
+    "semantic_hash": "479e9ae0936edb0af31beeb2c3a270b0"
   },
   "portfolio/src/modulos/proyectos/datos/proyectosDeEjemplo.ts": {
     "mtime": 1797796708.9366045,
@@ -450,9 +450,9 @@
     "semantic_hash": "8e068da0c22bc3be28cb0989955e82ee"
   },
   "portfolio/src/modulos/proyectos/datos/proyectosLucas.ts": {
-    "mtime": 1798211089.1679692,
-    "seen": 1798211217.5565524,
-    "ast_hash": "a88277732725c2e5ecf2c943b61c08e3",
-    "semantic_hash": "a88277732725c2e5ecf2c943b61c08e3"
+    "mtime": 1798212288.7442186,
+    "seen": 1798212336.3208296,
+    "ast_hash": "fc98ccbac380ab5490ea7770fc146f19",
+    "semantic_hash": "fc98ccbac380ab5490ea7770fc146f19"
   }
 }
