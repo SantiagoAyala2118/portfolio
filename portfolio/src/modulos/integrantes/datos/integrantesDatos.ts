@@ -94,10 +94,10 @@ export const integrantesDatos: Integrante[] = [
     apellido: 'Zigaran',
     rol: 'Desarrollador frontend',
     descripcion:
-      'Desarrolla la interfaz web de cada proyecto y se encarga del diseño y el mantenimiento de su modelo de datos.',
+      'Desarrolla interfaces web y móviles: convierte cada idea en pantallas claras, rápidas y accesibles, y cuida la experiencia de quien las usa.',
     ubicacion: 'Argentina',
-    especialidades: ['Interfaces web', 'Modelado de datos', 'Bases de datos'],
-    herramientas: ['React', 'TypeScript', 'SQL'],
+    especialidades: ['Interfaces web', 'Apps móviles', 'Experiencia de usuario'],
+    herramientas: ['React', 'Next.js', 'React Native', 'TypeScript'],
     foto: fotoLucas,
     encuadreFoto: '50% 30%',
     idTema: 'morado',
