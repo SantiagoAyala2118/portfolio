@@ -2,9 +2,11 @@
 
 Portfolio colectivo de un equipo freelance de cuatro integrantes. Tiene una página de inicio con el equipo y los servicios, y un perfil por integrante. Al entrar a un perfil, la paleta del sitio cambia levemente al color de esa persona. La estética es plateada y metálica, con animaciones ágiles y poco ruido visual.
 
-> El nombre "Cuatro Estudio", el correo y las redes son **provisorios**. Ver [`DUDAS.md`](./DUDAS.md).
+> El nombre "Cuatro Estudio", el correo y las redes son **provisorios**. Ver [`DUDAS.md`](./portfolio/DUDAS.md).
 
 ## Inicio rápido
+
+La aplicación está en la carpeta `portfolio/`. Los comandos y las rutas de este documento parten de ahí, salvo que se indique la raíz.
 
 ```bash
 cd portfolio
@@ -16,7 +18,7 @@ npm run lint       # ESLint
 npm run verificar-mayusculas   # imports que fallarían en Linux por mayúsculas
 ```
 
-Requisitos: **Node 22.22 o superior**; la versión de referencia está en `.nvmrc` (Node 24). Con nvm: `nvm install && nvm use`. El build corta con un mensaje claro si la versión no alcanza.
+Requisitos: **Node 22.22 o superior**; la versión de referencia está en `portfolio/.nvmrc` (Node 24). Con nvm: `nvm install && nvm use`. El build corta con un mensaje claro si la versión no alcanza.
 
 ---
 
@@ -206,7 +208,7 @@ No hace falta tocar ningún componente.
 
 ## 11. Despliegue (AWS Amplify)
 
-El paso a paso completo está en [`guia_despliegue.md`](../guia_despliegue.md), en la raíz del repositorio.
+El paso a paso completo está en [`guia_despliegue.md`](./guia_despliegue.md), en la raíz del repositorio.
 
 | Archivo | Para qué sirve |
 |---------|----------------|
