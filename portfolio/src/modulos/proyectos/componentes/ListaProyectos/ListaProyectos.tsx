@@ -25,7 +25,7 @@ export function ListaProyectos({ proyectos, nombreAutor }: PropiedadesListaProye
         etiqueta="Proyectos personales"
         titulo="Proyectos"
         idTitulo="titulo-proyectos"
-        descripcion={`Una selección del trabajo individual de ${nombreAutor}.`}
+        descripcion={`Una selección de los proyectos de ${nombreAutor}.`}
       />
       <m.ul
         className={estilos.grilla}
