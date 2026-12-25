@@ -21,7 +21,9 @@ export interface Proyecto {
   ilustracion: TipoIlustracion
   /** Captura real del proyecto. Si falta, se muestra la ilustración. */
   imagen?: string
-  /** Enlace directo al repositorio en GitHub. */
-  repositorio: string
+  /** Enlace directo al repositorio en GitHub, si es público. */
+  repositorio?: string
+  /** Enlace al proyecto publicado, si está en línea. */
+  sitio?: string
   detalle: DetalleProyecto
 }

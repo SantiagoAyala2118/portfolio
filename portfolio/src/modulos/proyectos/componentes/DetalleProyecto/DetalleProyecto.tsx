@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { BotonMetalico, IconoGithub, Modal } from '../../../../compartido'
+import { BotonMetalico, IconoFlechaDiagonal, IconoGithub, Modal } from '../../../../compartido'
 import type { Proyecto } from '../../dominio/tipos'
 import { IlustracionProyecto } from '../IlustracionProyecto/IlustracionProyecto'
 import estilos from './DetalleProyecto.module.css'
@@ -36,14 +36,28 @@ export function DetalleProyecto({ proyecto, nombreAutor, alCerrar }: Propiedades
                 {proyecto.titulo}
               </h2>
               <p className={estilos.resumen}>{proyecto.resumen}</p>
-              <BotonMetalico
-                href={proyecto.repositorio}
-                target="_blank"
-                rel="noreferrer"
-                icono={<IconoGithub width={17} height={17} />}
-              >
-                Ver en GitHub
-              </BotonMetalico>
+              <div className={estilos.enlaces}>
+                {proyecto.sitio && (
+                  <BotonMetalico
+                    href={proyecto.sitio}
+                    target="_blank"
+                    rel="noreferrer"
+                    icono={<IconoFlechaDiagonal width={17} height={17} />}
+                  >
+                    Ver sitio
+                  </BotonMetalico>
+                )}
+                {proyecto.repositorio && (
+                  <BotonMetalico
+                    href={proyecto.repositorio}
+                    target="_blank"
+                    rel="noreferrer"
+                    icono={<IconoGithub width={17} height={17} />}
+                  >
+                    Ver en GitHub
+                  </BotonMetalico>
+                )}
+              </div>
             </div>
 
             <dl className={estilos.secciones}>

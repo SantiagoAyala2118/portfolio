@@ -37,7 +37,10 @@
 }
 
 .vista {
+  width: 100%;
   aspect-ratio: 16 / 10;
+  /* Con menos de tres tarjetas son más anchas: el título sigue a la vista */
+  max-height: 320px;
 }
 
 /* La ilustración se desliza levemente: solo transform, sin repintar */
