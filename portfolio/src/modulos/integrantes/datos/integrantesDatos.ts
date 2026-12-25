@@ -2,7 +2,13 @@ import fotoLucas from '../../../integrantes/portfolio-lucas.png'
 import fotoMaximo from '../../../integrantes/portfolio-maximo.png'
 import fotoRamiro from '../../../integrantes/portfolio-ramiro.png'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
-import { completarConEjemplos, crearProyectosDeEjemplo, proyectosLucas, proyectosRamiro } from '../../proyectos'
+import {
+  completarConEjemplos,
+  crearProyectosDeEjemplo,
+  proyectosLucas,
+  proyectosRamiro,
+  proyectosSantiago,
+} from '../../proyectos'
 import type { Integrante, RedSocial, TipoRedSocial } from '../dominio/tipos'
 
 /** Perfiles públicos de cada integrante: única fuente de sus URLs. */
@@ -54,7 +60,7 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 30%',
     idTema: 'naranja',
     redes: crearRedes(perfiles.santiago),
-    proyectos: crearProyectosDeEjemplo('santiago', perfiles.santiago.github),
+    proyectos: proyectosSantiago,
   },
   {
     slug: 'maximo-colman',

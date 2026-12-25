@@ -37,7 +37,7 @@ Requisitos: **Node 22.22 o superior**; la versión de referencia está en `.nvmr
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.
 
-**Proyectos:** cada integrante tiene sus tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y los enlaces disponibles ("Ver sitio" y/o "Ver en GitHub"). La vista previa es un plano inclinado con las **capturas** del proyecto; si no tiene, muestra una ilustración hecha en CSS, con la misma inclinación y el color de cada integrante. Si el código no es público, un aviso lo aclara en el lugar de los botones. Ya son reales los proyectos de Lucas y de Ramiro; los de Santiago y Máximo siguen en lorem ipsum.
+**Proyectos:** cada integrante tiene sus tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y los enlaces disponibles ("Ver sitio" y/o "Ver en GitHub"). La vista previa es un plano inclinado con las **capturas** del proyecto; si no tiene, muestra una ilustración hecha en CSS, con la misma inclinación y el color de cada integrante. Si el código no es público, un aviso lo aclara en el lugar de los botones. Ya son reales los proyectos de Santiago, Ramiro y Lucas; los de Máximo siguen en lorem ipsum.
 
 ---
 
