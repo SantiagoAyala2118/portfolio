@@ -198,10 +198,10 @@
     "semantic_hash": "847431899d34511bb1e085246ddc1299"
   },
   "portfolio/src/modulos/integrantes/datos/integrantesDatos.ts": {
-    "mtime": 1798235016.913415,
-    "seen": 1798235195.303859,
-    "ast_hash": "7d6b9e6cca6fd864de86dc84025b2a2e",
-    "semantic_hash": "7d6b9e6cca6fd864de86dc84025b2a2e"
+    "mtime": 1798237049.5412664,
+    "seen": 1798237129.9817083,
+    "ast_hash": "a7988c6c880b0c665b1a606b8482910d",
+    "semantic_hash": "a7988c6c880b0c665b1a606b8482910d"
   },
   "portfolio/src/modulos/integrantes/datos/repositorioIntegrantes.ts": {
     "mtime": 1797796708.9076295,
@@ -312,10 +312,10 @@
     "semantic_hash": "dc632986441ea582e232a26b2195c34a"
   },
   "portfolio/src/modulos/proyectos/componentes/ListaProyectos/ListaProyectos.tsx": {
-    "mtime": 1798235120.694595,
-    "seen": 1798235195.303859,
-    "ast_hash": "9ff29aaac51a32fbe2195075b89e781b",
-    "semantic_hash": "9ff29aaac51a32fbe2195075b89e781b"
+    "mtime": 1798237049.5341947,
+    "seen": 1798237129.9817083,
+    "ast_hash": "7180f2d1c2f410d16738b4457ee88113",
+    "semantic_hash": "7180f2d1c2f410d16738b4457ee88113"
   },
   "portfolio/src/modulos/proyectos/componentes/TarjetaProyecto/TarjetaProyecto.tsx": {
     "mtime": 1798212221.7495992,
@@ -324,16 +324,16 @@
     "semantic_hash": "f01f13650ab80416130195821e37d504"
   },
   "portfolio/src/modulos/proyectos/dominio/tipos.ts": {
-    "mtime": 1798225830.3295875,
-    "seen": 1798225890.8258233,
-    "ast_hash": "4a70d0a63e3073d0815c92ed01cc1fae",
-    "semantic_hash": "4a70d0a63e3073d0815c92ed01cc1fae"
+    "mtime": 1798237049.4878354,
+    "seen": 1798237129.9817083,
+    "ast_hash": "f2110fd06ef5fdb4a4e188bac2f3a5d1",
+    "semantic_hash": "f2110fd06ef5fdb4a4e188bac2f3a5d1"
   },
   "portfolio/src/modulos/proyectos/index.ts": {
-    "mtime": 1798235016.8159668,
-    "seen": 1798235195.303859,
-    "ast_hash": "501b6303c7796d6abf7a3237f82c2518",
-    "semantic_hash": "501b6303c7796d6abf7a3237f82c2518"
+    "mtime": 1798237049.539257,
+    "seen": 1798237129.9817083,
+    "ast_hash": "a53997b4637fca9979eeb67c76bd7855",
+    "semantic_hash": "a53997b4637fca9979eeb67c76bd7855"
   },
   "portfolio/src/modulos/tema/contexto/ContextoTema.ts": {
     "mtime": 1797796708.9441018,
@@ -420,10 +420,10 @@
     "semantic_hash": "13a3df8d696bfc8113d3f6b32443f055"
   },
   "portfolio/src/modulos/proyectos/componentes/DetalleProyecto/DetalleProyecto.tsx": {
-    "mtime": 1798225830.3329463,
-    "seen": 1798225890.8258233,
-    "ast_hash": "bcc35395c0b8674a06865fda0472a9d4",
-    "semantic_hash": "bcc35395c0b8674a06865fda0472a9d4"
+    "mtime": 1798237049.5335114,
+    "seen": 1798237129.9817083,
+    "ast_hash": "15ef0a6e3db1dd94c63b256363f05e35",
+    "semantic_hash": "15ef0a6e3db1dd94c63b256363f05e35"
   },
   "portfolio/src/modulos/proyectos/componentes/IlustracionProyecto/IlustracionProyecto.tsx": {
     "mtime": 1798225080.2559474,
@@ -432,10 +432,10 @@
     "semantic_hash": "68d64fd98ba301ffb94fb78a3778fdca"
   },
   "portfolio/src/modulos/proyectos/datos/proyectosDeEjemplo.ts": {
-    "mtime": 1798222459.7018967,
-    "seen": 1798222568.3894227,
-    "ast_hash": "d8cbe78c566cbd6f34a4eca0ece188b5",
-    "semantic_hash": "d8cbe78c566cbd6f34a4eca0ece188b5"
+    "mtime": 1798237049.5402577,
+    "seen": 1798237129.9817083,
+    "ast_hash": "ed910cfe7d27b62027ee3dc9fe24d5de",
+    "semantic_hash": "ed910cfe7d27b62027ee3dc9fe24d5de"
   },
   "portfolio/src/compartido/componentes/FondoAmbiente/FondoAmbiente.tsx": {
     "mtime": 1797796708.812643,
@@ -462,9 +462,15 @@
     "semantic_hash": "fb32c93874234c5d54ed4376415072cb"
   },
   "portfolio/src/modulos/proyectos/datos/proyectosSantiago.ts": {
-    "mtime": 1798235016.768185,
-    "seen": 1798235195.303859,
-    "ast_hash": "4aaab9318970cb9493a6d4b06a44238b",
-    "semantic_hash": "4aaab9318970cb9493a6d4b06a44238b"
+    "mtime": 1798237049.5362384,
+    "seen": 1798237129.9817083,
+    "ast_hash": "7972bcc42046575db664495569030a12",
+    "semantic_hash": "7972bcc42046575db664495569030a12"
+  },
+  "portfolio/src/modulos/proyectos/datos/proyectoEvita.ts": {
+    "mtime": 1798237057.1381216,
+    "seen": 1798237129.9817083,
+    "ast_hash": "b69f86745f4ab153f56577ffbb261c02",
+    "semantic_hash": "b69f86745f4ab153f56577ffbb261c02"
   }
 }
