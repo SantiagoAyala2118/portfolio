@@ -6,7 +6,7 @@ export type TipoIlustracion = 'interfaz' | 'datos' | 'iconos' | 'gestion'
 
 /** Capturas reales: ocupan el mismo plano inclinado que la ilustración. */
 export interface CapturasProyecto {
-  /** `movil`: pantallas verticales en mosaico. `web`: pantalla apaisada grande. */
+  /** `movil`: pantallas verticales en mosaico. `web`: pantallas apaisadas, o una sola en grande. */
   formato: 'movil' | 'web'
   imagenes: string[]
 }

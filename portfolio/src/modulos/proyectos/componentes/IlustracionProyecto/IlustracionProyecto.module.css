@@ -154,13 +154,18 @@
   aspect-ratio: 780 / 1688;
 }
 
-/* Una pantalla apaisada que ocupa todo el plano */
+/* Pantallas apaisadas de a dos; si hay una sola, ocupa todo el plano */
 .web .plano {
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5%;
 }
 
 .web .captura {
   aspect-ratio: 16 / 10;
+}
+
+.web .captura:only-child {
+  grid-column: 1 / -1;
 }
 
 @media (prefers-reduced-motion: reduce) {

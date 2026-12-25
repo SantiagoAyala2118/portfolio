@@ -39,16 +39,28 @@ const contenidoPorTipo: Record<Exclude<TipoIlustracion, 'iconos'>, () => ReactNo
   ),
 }
 
-/** El mosaico móvil repite pantallas hasta llenar el plano (2 filas de 4). */
-const cantidadPantallasMovil = 8
-const columnasMovil = 4
+/**
+ * Mosaico de cada formato: las pantallas se repiten hasta llenar el plano.
+ * `corrimiento` desplaza cada fila para que una captura no quede debajo de
+ * sí misma. Las columnas deben coincidir con las del CSS.
+ */
+const mosaicoPorFormato: Record<
+  CapturasProyecto['formato'],
+  { columnas: number; filas: number; corrimiento: number }
+> = {
+  movil: { columnas: 4, filas: 2, corrimiento: 2 },
+  web: { columnas: 2, filas: 3, corrimiento: 0 },
+}
 
-/** Corre una pantalla por fila, para que una captura no quede debajo de sí misma. */
-const armarMosaicoMovil = (imagenes: string[]) =>
-  Array.from({ length: cantidadPantallasMovil }, (_, posicion) => {
-    const fila = Math.floor(posicion / columnasMovil)
-    return imagenes[(posicion + fila * 2) % imagenes.length]
+const armarMosaico = ({ formato, imagenes }: CapturasProyecto) => {
+  // Una sola pantalla web se muestra en grande, sin repetirla
+  if (formato === 'web' && imagenes.length === 1) return imagenes
+  const { columnas, filas, corrimiento } = mosaicoPorFormato[formato]
+  return Array.from({ length: columnas * filas }, (_, posicion) => {
+    const fila = Math.floor(posicion / columnas)
+    return imagenes[(posicion + fila * corrimiento) % imagenes.length]
   })
+}
 
 interface PropiedadesIlustracionProyecto {
   tipo: TipoIlustracion
@@ -64,13 +76,10 @@ interface PropiedadesIlustracionProyecto {
  */
 export function IlustracionProyecto({ tipo, capturas, className }: PropiedadesIlustracionProyecto) {
   if (capturas && capturas.imagenes.length > 0) {
-    const { formato, imagenes } = capturas
-    const pantallas = formato === 'movil' ? armarMosaicoMovil(imagenes) : imagenes
-
     return (
-      <span className={unirClases(estilos.ilustracion, estilos[formato], className)} aria-hidden="true">
+      <span className={unirClases(estilos.ilustracion, estilos[capturas.formato], className)} aria-hidden="true">
         <span className={estilos.plano}>
-          {pantallas.map((imagen, posicion) => (
+          {armarMosaico(capturas).map((imagen, posicion) => (
             <img
               key={`${imagen}-${posicion}`}
               src={imagen}
