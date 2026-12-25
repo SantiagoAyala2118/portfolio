@@ -37,7 +37,7 @@ Requisitos: **Node 22.22 o superior**; la versión de referencia está en `.nvmr
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.
 
-**Proyectos:** cada integrante tiene tres tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y el enlace a GitHub. Mientras no haya capturas reales, la vista previa es una ilustración isométrica hecha en CSS que toma el color de cada integrante. Los textos son lorem ipsum.
+**Proyectos:** cada integrante tiene sus tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y los enlaces disponibles ("Ver sitio" y/o "Ver en GitHub"). Mientras no haya capturas reales, la vista previa es una ilustración isométrica hecha en CSS que toma el color de cada integrante. Los proyectos de Lucas son reales; los del resto siguen en lorem ipsum.
 
 ---
 
@@ -183,8 +183,8 @@ No hace falta tocar ningún componente.
 
 ### Habilitar los proyectos reales
 
-1. Reemplazar `crearProyectosDeEjemplo(...)` en `integrantesDatos.ts` por la lista real de proyectos (tipo `Proyecto` en `modulos/proyectos/dominio/tipos.ts`).
-2. Completar `repositorio` con la URL del repositorio y `detalle` con Problema, Solución, Arquitectura y Tecnologías.
+1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y usarla en `integrantesDatos.ts` en lugar de `crearProyectosDeEjemplo(...)`.
+2. Completar `repositorio` (GitHub) y/o `sitio` (proyecto publicado): cada botón aparece solo si existe su enlace. Completar también `detalle` con Problema, Solución, Arquitectura y Tecnologías.
 3. Opcional: agregar `imagen` con una captura. Si falta, se muestra la ilustración según `ilustracion` (`interfaz`, `datos`, `gestion` o `iconos`).
 
 ### Cambiar textos

@@ -2,7 +2,7 @@ import fotoLucas from '../../../integrantes/portfolio-lucas.png'
 import fotoMaximo from '../../../integrantes/portfolio-maximo.png'
 import fotoRamiro from '../../../integrantes/portfolio-ramiro.png'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
-import { crearProyectosDeEjemplo } from '../../proyectos'
+import { crearProyectosDeEjemplo, proyectosLucas } from '../../proyectos'
 import type { Integrante, RedSocial, TipoRedSocial } from '../dominio/tipos'
 
 /** Perfiles públicos de cada integrante: única fuente de sus URLs. */
@@ -92,7 +92,7 @@ export const integrantesDatos: Integrante[] = [
     slug: 'lucas-zigaran',
     nombre: 'Lucas',
     apellido: 'Zigaran',
-    rol: 'Desarrollador frontend y de base de datos',
+    rol: 'Desarrollador frontend',
     descripcion:
       'Desarrolla la interfaz web de cada proyecto y se encarga del diseño y el mantenimiento de su modelo de datos.',
     ubicacion: 'Argentina',
@@ -102,6 +102,6 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 30%',
     idTema: 'morado',
     redes: crearRedes(perfiles.lucas),
-    proyectos: crearProyectosDeEjemplo('lucas', perfiles.lucas.github),
+    proyectos: proyectosLucas,
   },
 ]
