@@ -1,452 +1,458 @@
 {
   "portfolio/src/app/Aplicacion.tsx": {
-    "mtime": 1797370417.9455528,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.7933621,
+    "seen": 1798211217.5555534,
     "ast_hash": "a7a86851a044edf3ff532f5a0ab2d5f4",
     "semantic_hash": "a7a86851a044edf3ff532f5a0ab2d5f4"
   },
   "portfolio/src/app/ProveedoresAplicacion.tsx": {
-    "mtime": 1797370417.6154537,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.7933621,
+    "seen": 1798211217.5565524,
     "ast_hash": "5f9322bc5f3c6dd6a51c649e8e7536f3",
     "semantic_hash": "5f9322bc5f3c6dd6a51c649e8e7536f3"
   },
   "portfolio/src/app/RutasAplicacion.tsx": {
-    "mtime": 1797794794.2818868,
-    "seen": 1797795557.1262012,
-    "ast_hash": "e10adbaab0adb3d9aa2d6f45d1a8d29c",
-    "semantic_hash": "e10adbaab0adb3d9aa2d6f45d1a8d29c"
+    "mtime": 1797796708.802713,
+    "seen": 1798211217.5565524,
+    "ast_hash": "981ad700b52869fbcad57a075e26b044",
+    "semantic_hash": "981ad700b52869fbcad57a075e26b044"
   },
   "portfolio/src/compartido/animaciones/configuracion.ts": {
-    "mtime": 1797370292.7204914,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.8047328,
+    "seen": 1798211217.5565524,
     "ast_hash": "06933e925bd0e795dacb33b095ff5fba",
     "semantic_hash": "06933e925bd0e795dacb33b095ff5fba"
   },
   "portfolio/src/compartido/componentes/BotonMetalico/BotonMetalico.tsx": {
-    "mtime": 1797369957.8068297,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.8068006,
+    "seen": 1798211217.5565524,
     "ast_hash": "ce102b2c1f4214c0517a01052756abaa",
     "semantic_hash": "ce102b2c1f4214c0517a01052756abaa"
   },
   "portfolio/src/compartido/componentes/CintaInfinita/CintaInfinita.tsx": {
-    "mtime": 1797369996.5093906,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.8078277,
+    "seen": 1798211217.5565524,
     "ast_hash": "7d49d554d086e5cfe2479f6d04333613",
     "semantic_hash": "7d49d554d086e5cfe2479f6d04333613"
   },
   "portfolio/src/compartido/componentes/EncabezadoSeccion/EncabezadoSeccion.tsx": {
-    "mtime": 1797743674.7012708,
-    "seen": 1797744226.9494214,
-    "ast_hash": "94eea8a7015ab9d2b7e1d196030bb7e3",
-    "semantic_hash": "94eea8a7015ab9d2b7e1d196030bb7e3"
+    "mtime": 1797796708.8106382,
+    "seen": 1798211217.5565524,
+    "ast_hash": "55f7d6aaa7640a8267fc387f05da64c1",
+    "semantic_hash": "55f7d6aaa7640a8267fc387f05da64c1"
   },
   "portfolio/src/compartido/componentes/GranoPelicula/GranoPelicula.tsx": {
-    "mtime": 1797369996.7518373,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.812643,
+    "seen": 1798211217.5565524,
     "ast_hash": "697b16ecd39ab23cdc8e30f52539ed66",
     "semantic_hash": "697b16ecd39ab23cdc8e30f52539ed66"
   },
   "portfolio/src/compartido/componentes/Iconos/Iconos.tsx": {
-    "mtime": 1797744038.1391847,
-    "seen": 1797744226.9494214,
-    "ast_hash": "17ab290bba7a61bdeab59335180d4c28",
-    "semantic_hash": "17ab290bba7a61bdeab59335180d4c28"
+    "mtime": 1797796708.812643,
+    "seen": 1798211217.5565524,
+    "ast_hash": "4998e3db352178ff26750f4f7e3cdb78",
+    "semantic_hash": "4998e3db352178ff26750f4f7e3cdb78"
   },
   "portfolio/src/compartido/componentes/LineaAnimada/LineaAnimada.tsx": {
-    "mtime": 1797369932.892146,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.816231,
+    "seen": 1798211217.5565524,
     "ast_hash": "462d21331991f084927a3380be4940be",
     "semantic_hash": "462d21331991f084927a3380be4940be"
   },
   "portfolio/src/compartido/componentes/Modal/Modal.tsx": {
-    "mtime": 1797743931.2299292,
-    "seen": 1797744226.9494214,
-    "ast_hash": "ef0ff15182e25b22ae2d5c84894ce087",
-    "semantic_hash": "ef0ff15182e25b22ae2d5c84894ce087"
+    "mtime": 1797796708.8182378,
+    "seen": 1798211217.5565524,
+    "ast_hash": "5f94d0610fa8bc6ffb25064717d57d15",
+    "semantic_hash": "5f94d0610fa8bc6ffb25064717d57d15"
   },
   "portfolio/src/compartido/componentes/Revelar/Revelar.tsx": {
-    "mtime": 1797369932.7688313,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.8182378,
+    "seen": 1798211217.5565524,
     "ast_hash": "824823ca6b5a76ca6a2ad7c3b2a5ce29",
     "semantic_hash": "824823ca6b5a76ca6a2ad7c3b2a5ce29"
   },
   "portfolio/src/compartido/componentes/TextoRevelado/TextoRevelado.tsx": {
-    "mtime": 1797370212.2420948,
-    "seen": 1797370878.4524486,
-    "ast_hash": "3334502dcb9e81fbc7f4caa11fd12a5e",
-    "semantic_hash": "3334502dcb9e81fbc7f4caa11fd12a5e"
+    "mtime": 1797796708.8193967,
+    "seen": 1798211217.5565524,
+    "ast_hash": "2e0ac8d46daa0c3fb0dad8c97ce3049f",
+    "semantic_hash": "2e0ac8d46daa0c3fb0dad8c97ce3049f"
   },
   "portfolio/src/compartido/configuracion/datosEstudio.ts": {
-    "mtime": 1797743738.6242893,
-    "seen": 1797744226.9494214,
-    "ast_hash": "8f2f393e47fce3964d589d3c90724e8a",
-    "semantic_hash": "8f2f393e47fce3964d589d3c90724e8a"
+    "mtime": 1797796708.8193967,
+    "seen": 1798211217.5565524,
+    "ast_hash": "cae4b428990705480f6fc13e4420c28f",
+    "semantic_hash": "cae4b428990705480f6fc13e4420c28f"
   },
   "portfolio/src/compartido/hooks/useDestelloPuntero.ts": {
-    "mtime": 1797370339.4961185,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.822845,
+    "seen": 1798211217.5565524,
     "ast_hash": "5c102fd13f8956b54437d53209e79605",
     "semantic_hash": "5c102fd13f8956b54437d53209e79605"
   },
   "portfolio/src/compartido/hooks/useTeclaEscape.ts": {
-    "mtime": 1797369848.0039244,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.822845,
+    "seen": 1798211217.5565524,
     "ast_hash": "09543d55564381c8a7a0f876179f350d",
     "semantic_hash": "09543d55564381c8a7a0f876179f350d"
   },
   "portfolio/src/compartido/hooks/useTituloDocumento.ts": {
-    "mtime": 1797369847.9177861,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.822845,
+    "seen": 1798211217.5565524,
     "ast_hash": "7d04cf464172a306391688a6bc3515c2",
     "semantic_hash": "7d04cf464172a306391688a6bc3515c2"
   },
   "portfolio/src/compartido/index.ts": {
-    "mtime": 1797745658.9280295,
-    "seen": 1797745775.6896005,
-    "ast_hash": "345dff0a61be6dc6c7bbbd585a90e6fc",
-    "semantic_hash": "345dff0a61be6dc6c7bbbd585a90e6fc"
+    "mtime": 1797796708.822845,
+    "seen": 1798211217.5565524,
+    "ast_hash": "b12a533763bf3895b7aa587e1c65849a",
+    "semantic_hash": "b12a533763bf3895b7aa587e1c65849a"
   },
   "portfolio/src/compartido/utilidades/clases.ts": {
-    "mtime": 1797369847.6438653,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.822845,
+    "seen": 1798211217.5565524,
     "ast_hash": "356ef4d64cb12fd033145ab71ae16d28",
     "semantic_hash": "356ef4d64cb12fd033145ab71ae16d28"
   },
   "portfolio/src/compartido/utilidades/foco.ts": {
-    "mtime": 1797369891.283484,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.822845,
+    "seen": 1798211217.5565524,
     "ast_hash": "682731cdd78205cd49493680f29d96da",
     "semantic_hash": "682731cdd78205cd49493680f29d96da"
   },
   "portfolio/src/compartido/utilidades/formato.ts": {
-    "mtime": 1797743674.7884583,
-    "seen": 1797744226.9494214,
-    "ast_hash": "1d9174c4736b8fb4af90d3d56e24596b",
-    "semantic_hash": "1d9174c4736b8fb4af90d3d56e24596b"
+    "mtime": 1797796708.8287122,
+    "seen": 1798211217.5565524,
+    "ast_hash": "9cce4a66b7a29c03ee5d3138e59d0cfb",
+    "semantic_hash": "9cce4a66b7a29c03ee5d3138e59d0cfb"
   },
   "portfolio/src/main.tsx": {
-    "mtime": 1797745696.9954772,
-    "seen": 1797745775.6896005,
+    "mtime": 1797796708.8858953,
+    "seen": 1798211217.5565524,
     "ast_hash": "08505721834d5e83ac7567d0b5896d12",
     "semantic_hash": "08505721834d5e83ac7567d0b5896d12"
   },
   "portfolio/src/modulos/errores/paginas/PaginaNoEncontrada.tsx": {
-    "mtime": 1797370323.600245,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.8858953,
+    "seen": 1798211217.5565524,
     "ast_hash": "b126370a8fbdd7da4ae02cb7ea46999d",
     "semantic_hash": "b126370a8fbdd7da4ae02cb7ea46999d"
   },
   "portfolio/src/modulos/inicio/componentes/SeccionContacto/SeccionContacto.tsx": {
-    "mtime": 1797743674.7057867,
-    "seen": 1797744226.9494214,
-    "ast_hash": "926d6d2d6beeddaf2e22283e5f6c04d5",
-    "semantic_hash": "926d6d2d6beeddaf2e22283e5f6c04d5"
+    "mtime": 1797796708.8900342,
+    "seen": 1798211217.5565524,
+    "ast_hash": "14573fcafa1f5c6b043cd47c87abc327",
+    "semantic_hash": "14573fcafa1f5c6b043cd47c87abc327"
   },
   "portfolio/src/modulos/inicio/componentes/SeccionEquipo/SeccionEquipo.tsx": {
-    "mtime": 1797743674.703281,
-    "seen": 1797744226.9494214,
-    "ast_hash": "71c77d65008ef9f0d9c4654831aca70d",
-    "semantic_hash": "71c77d65008ef9f0d9c4654831aca70d"
+    "mtime": 1797796708.8923173,
+    "seen": 1798211217.5565524,
+    "ast_hash": "79261c46bf66cf046e6201d31ca7187a",
+    "semantic_hash": "79261c46bf66cf046e6201d31ca7187a"
   },
   "portfolio/src/modulos/inicio/componentes/SeccionPortada/SeccionPortada.tsx": {
-    "mtime": 1797743684.81182,
-    "seen": 1797744226.9494214,
-    "ast_hash": "167e103676c0c6c2969d2605f41e9947",
-    "semantic_hash": "167e103676c0c6c2969d2605f41e9947"
+    "mtime": 1797796708.8923173,
+    "seen": 1798211217.5565524,
+    "ast_hash": "495f4c5789053d8a4edfdf8583fcdfcb",
+    "semantic_hash": "495f4c5789053d8a4edfdf8583fcdfcb"
   },
   "portfolio/src/modulos/inicio/componentes/SeccionServicios/SeccionServicios.tsx": {
-    "mtime": 1797743674.7199402,
-    "seen": 1797744226.9494214,
-    "ast_hash": "d8fbd14f91e6ce9001ec1d8f70e2fa55",
-    "semantic_hash": "d8fbd14f91e6ce9001ec1d8f70e2fa55"
+    "mtime": 1797796708.895759,
+    "seen": 1798211217.5565524,
+    "ast_hash": "93baa3cdd86c9bf928a201d90359a584",
+    "semantic_hash": "93baa3cdd86c9bf928a201d90359a584"
   },
   "portfolio/src/modulos/inicio/datos/contenidoInicio.ts": {
-    "mtime": 1797370344.7020495,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.897001,
+    "seen": 1798211217.5565524,
     "ast_hash": "42e04f52b7ac9395d5995d1a4d4e435d",
     "semantic_hash": "42e04f52b7ac9395d5995d1a4d4e435d"
   },
   "portfolio/src/modulos/inicio/paginas/PaginaInicio.tsx": {
-    "mtime": 1797370397.3508172,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.897001,
+    "seen": 1798211217.5565524,
     "ast_hash": "e8f5add0b9639b3310317e378579db50",
     "semantic_hash": "e8f5add0b9639b3310317e378579db50"
   },
   "portfolio/src/modulos/integrantes/componentes/ColumnaIntegrante/ColumnaIntegrante.tsx": {
-    "mtime": 1797743817.245448,
-    "seen": 1797744226.9494214,
-    "ast_hash": "6aa88527e55886827d71f45cf4335071",
-    "semantic_hash": "6aa88527e55886827d71f45cf4335071"
+    "mtime": 1797796708.8986619,
+    "seen": 1798211217.5565524,
+    "ast_hash": "5e5df2b44cd1080652d8e779a476324d",
+    "semantic_hash": "5e5df2b44cd1080652d8e779a476324d"
   },
   "portfolio/src/modulos/integrantes/componentes/GaleriaEquipo/GaleriaEquipo.tsx": {
-    "mtime": 1797743674.7250533,
-    "seen": 1797744226.9494214,
-    "ast_hash": "2acc88ba90ed5d7310696efd45ac7989",
-    "semantic_hash": "2acc88ba90ed5d7310696efd45ac7989"
+    "mtime": 1797796708.9011889,
+    "seen": 1798211217.5565524,
+    "ast_hash": "3161b0a752310a7f1bc7d54219a00ddc",
+    "semantic_hash": "3161b0a752310a7f1bc7d54219a00ddc"
   },
   "portfolio/src/modulos/integrantes/componentes/NavegacionIntegrantes/NavegacionIntegrantes.tsx": {
-    "mtime": 1797370323.3009498,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9022589,
+    "seen": 1798211217.5565524,
     "ast_hash": "416919caf89977167ac9e9bb38a8d880",
     "semantic_hash": "416919caf89977167ac9e9bb38a8d880"
   },
   "portfolio/src/modulos/integrantes/componentes/PerfilIntegrante/PerfilIntegrante.tsx": {
-    "mtime": 1797743755.3322034,
-    "seen": 1797744226.9494214,
-    "ast_hash": "a7eff85f017cf451035d7e65e25d1756",
-    "semantic_hash": "a7eff85f017cf451035d7e65e25d1756"
+    "mtime": 1797796708.9054382,
+    "seen": 1798211217.5565524,
+    "ast_hash": "847431899d34511bb1e085246ddc1299",
+    "semantic_hash": "847431899d34511bb1e085246ddc1299"
   },
   "portfolio/src/modulos/integrantes/datos/integrantesDatos.ts": {
-    "mtime": 1797745555.312654,
-    "seen": 1797745775.6896005,
-    "ast_hash": "5116e99b0ad4fd13de0d57a6bfe8889a",
-    "semantic_hash": "5116e99b0ad4fd13de0d57a6bfe8889a"
+    "mtime": 1798211089.3570068,
+    "seen": 1798211217.5565524,
+    "ast_hash": "15a3452b8700052a4a469b0fabcdafae",
+    "semantic_hash": "15a3452b8700052a4a469b0fabcdafae"
   },
   "portfolio/src/modulos/integrantes/datos/repositorioIntegrantes.ts": {
-    "mtime": 1797370150.7421665,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9076295,
+    "seen": 1798211217.5565524,
     "ast_hash": "a3a9ddc7133ba99b1cf583c91d4ed618",
     "semantic_hash": "a3a9ddc7133ba99b1cf583c91d4ed618"
   },
   "portfolio/src/modulos/integrantes/dominio/tipos.ts": {
-    "mtime": 1797743738.6177642,
-    "seen": 1797744226.9494214,
-    "ast_hash": "74c62cba500631b695809bd8df77e572",
-    "semantic_hash": "74c62cba500631b695809bd8df77e572"
+    "mtime": 1797796708.9076295,
+    "seen": 1798211217.5565524,
+    "ast_hash": "56aa43e54cbcb0155f7d47ec03fb4229",
+    "semantic_hash": "56aa43e54cbcb0155f7d47ec03fb4229"
   },
   "portfolio/src/modulos/integrantes/hooks/useIntegrantes.ts": {
-    "mtime": 1797370150.8451502,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9106739,
+    "seen": 1798211217.5565524,
     "ast_hash": "255d1ac072cb755499862aa389039247",
     "semantic_hash": "255d1ac072cb755499862aa389039247"
   },
   "portfolio/src/modulos/integrantes/index.ts": {
-    "mtime": 1797743738.619269,
-    "seen": 1797744226.9494214,
-    "ast_hash": "fef47db215d3f2a40587bb4bd4f0c991",
-    "semantic_hash": "fef47db215d3f2a40587bb4bd4f0c991"
+    "mtime": 1797796708.9106739,
+    "seen": 1798211217.5565524,
+    "ast_hash": "528a906b8c93b4c06c72eb9875fe2ee3",
+    "semantic_hash": "528a906b8c93b4c06c72eb9875fe2ee3"
   },
   "portfolio/src/modulos/integrantes/paginas/PaginaIntegrante.tsx": {
-    "mtime": 1797743674.728447,
-    "seen": 1797744226.9494214,
-    "ast_hash": "8b1665535785e475e645fce9467befc7",
-    "semantic_hash": "8b1665535785e475e645fce9467befc7"
+    "mtime": 1797796708.912422,
+    "seen": 1798211217.5565524,
+    "ast_hash": "7cb9c8c37c93a2e233616e9c4e664716",
+    "semantic_hash": "7cb9c8c37c93a2e233616e9c4e664716"
   },
   "portfolio/src/modulos/navegacion/componentes/CortinaTransicion/CortinaTransicion.tsx": {
-    "mtime": 1797370090.9373374,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.912422,
+    "seen": 1798211217.5565524,
     "ast_hash": "50c92d9a88a41784ae0193e94075a6b3",
     "semantic_hash": "50c92d9a88a41784ae0193e94075a6b3"
   },
   "portfolio/src/modulos/navegacion/componentes/DisenoBase.tsx": {
-    "mtime": 1797745658.9294724,
-    "seen": 1797745775.6896005,
-    "ast_hash": "ed16e6c1c0cd20738d5ffea30d545cd4",
-    "semantic_hash": "ed16e6c1c0cd20738d5ffea30d545cd4"
+    "mtime": 1797796708.912422,
+    "seen": 1798211217.5565524,
+    "ast_hash": "c297dbdcded345994b43bc8b279656fd",
+    "semantic_hash": "c297dbdcded345994b43bc8b279656fd"
   },
   "portfolio/src/modulos/navegacion/componentes/Encabezado/Encabezado.tsx": {
-    "mtime": 1797743674.7209885,
-    "seen": 1797744226.9494214,
-    "ast_hash": "ee64d95c3214dbb7136ff2e6d75a9ad5",
-    "semantic_hash": "ee64d95c3214dbb7136ff2e6d75a9ad5"
+    "mtime": 1797796708.9176645,
+    "seen": 1798211217.5565524,
+    "ast_hash": "505de44d5ac0d795be2085bcfdd91926",
+    "semantic_hash": "505de44d5ac0d795be2085bcfdd91926"
   },
   "portfolio/src/modulos/navegacion/componentes/EnlaceTransicion.tsx": {
-    "mtime": 1797370070.8440154,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9176645,
+    "seen": 1798211217.5565524,
     "ast_hash": "50693c40e7b3e23390b55da422de88e7",
     "semantic_hash": "50693c40e7b3e23390b55da422de88e7"
   },
   "portfolio/src/modulos/navegacion/componentes/Logotipo/Logotipo.tsx": {
-    "mtime": 1797370091.1384077,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9209464,
+    "seen": 1798211217.5565524,
     "ast_hash": "c19d8d282def2d94635ccd5ec848bba3",
     "semantic_hash": "c19d8d282def2d94635ccd5ec848bba3"
   },
   "portfolio/src/modulos/navegacion/componentes/PiePagina/PiePagina.tsx": {
-    "mtime": 1797743738.6222904,
-    "seen": 1797744226.9494214,
-    "ast_hash": "b87d11137888a0620167d4bd705040c1",
-    "semantic_hash": "b87d11137888a0620167d4bd705040c1"
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
+    "ast_hash": "06cbf47e12a3e4acc109c28f7297dfd1",
+    "semantic_hash": "06cbf47e12a3e4acc109c28f7297dfd1"
   },
   "portfolio/src/modulos/navegacion/componentes/RestauradorDesplazamiento.tsx": {
-    "mtime": 1797370070.6985173,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
     "ast_hash": "f682389a857b9eaebff3c115aa31530c",
     "semantic_hash": "f682389a857b9eaebff3c115aa31530c"
   },
   "portfolio/src/modulos/navegacion/contexto/ContextoTransicion.ts": {
-    "mtime": 1797370006.2816033,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
     "ast_hash": "3eae080089a8678d946281ddec96c3d0",
     "semantic_hash": "3eae080089a8678d946281ddec96c3d0"
   },
   "portfolio/src/modulos/navegacion/contexto/ProveedorTransicion.tsx": {
-    "mtime": 1797370070.1293485,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
     "ast_hash": "c36ede2698972ca7f1248b79ad5469d1",
     "semantic_hash": "c36ede2698972ca7f1248b79ad5469d1"
   },
   "portfolio/src/modulos/navegacion/hooks/useIrASeccion.ts": {
-    "mtime": 1797370070.5654416,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
     "ast_hash": "d94fbd3b0beee3c29da6e267f30d2f62",
     "semantic_hash": "d94fbd3b0beee3c29da6e267f30d2f62"
   },
   "portfolio/src/modulos/navegacion/hooks/useTransicion.ts": {
-    "mtime": 1797370070.2851012,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
     "ast_hash": "eed2b9ef28088afc8d7f5d663d79621a",
     "semantic_hash": "eed2b9ef28088afc8d7f5d663d79621a"
   },
   "portfolio/src/modulos/navegacion/index.ts": {
-    "mtime": 1797370125.6654449,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
     "ast_hash": "20f2d9b28ae8b6570417beb7a3a854d3",
     "semantic_hash": "20f2d9b28ae8b6570417beb7a3a854d3"
   },
   "portfolio/src/modulos/navegacion/rutas.ts": {
-    "mtime": 1797370070.4726765,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9224708,
+    "seen": 1798211217.5565524,
     "ast_hash": "dc632986441ea582e232a26b2195c34a",
     "semantic_hash": "dc632986441ea582e232a26b2195c34a"
   },
   "portfolio/src/modulos/proyectos/componentes/ListaProyectos/ListaProyectos.tsx": {
-    "mtime": 1797744038.100742,
-    "seen": 1797744226.9494214,
-    "ast_hash": "ace70c084fa98084e87e02597085ddc2",
-    "semantic_hash": "ace70c084fa98084e87e02597085ddc2"
+    "mtime": 1797796708.9366045,
+    "seen": 1798211217.5565524,
+    "ast_hash": "fae637bb9282a65087bd025c00e06fa7",
+    "semantic_hash": "fae637bb9282a65087bd025c00e06fa7"
   },
   "portfolio/src/modulos/proyectos/componentes/TarjetaProyecto/TarjetaProyecto.tsx": {
-    "mtime": 1797744005.203762,
-    "seen": 1797744226.9494214,
+    "mtime": 1797796708.9366045,
+    "seen": 1798211217.5565524,
     "ast_hash": "9b23de6f6312b224d41a581c23516eb2",
     "semantic_hash": "9b23de6f6312b224d41a581c23516eb2"
   },
   "portfolio/src/modulos/proyectos/dominio/tipos.ts": {
-    "mtime": 1797743947.3555264,
-    "seen": 1797744226.9494214,
-    "ast_hash": "b59ef12d0dad80b36b47acfad47ddd27",
-    "semantic_hash": "b59ef12d0dad80b36b47acfad47ddd27"
+    "mtime": 1798211089.3539977,
+    "seen": 1798211217.5565524,
+    "ast_hash": "117f1398a6b18d3c8343375d9e979f82",
+    "semantic_hash": "117f1398a6b18d3c8343375d9e979f82"
   },
   "portfolio/src/modulos/proyectos/index.ts": {
-    "mtime": 1797744038.1180089,
-    "seen": 1797744226.9494214,
-    "ast_hash": "974e2af24735725ea4788e908911188f",
-    "semantic_hash": "974e2af24735725ea4788e908911188f"
+    "mtime": 1798211089.356006,
+    "seen": 1798211217.5565524,
+    "ast_hash": "88516b8ef81451cc97772d9001ed5225",
+    "semantic_hash": "88516b8ef81451cc97772d9001ed5225"
   },
   "portfolio/src/modulos/tema/contexto/ContextoTema.ts": {
-    "mtime": 1797369805.6182048,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9441018,
+    "seen": 1798211217.5565524,
     "ast_hash": "5ff68501633fe7a9ad953fcbb9c0aa76",
     "semantic_hash": "5ff68501633fe7a9ad953fcbb9c0aa76"
   },
   "portfolio/src/modulos/tema/contexto/ProveedorTema.tsx": {
-    "mtime": 1797369805.7418237,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9441018,
+    "seen": 1798211217.5565524,
     "ast_hash": "2250a8a6382009bf9df3a405aac0b3f4",
     "semantic_hash": "2250a8a6382009bf9df3a405aac0b3f4"
   },
   "portfolio/src/modulos/tema/dominio/crearVariablesTema.ts": {
-    "mtime": 1797369794.534454,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9441018,
+    "seen": 1798211217.5565524,
     "ast_hash": "c668cf60fecaee8f32fcbc6a0bab8485",
     "semantic_hash": "c668cf60fecaee8f32fcbc6a0bab8485"
   },
   "portfolio/src/modulos/tema/dominio/temas.ts": {
-    "mtime": 1797745555.3116474,
-    "seen": 1797745775.6896005,
-    "ast_hash": "8f32ea84092847bd3116ed1c0781c9ff",
-    "semantic_hash": "8f32ea84092847bd3116ed1c0781c9ff"
+    "mtime": 1797796708.9441018,
+    "seen": 1798211217.5565524,
+    "ast_hash": "cf2c070da69dd1cc8e1511318d26e339",
+    "semantic_hash": "cf2c070da69dd1cc8e1511318d26e339"
   },
   "portfolio/src/modulos/tema/dominio/tipos.ts": {
-    "mtime": 1797745555.3104434,
-    "seen": 1797745775.6896005,
-    "ast_hash": "cdaa326b588053ce67f03b1248623013",
-    "semantic_hash": "cdaa326b588053ce67f03b1248623013"
+    "mtime": 1797796708.947886,
+    "seen": 1798211217.5565524,
+    "ast_hash": "527c0e9df8759988555a607acc1ae08b",
+    "semantic_hash": "527c0e9df8759988555a607acc1ae08b"
   },
   "portfolio/src/modulos/tema/hooks/useTema.ts": {
-    "mtime": 1797369805.845961,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9484496,
+    "seen": 1798211217.5565524,
     "ast_hash": "f295a81cea7cc0907686e4e2a478d444",
     "semantic_hash": "f295a81cea7cc0907686e4e2a478d444"
   },
   "portfolio/src/modulos/tema/index.ts": {
-    "mtime": 1797369805.9575574,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9484496,
+    "seen": 1798211217.5565524,
     "ast_hash": "52bb0109e94b2cf5bb1d552937bf83e6",
     "semantic_hash": "52bb0109e94b2cf5bb1d552937bf83e6"
   },
   "portfolio/src/nucleo/desplazamiento/contexto/ContextoDesplazamiento.ts": {
-    "mtime": 1797369878.033468,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9484496,
+    "seen": 1798211217.5565524,
     "ast_hash": "fdb59047ccb0699c47ef98d7380c264a",
     "semantic_hash": "fdb59047ccb0699c47ef98d7380c264a"
   },
   "portfolio/src/nucleo/desplazamiento/contexto/ProveedorDesplazamiento.tsx": {
-    "mtime": 1797369878.033468,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.9510665,
+    "seen": 1798211217.5565524,
     "ast_hash": "0965bf6758b9414d727c95e576c99038",
     "semantic_hash": "0965bf6758b9414d727c95e576c99038"
   },
   "portfolio/src/nucleo/desplazamiento/hooks/useDesplazamiento.ts": {
-    "mtime": 1797369878.0388446,
-    "seen": 1797370878.4524486,
+    "mtime": 1797796708.952593,
+    "seen": 1798211217.5565524,
     "ast_hash": "f335134c4acd143cce9f1f9000c06786",
     "semantic_hash": "f335134c4acd143cce9f1f9000c06786"
   },
   "portfolio/src/nucleo/desplazamiento/hooks/useDireccionDesplazamiento.ts": {
-    "mtime": 1797369878.0388446,
-    "seen": 1797370878.455911,
+    "mtime": 1797796708.952593,
+    "seen": 1798211217.5565524,
     "ast_hash": "fff7dd70b09665276bc047e4de09f657",
     "semantic_hash": "fff7dd70b09665276bc047e4de09f657"
   },
   "portfolio/src/nucleo/desplazamiento/index.ts": {
-    "mtime": 1797369878.0388446,
-    "seen": 1797370878.455911,
+    "mtime": 1797796708.952593,
+    "seen": 1798211217.5565524,
     "ast_hash": "84daccc95b7e54fc193a30a2ca329b50",
     "semantic_hash": "84daccc95b7e54fc193a30a2ca329b50"
   },
   "portfolio/src/modulos/errores/index.ts": {
-    "mtime": 1797370892.5244136,
-    "seen": 1797370940.6572556,
+    "mtime": 1797796708.8858953,
+    "seen": 1798211217.5565524,
     "ast_hash": "019f535ecb17215ab2759c218f9bfb13",
     "semantic_hash": "019f535ecb17215ab2759c218f9bfb13"
   },
   "portfolio/src/modulos/integrantes/componentes/RedesIntegrante/RedesIntegrante.tsx": {
-    "mtime": 1797743754.8273146,
-    "seen": 1797744226.9494214,
+    "mtime": 1797796708.9054382,
+    "seen": 1798211217.5565524,
     "ast_hash": "13a3df8d696bfc8113d3f6b32443f055",
     "semantic_hash": "13a3df8d696bfc8113d3f6b32443f055"
   },
   "portfolio/src/modulos/proyectos/componentes/DetalleProyecto/DetalleProyecto.tsx": {
-    "mtime": 1797744022.5355146,
-    "seen": 1797744226.9494214,
-    "ast_hash": "3bcef69024dfa5e2aa4336b44a11b20f",
-    "semantic_hash": "3bcef69024dfa5e2aa4336b44a11b20f"
+    "mtime": 1798211089.3580053,
+    "seen": 1798211217.5565524,
+    "ast_hash": "396a4af292550cf04614219ca4eab473",
+    "semantic_hash": "396a4af292550cf04614219ca4eab473"
   },
   "portfolio/src/modulos/proyectos/componentes/IlustracionProyecto/IlustracionProyecto.tsx": {
-    "mtime": 1797743976.1109192,
-    "seen": 1797744226.9494214,
+    "mtime": 1797796708.9329593,
+    "seen": 1798211217.5565524,
     "ast_hash": "12178d412ac24e854539b3f927f923f2",
     "semantic_hash": "12178d412ac24e854539b3f927f923f2"
   },
   "portfolio/src/modulos/proyectos/datos/proyectosDeEjemplo.ts": {
-    "mtime": 1797743947.5081537,
-    "seen": 1797744226.9494214,
+    "mtime": 1797796708.9366045,
+    "seen": 1798211217.5565524,
     "ast_hash": "a973086212e50e3cf5e01c6ee1d2679e",
     "semantic_hash": "a973086212e50e3cf5e01c6ee1d2679e"
   },
   "portfolio/src/compartido/componentes/FondoAmbiente/FondoAmbiente.tsx": {
-    "mtime": 1797745658.7347405,
-    "seen": 1797745775.6896005,
+    "mtime": 1797796708.812643,
+    "seen": 1798211217.5565524,
     "ast_hash": "390021d73e7e835377b9adcca433c028",
     "semantic_hash": "390021d73e7e835377b9adcca433c028"
   },
   "portfolio/src/app/importarConRecarga.ts": {
-    "mtime": 1797794794.0933604,
-    "seen": 1797795557.1262012,
+    "mtime": 1797796708.802713,
+    "seen": 1798211217.5565524,
     "ast_hash": "8e068da0c22bc3be28cb0989955e82ee",
     "semantic_hash": "8e068da0c22bc3be28cb0989955e82ee"
+  },
+  "portfolio/src/modulos/proyectos/datos/proyectosLucas.ts": {
+    "mtime": 1798211089.1679692,
+    "seen": 1798211217.5565524,
+    "ast_hash": "a88277732725c2e5ecf2c943b61c08e3",
+    "semantic_hash": "a88277732725c2e5ecf2c943b61c08e3"
   }
 }
