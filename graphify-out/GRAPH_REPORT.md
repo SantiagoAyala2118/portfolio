@@ -1,30 +1,32 @@
 # Graph Report - src  (2026-12-25)
 
 ## Corpus Check
-- Corpus is ~11,580 words - fits in a single context window. You may not need a graph.
+- Corpus is ~12,463 words - fits in a single context window. You may not need a graph.
 
 ## Summary
-- 308 nodes · 864 edges · 10 communities
+- 321 nodes · 881 edges · 14 communities (11 shown, 3 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- Compartido + Inicio
-- Proyectos
-- Navegación + Compartido
-- Navegación + Integrantes
-- Integrantes + Proyectos
+- Inicio + Compartido
 - Compartido + Proyectos
-- Tema + Composición de la app
-- Desplazamiento + Entrada
-- Composición de la app + Compartido
-- Compartido
+- Desplazamiento + Composición de la app
+- Integrantes + Compartido
+- Navegación
+- Navegación + Compartido
+- Compartido + Inicio
+- Tema
+- Proyectos
+- Integrantes + Proyectos
+- Proyectos
+- Proyectos
 
 ## God Nodes (most connected - your core abstractions)
 1. `unirClases()` - 24 edges
 2. `TextoRevelado()` - 15 edges
-3. `Integrante` - 13 edges
-4. `Proyecto` - 13 edges
+3. `Proyecto` - 14 edges
+4. `Integrante` - 13 edges
 5. `BotonMetalico()` - 12 edges
 6. `EnlaceTransicion()` - 12 edges
 7. `LineaAnimada()` - 11 edges
@@ -35,78 +37,83 @@
 ## Surprising Connections (you probably didn't know these)
 - `Aplicacion()` --calls--> `DisenoBase()`  [EXTRACTED]
   app/Aplicacion.tsx → modulos/navegacion/componentes/DisenoBase.tsx
-- `ProveedoresAplicacion()` --calls--> `ProveedorDesplazamiento()`  [EXTRACTED]
-  app/ProveedoresAplicacion.tsx → nucleo/desplazamiento/contexto/ProveedorDesplazamiento.tsx
-- `Modal()` --calls--> `useBloqueoDesplazamiento()`  [EXTRACTED]
-  compartido/componentes/Modal/Modal.tsx → nucleo/desplazamiento/hooks/useDesplazamiento.ts
-- `PaginaNoEncontrada()` --calls--> `TextoRevelado()`  [EXTRACTED]
-  modulos/errores/paginas/PaginaNoEncontrada.tsx → compartido/componentes/TextoRevelado/TextoRevelado.tsx
-- `PaginaNoEncontrada()` --calls--> `unirClases()`  [EXTRACTED]
-  modulos/errores/paginas/PaginaNoEncontrada.tsx → compartido/utilidades/clases.ts
+- `ProveedoresAplicacion()` --calls--> `ProveedorTema()`  [EXTRACTED]
+  app/ProveedoresAplicacion.tsx → modulos/tema/contexto/ProveedorTema.tsx
+- `RutasAplicacion()` --calls--> `PaginaInicio()`  [EXTRACTED]
+  app/RutasAplicacion.tsx → modulos/inicio/paginas/PaginaInicio.tsx
+- `PaginaNoEncontrada()` --calls--> `BotonMetalico()`  [EXTRACTED]
+  modulos/errores/paginas/PaginaNoEncontrada.tsx → compartido/componentes/BotonMetalico/BotonMetalico.tsx
+- `PaginaNoEncontrada()` --calls--> `IconoFlecha()`  [EXTRACTED]
+  modulos/errores/paginas/PaginaNoEncontrada.tsx → compartido/componentes/Iconos/Iconos.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (10 total, 0 thin omitted)
+## Communities (14 total, 3 thin omitted)
 
-### Community 0 - "Compartido + Inicio"
-Cohesion: 0.08
-Nodes (33): crearTransicion(), crearVariantesContenedor(), duraciones, escalonado, variantesAparecer, variantesLinea, variantesPalabra, vistaUnaVez (+25 more)
-
-### Community 1 - "Proyectos"
-Cohesion: 0.07
-Nodes (19): PropiedadesDetalleProyecto, armarMosaico(), contenidoPorTipo, mosaicoPorFormato, PropiedadesIlustracionProyecto, PropiedadesListaProyectos, PropiedadesTarjetaProyecto, completarConEjemplos() (+11 more)
-
-### Community 2 - "Navegación + Compartido"
+### Community 0 - "Inicio + Compartido"
 Cohesion: 0.09
-Nodes (20): curvas, FondoAmbiente(), GranoPelicula(), datosEstudio, CortinaTransicion(), variantesMarca, variantesPanel, DisenoBase() (+12 more)
+Nodes (29): cargarPaginaNoEncontrada(), crearTransicion(), CintaInfinita(), PropiedadesCintaInfinita, EncabezadoSeccion(), PropiedadesEncabezadoSeccion, LineaAnimada(), Revelar() (+21 more)
 
-### Community 3 - "Navegación + Integrantes"
-Cohesion: 0.14
-Nodes (21): BotonMetalico(), IconoFlecha(), useTituloDocumento(), PaginaNoEncontrada(), colorDe(), NavegacionIntegrantes(), PaginaIntegrante(), Encabezado() (+13 more)
+### Community 1 - "Compartido + Proyectos"
+Cohesion: 0.09
+Nodes (29): BotonMetalico(), esEnlace(), PropiedadesBotonMetalico, PropiedadesComoBoton, PropiedadesComoEnlace, PropiedadesComunes, Variante, IconoCandado() (+21 more)
 
-### Community 4 - "Integrantes + Proyectos"
-Cohesion: 0.11
-Nodes (19): ColumnaIntegrante(), PropiedadesColumnaIntegrante, GaleriaEquipo(), PropiedadesNavegacionIntegrantes, PropiedadesPerfilIntegrante, presentacionPorRed, PropiedadesRedesIntegrante, integrantesDatos (+11 more)
+### Community 2 - "Desplazamiento + Composición de la app"
+Cohesion: 0.10
+Nodes (21): Aplicacion(), almacenamiento, importarConRecarga(), ProveedoresAplicacion(), cargarPaginaIntegrante(), PaginaIntegrante, PaginaNoEncontrada, RutasAplicacion() (+13 more)
 
-### Community 5 - "Compartido + Proyectos"
+### Community 3 - "Integrantes + Compartido"
+Cohesion: 0.13
+Nodes (19): crearVariantesContenedor(), IconoFlecha(), ColumnaIntegrante(), PropiedadesColumnaIntegrante, GaleriaEquipo(), colorDe(), NavegacionIntegrantes(), PropiedadesNavegacionIntegrantes (+11 more)
+
+### Community 4 - "Navegación"
+Cohesion: 0.16
+Nodes (18): Encabezado(), enlacesMenu, EnlaceTransicion(), esClicSimple(), PropiedadesEnlaceTransicion, Logotipo(), AccionesTransicion, ContextoAccionesTransicion (+10 more)
+
+### Community 5 - "Navegación + Compartido"
+Cohesion: 0.13
+Nodes (12): curvas, FondoAmbiente(), GranoPelicula(), datosEstudio, CortinaTransicion(), variantesMarca, variantesPanel, DisenoBase() (+4 more)
+
+### Community 6 - "Compartido + Inicio"
 Cohesion: 0.15
-Nodes (18): IconoCandado(), IconoCarpeta(), IconoCerrar(), IconoFlechaDiagonal(), IconoGithub(), IconoInstagram(), IconoLinkedin(), propiedadesBase (+10 more)
+Nodes (12): duraciones, escalonado, variantesAparecer, variantesLinea, variantesPalabra, vistaUnaVez, PropiedadesLineaAnimada, PropiedadesRevelar (+4 more)
 
-### Community 6 - "Tema + Composición de la app"
+### Community 7 - "Tema"
+Cohesion: 0.24
+Nodes (14): ContextoTema, ValorContextoTema, actualizarColorNavegador(), PropiedadesProveedorTema, ProveedorTema(), aplicarVariablesTema(), crearVariablesTema(), variablesPorRol (+6 more)
+
+### Community 8 - "Proyectos"
+Cohesion: 0.26
+Nodes (11): PropiedadesIlustracionProyecto, completarConEjemplos(), crearProyectosDeEjemplo(), loremDetalle, PlantillaProyecto, plantillas, CapturasProyecto, DetalleProyecto (+3 more)
+
+### Community 11 - "Integrantes + Proyectos"
 Cohesion: 0.18
-Nodes (17): Aplicacion(), ProveedoresAplicacion(), ProveedorTransicion(), ContextoTema, ValorContextoTema, actualizarColorNavegador(), PropiedadesProveedorTema, ProveedorTema() (+9 more)
+Nodes (5): integrantesDatos, ordenRedes, perfiles, proyectosRamiro, proyectosSantiago
 
-### Community 7 - "Desplazamiento + Entrada"
-Cohesion: 0.17
-Nodes (9): elementoRaiz, AccionesDesplazamiento, ContextoDesplazamiento, DestinoDesplazamiento, OpcionesDesplazamiento, configuracionLenis, desplazarNativo(), ProveedorDesplazamiento() (+1 more)
-
-### Community 8 - "Composición de la app + Compartido"
-Cohesion: 0.19
-Nodes (11): almacenamiento, importarConRecarga(), cargarPaginaIntegrante(), cargarPaginaNoEncontrada(), PaginaIntegrante, PaginaNoEncontrada, RutasAplicacion(), usePrecargaEnReposo() (+3 more)
-
-### Community 9 - "Compartido"
-Cohesion: 0.25
-Nodes (6): esEnlace(), PropiedadesBotonMetalico, PropiedadesComoBoton, PropiedadesComoEnlace, PropiedadesComunes, Variante
+### Community 13 - "Proyectos"
+Cohesion: 0.50
+Nodes (3): PropiedadesDetalleProyecto, PropiedadesListaProyectos, Proyecto
 
 ## Knowledge Gaps
 - **38 isolated node(s):** `almacenamiento`, `Variante`, `PropiedadesComunes`, `PropiedadesComoBoton`, `PropiedadesComoEnlace` (+33 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 91 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 102 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **3 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `cargarPaginaIntegrante()` connect `Composición de la app + Compartido` to `Navegación + Integrantes`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
+- **Why does `cargarPaginaIntegrante()` connect `Desplazamiento + Composición de la app` to `Inicio + Compartido`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
 - **What connects `almacenamiento`, `Variante`, `PropiedadesComunes` to the rest of the system?**
   _38 weakly-connected nodes found - possible missing edges._
-- **Should `Compartido + Inicio` be split into smaller, more focused modules?**
-  _Cohesion score 0.08215488215488216 - nodes in this community are weakly interconnected._
-- **Should `Proyectos` be split into smaller, more focused modules?**
-  _Cohesion score 0.06976744186046512 - nodes in this community are weakly interconnected._
-- **Should `Navegación + Compartido` be split into smaller, more focused modules?**
-  _Cohesion score 0.09102564102564102 - nodes in this community are weakly interconnected._
-- **Should `Navegación + Integrantes` be split into smaller, more focused modules?**
-  _Cohesion score 0.14264264264264265 - nodes in this community are weakly interconnected._
-- **Should `Integrantes + Proyectos` be split into smaller, more focused modules?**
-  _Cohesion score 0.10634920634920635 - nodes in this community are weakly interconnected._
+- **Should `Inicio + Compartido` be split into smaller, more focused modules?**
+  _Cohesion score 0.09438775510204081 - nodes in this community are weakly interconnected._
+- **Why does `RutasAplicacion()` connect `Desplazamiento + Composición de la app` to `Inicio + Compartido`?**
+  _High betweenness centrality (0.003) - this node is a cross-community bridge._
+- **Should `Compartido + Proyectos` be split into smaller, more focused modules?**
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
+- **Should `Desplazamiento + Composición de la app` be split into smaller, more focused modules?**
+  _Cohesion score 0.1006006006006006 - nodes in this community are weakly interconnected._
+- **Should `Integrantes + Compartido` be split into smaller, more focused modules?**
+  _Cohesion score 0.1310483870967742 - nodes in this community are weakly interconnected._

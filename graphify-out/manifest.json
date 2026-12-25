@@ -198,10 +198,10 @@
     "semantic_hash": "847431899d34511bb1e085246ddc1299"
   },
   "portfolio/src/modulos/integrantes/datos/integrantesDatos.ts": {
-    "mtime": 1798222459.7033608,
-    "seen": 1798222568.3894227,
-    "ast_hash": "76f278af06e5a9fa43c392c0c03f33e8",
-    "semantic_hash": "76f278af06e5a9fa43c392c0c03f33e8"
+    "mtime": 1798235016.913415,
+    "seen": 1798235195.303859,
+    "ast_hash": "7d6b9e6cca6fd864de86dc84025b2a2e",
+    "semantic_hash": "7d6b9e6cca6fd864de86dc84025b2a2e"
   },
   "portfolio/src/modulos/integrantes/datos/repositorioIntegrantes.ts": {
     "mtime": 1797796708.9076295,
@@ -312,10 +312,10 @@
     "semantic_hash": "dc632986441ea582e232a26b2195c34a"
   },
   "portfolio/src/modulos/proyectos/componentes/ListaProyectos/ListaProyectos.tsx": {
-    "mtime": 1797796708.9366045,
-    "seen": 1798211217.5565524,
-    "ast_hash": "fae637bb9282a65087bd025c00e06fa7",
-    "semantic_hash": "fae637bb9282a65087bd025c00e06fa7"
+    "mtime": 1798235120.694595,
+    "seen": 1798235195.303859,
+    "ast_hash": "9ff29aaac51a32fbe2195075b89e781b",
+    "semantic_hash": "9ff29aaac51a32fbe2195075b89e781b"
   },
   "portfolio/src/modulos/proyectos/componentes/TarjetaProyecto/TarjetaProyecto.tsx": {
     "mtime": 1798212221.7495992,
@@ -330,10 +330,10 @@
     "semantic_hash": "4a70d0a63e3073d0815c92ed01cc1fae"
   },
   "portfolio/src/modulos/proyectos/index.ts": {
-    "mtime": 1798222459.7018967,
-    "seen": 1798222568.3894227,
-    "ast_hash": "ca1bc9b02b61a1835a847a51b4cc55b3",
-    "semantic_hash": "ca1bc9b02b61a1835a847a51b4cc55b3"
+    "mtime": 1798235016.8159668,
+    "seen": 1798235195.303859,
+    "ast_hash": "501b6303c7796d6abf7a3237f82c2518",
+    "semantic_hash": "501b6303c7796d6abf7a3237f82c2518"
   },
   "portfolio/src/modulos/tema/contexto/ContextoTema.ts": {
     "mtime": 1797796708.9441018,
@@ -460,5 +460,11 @@
     "seen": 1798225890.8258233,
     "ast_hash": "fb32c93874234c5d54ed4376415072cb",
     "semantic_hash": "fb32c93874234c5d54ed4376415072cb"
+  },
+  "portfolio/src/modulos/proyectos/datos/proyectosSantiago.ts": {
+    "mtime": 1798235016.768185,
+    "seen": 1798235195.303859,
+    "ast_hash": "4aaab9318970cb9493a6d4b06a44238b",
+    "semantic_hash": "4aaab9318970cb9493a6d4b06a44238b"
   }
 }
