@@ -17,10 +17,18 @@ export const proyectosLucas: Proyecto[] = [
     ilustracion: 'interfaz',
     sitio: 'https://anima-forge.vercel.app/',
     detalle: {
-      problema: 'Organizar las partidas y los personajes del juego de rol Anima: Beyond Fantasy.',
-      solucion:
-        'Una aplicación web que reúne la gestión de partidas y personajes en un solo lugar, con una cuenta propia para cada usuario.',
-      arquitectura: 'Aplicación desarrollada con Next.js y publicada en Vercel, con registro e inicio de sesión.',
+      problema: {
+        texto:
+          'Organizar las partidas y los personajes del juego de rol Anima: Beyond Fantasy.',
+      },
+      solucion: {
+        texto:
+          'Una aplicación web que reúne la gestión de partidas y personajes en un solo lugar, con una cuenta propia para cada usuario.',
+      },
+      arquitectura: {
+        texto:
+          'Aplicación desarrollada con Next.js y publicada en Vercel, con registro e inicio de sesión.',
+      },
       tecnologias: ['Next.js', 'React', 'Vercel'],
     },
   },
@@ -36,12 +44,18 @@ export const proyectosLucas: Proyecto[] = [
     },
     repositorio: 'https://github.com/Simetriq/biblioteca-ipf',
     detalle: {
-      problema:
-        'Consultar el catálogo, reservar libros y recordar cuándo devolverlos, y que el personal entregue cada ejemplar respetando el orden de las listas de espera.',
-      solucion:
-        'Una app con catálogo, buscador, reservas y recordatorios de devolución. Permite abrir un libro escaneando su código de barras y suma un mostrador para el personal. Si se niega el permiso de cámara o de notificaciones, siempre hay una alternativa.',
-      arquitectura:
-        'Rutas basadas en archivos con Expo Router y rutas protegidas para el personal. El estado se comparte con Context y se guarda en el dispositivo con AsyncStorage. Las listas de espera usan una estructura Cola propia, con tests.',
+      problema: {
+        texto:
+          'Consultar el catálogo, reservar libros y recordar cuándo devolverlos, y que el personal entregue cada ejemplar respetando el orden de las listas de espera.',
+      },
+      solucion: {
+        texto:
+          'Una app con catálogo, buscador, reservas y recordatorios de devolución. Permite abrir un libro escaneando su código de barras y suma un mostrador para el personal. Si se niega el permiso de cámara o de notificaciones, siempre hay una alternativa.',
+      },
+      arquitectura: {
+        texto:
+          'Rutas basadas en archivos con Expo Router y rutas protegidas para el personal. El estado se comparte con Context y se guarda en el dispositivo con AsyncStorage. Las listas de espera usan una estructura Cola propia, con tests.',
+      },
       tecnologias: ['React Native', 'Expo', 'TypeScript', 'Expo Router', 'AsyncStorage', 'Jest'],
     },
   },

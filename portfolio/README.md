@@ -37,7 +37,7 @@ Requisitos: **Node 22.22 o superior**; la versión de referencia está en `.nvmr
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.
 
-**Proyectos:** cada integrante tiene sus tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y los enlaces disponibles ("Ver sitio" y/o "Ver en GitHub"). La vista previa es un plano inclinado con las **capturas** del proyecto; si no tiene, muestra una ilustración hecha en CSS, con la misma inclinación y el color de cada integrante. Los proyectos de Lucas son reales; los del resto siguen en lorem ipsum.
+**Proyectos:** cada integrante tiene sus tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y los enlaces disponibles ("Ver sitio" y/o "Ver en GitHub"). La vista previa es un plano inclinado con las **capturas** del proyecto; si no tiene, muestra una ilustración hecha en CSS, con la misma inclinación y el color de cada integrante. Ya son reales los proyectos de Lucas y LAMARLED, de Ramiro; los demás siguen en lorem ipsum.
 
 ---
 
@@ -184,8 +184,8 @@ No hace falta tocar ningún componente.
 
 ### Habilitar los proyectos reales
 
-1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y usarla en `integrantesDatos.ts` en lugar de `crearProyectosDeEjemplo(...)`.
-2. Completar `repositorio` (GitHub) y/o `sitio` (proyecto publicado): cada botón aparece solo si existe su enlace. Completar también `detalle` con Problema, Solución, Arquitectura y Tecnologías.
+1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y usarla en `integrantesDatos.ts` en lugar de `crearProyectosDeEjemplo(...)`. Si todavía faltan proyectos, `completarConEjemplos(...)` rellena con los de ejemplo hasta llegar a tres.
+2. Completar `repositorio` (GitHub) y/o `sitio` (proyecto publicado): cada botón aparece solo si existe su enlace. Cada sección de `detalle` lleva un `texto` y, si hace falta, una lista de `puntos`. Completar `detalle` con Problema, Solución, Arquitectura y Tecnologías.
 3. Opcional: guardar las capturas en `src/capturas/<proyecto>/` y completar `capturas` con su `formato` (`movil`: mosaico de pantallas verticales; `web`: una pantalla apaisada grande, idealmente 16:10) y sus `imagenes`. Se convierten a WebP al compilar. Si faltan, se muestra la ilustración según `ilustracion` (`interfaz`, `datos`, `gestion` o `iconos`).
 
 ### Cambiar textos

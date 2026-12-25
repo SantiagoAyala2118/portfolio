@@ -1,4 +1,5 @@
 export type { CapturasProyecto, DetalleProyecto, Proyecto, TipoIlustracion } from './dominio/tipos'
-export { crearProyectosDeEjemplo } from './datos/proyectosDeEjemplo'
+export { completarConEjemplos, crearProyectosDeEjemplo } from './datos/proyectosDeEjemplo'
 export { proyectosLucas } from './datos/proyectosLucas'
+export { proyectosRamiro } from './datos/proyectosRamiro'
 export { ListaProyectos } from './componentes/ListaProyectos/ListaProyectos'

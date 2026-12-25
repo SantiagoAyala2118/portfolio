@@ -36,39 +36,52 @@ export function DetalleProyecto({ proyecto, nombreAutor, alCerrar }: Propiedades
                 {proyecto.titulo}
               </h2>
               <p className={estilos.resumen}>{proyecto.resumen}</p>
-              <div className={estilos.enlaces}>
-                {proyecto.sitio && (
-                  <BotonMetalico
-                    href={proyecto.sitio}
-                    target="_blank"
-                    rel="noreferrer"
-                    icono={<IconoFlechaDiagonal width={17} height={17} />}
-                  >
-                    Ver sitio
-                  </BotonMetalico>
-                )}
-                {proyecto.repositorio && (
-                  <BotonMetalico
-                    href={proyecto.repositorio}
-                    target="_blank"
-                    rel="noreferrer"
-                    icono={<IconoGithub width={17} height={17} />}
-                  >
-                    Ver en GitHub
-                  </BotonMetalico>
-                )}
-              </div>
+              {(proyecto.sitio || proyecto.repositorio) && (
+                <div className={estilos.enlaces}>
+                  {proyecto.sitio && (
+                    <BotonMetalico
+                      href={proyecto.sitio}
+                      target="_blank"
+                      rel="noreferrer"
+                      icono={<IconoFlechaDiagonal width={17} height={17} />}
+                    >
+                      Ver sitio
+                    </BotonMetalico>
+                  )}
+                  {proyecto.repositorio && (
+                    <BotonMetalico
+                      href={proyecto.repositorio}
+                      target="_blank"
+                      rel="noreferrer"
+                      icono={<IconoGithub width={17} height={17} />}
+                    >
+                      Ver en GitHub
+                    </BotonMetalico>
+                  )}
+                </div>
+              )}
             </div>
 
             <dl className={estilos.secciones}>
               {[
-                { titulo: 'Problema', texto: proyecto.detalle.problema },
-                { titulo: 'Solución', texto: proyecto.detalle.solucion },
-                { titulo: 'Arquitectura', texto: proyecto.detalle.arquitectura },
-              ].map((seccion) => (
-                <div key={seccion.titulo} className={estilos.seccion}>
-                  <dt className="etiqueta-meta">{seccion.titulo}</dt>
-                  <dd>{seccion.texto}</dd>
+                { titulo: 'Problema', contenido: proyecto.detalle.problema },
+                { titulo: 'Solución', contenido: proyecto.detalle.solucion },
+                { titulo: 'Arquitectura', contenido: proyecto.detalle.arquitectura },
+              ].map(({ titulo, contenido }) => (
+                <div key={titulo} className={estilos.seccion}>
+                  <dt className="etiqueta-meta">{titulo}</dt>
+                  <dd>
+                    <p>{contenido.texto}</p>
+                    {contenido.puntos && (
+                      <ul className={estilos.puntos}>
+                        {contenido.puntos.map((punto) => (
+                          <li key={punto.titulo}>
+                            <strong>{punto.titulo}:</strong> {punto.texto}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </dd>
                 </div>
               ))}
               <div className={estilos.seccion}>

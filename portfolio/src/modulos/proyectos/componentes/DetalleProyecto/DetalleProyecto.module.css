@@ -91,6 +91,34 @@
   color: var(--tema-texto-secundario);
 }
 
+.puntos {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.puntos li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
+/* Viñeta con el acento del integrante, en lugar de números */
+.puntos li::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  left: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--tema-acento);
+  transform: rotate(45deg);
+}
+
+.puntos strong {
+  font-weight: 500;
+  color: var(--tema-texto);
+}
+
 .tecnologias {
   display: flex;
   flex-wrap: wrap;

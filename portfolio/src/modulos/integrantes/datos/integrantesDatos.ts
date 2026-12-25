@@ -2,7 +2,7 @@ import fotoLucas from '../../../integrantes/portfolio-lucas.png'
 import fotoMaximo from '../../../integrantes/portfolio-maximo.png'
 import fotoRamiro from '../../../integrantes/portfolio-ramiro.png'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
-import { crearProyectosDeEjemplo, proyectosLucas } from '../../proyectos'
+import { completarConEjemplos, crearProyectosDeEjemplo, proyectosLucas, proyectosRamiro } from '../../proyectos'
 import type { Integrante, RedSocial, TipoRedSocial } from '../dominio/tipos'
 
 /** Perfiles públicos de cada integrante: única fuente de sus URLs. */
@@ -86,7 +86,7 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 20%',
     idTema: 'azul',
     redes: crearRedes(perfiles.ramiro),
-    proyectos: crearProyectosDeEjemplo('ramiro', perfiles.ramiro.github),
+    proyectos: completarConEjemplos(proyectosRamiro, 'ramiro', perfiles.ramiro.github),
   },
   {
     slug: 'lucas-zigaran',

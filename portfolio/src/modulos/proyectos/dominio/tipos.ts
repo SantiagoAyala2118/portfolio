@@ -11,11 +11,22 @@ export interface CapturasProyecto {
   imagenes: string[]
 }
 
+export interface PuntoDetalle {
+  titulo: string
+  texto: string
+}
+
+/** Sección del modal: un párrafo y, si hace falta, una lista de puntos. */
+export interface SeccionDetalle {
+  texto: string
+  puntos?: PuntoDetalle[]
+}
+
 /** Contenido del modal de detalle. */
 export interface DetalleProyecto {
-  problema: string
-  solucion: string
-  arquitectura: string
+  problema: SeccionDetalle
+  solucion: SeccionDetalle
+  arquitectura: SeccionDetalle
   tecnologias: string[]
 }
 
