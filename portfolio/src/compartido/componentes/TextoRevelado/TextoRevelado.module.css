@@ -6,12 +6,15 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  /* Holgura para que los descendentes (g, p, y) no queden recortados */
-  padding-block: 0.06em 0.12em;
-  margin-block: -0.06em -0.12em;
+  /* Holgura para tildes en mayúscula (Á) y descendentes (g, p, y) */
+  padding-block: 0.16em 0.12em;
+  margin-block: -0.16em -0.12em;
 }
 
 .palabra {
   display: inline-block;
+  /* El metal solo se pinta dentro de la caja: se agranda sin mover el texto */
+  padding-block: 0.16em 0.12em;
+  margin-block: -0.16em -0.12em;
   will-change: transform;
 }
