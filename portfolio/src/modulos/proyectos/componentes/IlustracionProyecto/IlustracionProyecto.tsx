@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { unirClases } from '../../../../compartido'
-import type { TipoIlustracion } from '../../dominio/tipos'
+import type { CapturasProyecto, TipoIlustracion } from '../../dominio/tipos'
 import estilos from './IlustracionProyecto.module.css'
 
 const cantidadPaneles = 9
@@ -39,22 +39,48 @@ const contenidoPorTipo: Record<Exclude<TipoIlustracion, 'iconos'>, () => ReactNo
   ),
 }
 
+/** El mosaico móvil repite pantallas hasta llenar el plano (2 filas de 4). */
+const cantidadPantallasMovil = 8
+const columnasMovil = 4
+
+/** Corre una pantalla por fila, para que una captura no quede debajo de sí misma. */
+const armarMosaicoMovil = (imagenes: string[]) =>
+  Array.from({ length: cantidadPantallasMovil }, (_, posicion) => {
+    const fila = Math.floor(posicion / columnasMovil)
+    return imagenes[(posicion + fila * 2) % imagenes.length]
+  })
+
 interface PropiedadesIlustracionProyecto {
   tipo: TipoIlustracion
-  /** Captura real: si existe, reemplaza a la ilustración generada. */
-  imagen?: string
+  /** Capturas reales: si existen, reemplazan a los paneles generados. */
+  capturas?: CapturasProyecto
   className?: string
 }
 
 /**
- * Vista isométrica de una interfaz, generada solo con CSS (sin imágenes).
- * Toma el color de acento del tema activo, así que cambia con cada integrante.
+ * Vista isométrica del proyecto: sus capturas o, si no hay, una interfaz
+ * generada solo con CSS que toma el color de acento del tema activo.
+ * Las dos comparten el mismo plano, así que la inclinación es idéntica.
  */
-export function IlustracionProyecto({ tipo, imagen, className }: PropiedadesIlustracionProyecto) {
-  if (imagen) {
+export function IlustracionProyecto({ tipo, capturas, className }: PropiedadesIlustracionProyecto) {
+  if (capturas && capturas.imagenes.length > 0) {
+    const { formato, imagenes } = capturas
+    const pantallas = formato === 'movil' ? armarMosaicoMovil(imagenes) : imagenes
+
     return (
-      <span className={unirClases(estilos.ilustracion, className)}>
-        <img src={imagen} alt="" className={estilos.imagen} loading="lazy" decoding="async" />
+      <span className={unirClases(estilos.ilustracion, estilos[formato], className)} aria-hidden="true">
+        <span className={estilos.plano}>
+          {pantallas.map((imagen, posicion) => (
+            <img
+              key={`${imagen}-${posicion}`}
+              src={imagen}
+              alt=""
+              className={estilos.captura}
+              loading="lazy"
+              decoding="async"
+            />
+          ))}
+        </span>
       </span>
     )
   }

@@ -10,7 +10,7 @@ Solo queda **contenido real** por definir. El sitio funciona con valores proviso
 | ¿Cuáles son los proyectos reales de Santiago, Máximo y Ramiro? | Tres de ejemplo por persona, con textos en lorem ipsum. Los de Lucas ya están cargados | `src/modulos/proyectos/datos/` (un archivo por integrante, como `proyectosLucas.ts`) |
 | ¿Lucas confirma los textos de AnimaForge? | Breves, basados solo en lo que muestra la página de ingreso. Falta saber si el repositorio es público | `src/modulos/proyectos/datos/proyectosLucas.ts` |
 | ¿Cuál es el repositorio de cada proyecto? | En los proyectos de ejemplo, "Ver en GitHub" apunta al **perfil** del integrante | Campo `repositorio` de cada proyecto |
-| ¿Hay capturas de los proyectos? | Ilustración isométrica generada en CSS | Campo `imagen` de cada proyecto |
+| ¿Hay capturas de los proyectos? | Biblioteca IPF ya tiene las suyas; falta la de AnimaForge y las del resto. Mientras tanto se muestra la ilustración en CSS | `src/capturas/` y campo `capturas` de cada proyecto |
 | ¿Qué servicios ofrecemos? | Diseño UI/UX, Desarrollo web, Sistemas a medida, Mantenimiento | `src/modulos/inicio/datos/contenidoInicio.ts` |
 | ¿Prometemos "respuesta en menos de 48 h hábiles"? | Sí, en la sección de contacto | `contenidoInicio.ts` |
 | ¿Queremos un formulario de contacto real? | Botón `mailto:` (Formspree, EmailJS o backend propio son opciones) | `src/modulos/inicio/componentes/SeccionContacto/` |

@@ -22,7 +22,7 @@ export function DetalleProyecto({ proyecto, nombreAutor, alCerrar }: Propiedades
       {proyecto && (
         <article className={estilos.detalle}>
           <header className={estilos.portada}>
-            <IlustracionProyecto tipo={proyecto.ilustracion} imagen={proyecto.imagen} className={estilos.vista} />
+            <IlustracionProyecto tipo={proyecto.ilustracion} capturas={proyecto.capturas} className={estilos.vista} />
             <div className={estilos.leyenda}>
               <span className={estilos.leyendaTitulo}>{proyecto.titulo}</span>
               <span className="etiqueta-meta">{proyecto.etiquetas.join(' · ')}</span>

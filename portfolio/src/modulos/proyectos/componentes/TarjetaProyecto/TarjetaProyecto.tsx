@@ -22,7 +22,7 @@ export function TarjetaProyecto({ proyecto, alSeleccionar }: PropiedadesTarjetaP
         onClick={() => alSeleccionar(proyecto)}
         aria-haspopup="dialog"
       >
-        <IlustracionProyecto tipo={proyecto.ilustracion} imagen={proyecto.imagen} className={estilos.vista} />
+        <IlustracionProyecto tipo={proyecto.ilustracion} capturas={proyecto.capturas} className={estilos.vista} />
         <span className={estilos.cuerpo}>
           <span className={estilos.cabecera}>
             <IconoCarpeta width={17} height={17} className={estilos.carpeta} />

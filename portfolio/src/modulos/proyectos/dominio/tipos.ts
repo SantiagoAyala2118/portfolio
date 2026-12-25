@@ -4,6 +4,13 @@
  */
 export type TipoIlustracion = 'interfaz' | 'datos' | 'iconos' | 'gestion'
 
+/** Capturas reales: ocupan el mismo plano inclinado que la ilustración. */
+export interface CapturasProyecto {
+  /** `movil`: pantallas verticales en mosaico. `web`: pantalla apaisada grande. */
+  formato: 'movil' | 'web'
+  imagenes: string[]
+}
+
 /** Contenido del modal de detalle. */
 export interface DetalleProyecto {
   problema: string
@@ -19,8 +26,8 @@ export interface Proyecto {
   resumen: string
   etiquetas: string[]
   ilustracion: TipoIlustracion
-  /** Captura real del proyecto. Si falta, se muestra la ilustración. */
-  imagen?: string
+  /** Capturas del proyecto. Si faltan, se muestra la ilustración. */
+  capturas?: CapturasProyecto
   /** Enlace directo al repositorio en GitHub, si es público. */
   repositorio?: string
   /** Enlace al proyecto publicado, si está en línea. */

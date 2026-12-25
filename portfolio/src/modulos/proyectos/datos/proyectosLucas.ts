@@ -1,3 +1,7 @@
+import capturaBuscador from '../../../capturas/biblioteca-ipf/buscador.png'
+import capturaCatalogo from '../../../capturas/biblioteca-ipf/catalogo.png'
+import capturaMisReservas from '../../../capturas/biblioteca-ipf/misReservas.png'
+import capturaReserva from '../../../capturas/biblioteca-ipf/reserva.png'
 import type { Proyecto } from '../dominio/tipos'
 
 /**
@@ -26,6 +30,10 @@ export const proyectosLucas: Proyecto[] = [
     resumen: 'App móvil para la biblioteca del Instituto Politécnico Formosa.',
     etiquetas: ['App móvil', 'React Native', 'Proyecto académico'],
     ilustracion: 'gestion',
+    capturas: {
+      formato: 'movil',
+      imagenes: [capturaMisReservas, capturaCatalogo, capturaBuscador, capturaReserva],
+    },
     repositorio: 'https://github.com/Simetriq/biblioteca-ipf',
     detalle: {
       problema:

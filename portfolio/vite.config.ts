@@ -3,11 +3,17 @@ import { defineConfig, type Plugin } from 'vite'
 import { imagetools } from 'vite-imagetools'
 
 /**
- * Las fotos de `src/integrantes` pesan ~1.8 MB cada una en PNG.
- * Se convierten a WebP en tiempo de compilación sin tocar los originales,
- * así el proceso es reproducible y los archivos fuente quedan intactos.
+ * Ancho máximo (px) de las imágenes de cada carpeta de `src/`.
+ * Se convierten a WebP en tiempo de compilación sin tocar los originales
+ * (las fotos pesan ~1.8 MB en PNG), así el proceso es reproducible y los
+ * archivos fuente quedan intactos. Nunca se agrandan.
  */
-const esFotoDeIntegrante = (url: URL) => url.pathname.includes('/integrantes/')
+const anchoPorCarpeta = { integrantes: '1000', capturas: '1400' }
+
+const optimizarImagen = (url: URL) => {
+  const regla = Object.entries(anchoPorCarpeta).find(([carpeta]) => url.pathname.includes(`/${carpeta}/`))
+  return new URLSearchParams(regla && { format: 'webp', w: regla[1], quality: '78' })
+}
 
 /**
  * Política de seguridad de contenido (CSP): el navegador solo ejecuta y
@@ -54,12 +60,7 @@ const inyectarPoliticaSeguridad = (): Plugin => ({
 export default defineConfig({
   plugins: [
     react(),
-    imagetools({
-      defaultDirectives: (url) =>
-        esFotoDeIntegrante(url)
-          ? new URLSearchParams({ format: 'webp', w: '1000', quality: '78' })
-          : new URLSearchParams(),
-    }),
+    imagetools({ defaultDirectives: optimizarImagen }),
     inyectarPoliticaSeguridad(),
   ],
 })
