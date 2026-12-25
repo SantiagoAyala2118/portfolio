@@ -53,7 +53,7 @@ const plantillas: PlantillaProyecto[] = [
  * Fábrica: genera los proyectos de ejemplo de un integrante.
  * `repositorio` apunta, por ahora, a su perfil de GitHub.
  */
-export const crearProyectosDeEjemplo = (prefijo: string, repositorio: string): Proyecto[] =>
+const crearProyectosDeEjemplo = (prefijo: string, repositorio: string): Proyecto[] =>
   plantillas.map(({ tecnologias, ...plantilla }, posicion) => ({
     ...plantilla,
     id: `${prefijo}-${posicion + 1}`,

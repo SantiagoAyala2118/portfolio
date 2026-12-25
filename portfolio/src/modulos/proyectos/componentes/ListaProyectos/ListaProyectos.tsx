@@ -22,7 +22,7 @@ export function ListaProyectos({ proyectos, nombreAutor }: PropiedadesListaProye
   return (
     <section className={estilos.seccion} aria-labelledby="titulo-proyectos">
       <EncabezadoSeccion
-        etiqueta="Proyectos personales"
+        etiqueta="Proyectos seleccionados"
         titulo="Proyectos"
         idTitulo="titulo-proyectos"
         descripcion={`Una selección de los proyectos de ${nombreAutor}.`}

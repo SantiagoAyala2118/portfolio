@@ -31,7 +31,7 @@ export function DetalleProyecto({ proyecto, nombreAutor, alCerrar }: Propiedades
 
           <div className={estilos.cuerpo}>
             <div className={estilos.presentacion}>
-              <p className="etiqueta-meta">Proyecto de {nombreAutor}</p>
+              <p className="etiqueta-meta">Proyecto {proyecto.enEquipo ? 'del equipo' : `de ${nombreAutor}`}</p>
               <h2 id={idTitulo} className={estilos.titulo}>
                 {proyecto.titulo}
               </h2>

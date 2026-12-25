@@ -8,3 +8,16 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: clamp(0.85rem, 1.6vw, 1.25rem);
 }
+
+/* Con cuatro tarjetas pasa de 1 a 2 y a 4 columnas: nunca deja una sola abajo */
+@media (min-width: 700px) {
+  .grilla:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1360px) {
+  .grilla:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

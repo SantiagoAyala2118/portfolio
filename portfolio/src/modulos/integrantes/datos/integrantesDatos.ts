@@ -4,7 +4,7 @@ import fotoRamiro from '../../../integrantes/portfolio-ramiro.png'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
 import {
   completarConEjemplos,
-  crearProyectosDeEjemplo,
+  proyectoEvita,
   proyectosLucas,
   proyectosRamiro,
   proyectosSantiago,
@@ -60,7 +60,7 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 30%',
     idTema: 'naranja',
     redes: crearRedes(perfiles.santiago),
-    proyectos: proyectosSantiago,
+    proyectos: [proyectoEvita, ...proyectosSantiago],
   },
   {
     slug: 'maximo-colman',
@@ -76,7 +76,7 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 25%',
     idTema: 'celeste',
     redes: crearRedes(perfiles.maximo),
-    proyectos: crearProyectosDeEjemplo('maximo', perfiles.maximo.github),
+    proyectos: completarConEjemplos([proyectoEvita], 'maximo', perfiles.maximo.github),
   },
   {
     slug: 'ramiro-roman',
@@ -92,7 +92,7 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 20%',
     idTema: 'azul',
     redes: crearRedes(perfiles.ramiro),
-    proyectos: completarConEjemplos(proyectosRamiro, 'ramiro', perfiles.ramiro.github),
+    proyectos: [proyectoEvita, ...proyectosRamiro],
   },
   {
     slug: 'lucas-zigaran',
@@ -108,6 +108,6 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 30%',
     idTema: 'morado',
     redes: crearRedes(perfiles.lucas),
-    proyectos: proyectosLucas,
+    proyectos: [proyectoEvita, ...proyectosLucas],
   },
 ]

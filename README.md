@@ -39,7 +39,7 @@ Requisitos: **Node 22.22 o superior**; la versión de referencia está en `portf
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.
 
-**Proyectos:** cada integrante tiene sus tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y los enlaces disponibles ("Ver sitio" y/o "Ver en GitHub"). La vista previa es un plano inclinado con las **capturas** del proyecto; si no tiene, muestra una ilustración hecha en CSS, con la misma inclinación y el color de cada integrante. Si el código no es público, un aviso lo aclara en el lugar de los botones. Ya son reales los proyectos de Santiago, Ramiro y Lucas; los de Máximo siguen en lorem ipsum.
+**Proyectos:** cada integrante tiene sus tarjetas, una al lado de la otra: vista previa, título, resumen y etiquetas. Al hacer clic se abre un modal amplio con la portada del proyecto, **Problema, Solución, Arquitectura, Tecnologías** y los enlaces disponibles ("Ver sitio" y/o "Ver en GitHub"). La vista previa es un plano inclinado con las **capturas** del proyecto; si no tiene, muestra una ilustración hecha en CSS, con la misma inclinación y el color de cada integrante. Si el código no es público, un aviso lo aclara en el lugar de los botones. **PGD Evita** es de los cuatro: se define una sola vez en `proyectoEvita.ts` y abre la lista de cada perfil. Ya son reales los demás proyectos de Santiago, Ramiro y Lucas; los propios de Máximo siguen en lorem ipsum.
 
 ---
 
@@ -186,7 +186,7 @@ No hace falta tocar ningún componente.
 
 ### Habilitar los proyectos reales
 
-1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y usarla en `integrantesDatos.ts` en lugar de `crearProyectosDeEjemplo(...)`. Si todavía faltan proyectos, `completarConEjemplos(...)` rellena con los de ejemplo hasta llegar a tres.
+1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y sumarla en `integrantesDatos.ts` después de `proyectoEvita`. Si todavía faltan proyectos, `completarConEjemplos(...)` rellena con los de ejemplo hasta llegar a tres. Si lo hizo todo el equipo, usar `enEquipo: true`.
 2. Completar `repositorio` (GitHub) y/o `sitio` (proyecto publicado): cada botón aparece solo si existe su enlace. Si el código no es público, usar `repositorioPrivado: true` para mostrar el aviso. Cada sección de `detalle` lleva un `texto` y, si hace falta, una lista de `puntos`. Completar `detalle` con Problema, Solución, Arquitectura y Tecnologías.
 3. Opcional: guardar las capturas en `src/capturas/<proyecto>/` y completar `capturas` con su `formato` (`movil`: mosaico de pantallas verticales; `web`: pantallas apaisadas 16:10, de a dos o una sola en grande) y sus `imagenes`. Se convierten a WebP al compilar. Si faltan, se muestra la ilustración según `ilustracion` (`interfaz`, `datos`, `gestion` o `iconos`).
 

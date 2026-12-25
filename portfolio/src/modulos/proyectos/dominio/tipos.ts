@@ -43,6 +43,8 @@ export interface Proyecto {
   repositorio?: string
   /** Muestra un aviso en lugar del enlace, para explicar por qué no está. */
   repositorioPrivado?: boolean
+  /** Lo hizo el equipo completo: el modal no lo atribuye a una sola persona. */
+  enEquipo?: boolean
   /** Enlace al proyecto publicado, si está en línea. */
   sitio?: string
   detalle: DetalleProyecto
