@@ -1,5 +1,5 @@
 import { useId } from 'react'
-import { BotonMetalico, IconoFlechaDiagonal, IconoGithub, Modal } from '../../../../compartido'
+import { BotonMetalico, IconoCandado, IconoFlechaDiagonal, IconoGithub, Modal } from '../../../../compartido'
 import type { Proyecto } from '../../dominio/tipos'
 import { IlustracionProyecto } from '../IlustracionProyecto/IlustracionProyecto'
 import estilos from './DetalleProyecto.module.css'
@@ -59,6 +59,12 @@ export function DetalleProyecto({ proyecto, nombreAutor, alCerrar }: Propiedades
                     </BotonMetalico>
                   )}
                 </div>
+              )}
+              {proyecto.repositorioPrivado && (
+                <p className={estilos.avisoPrivado}>
+                  <IconoCandado width={16} height={16} />
+                  Proyecto con repositorio privado: el código no está disponible públicamente.
+                </p>
               )}
             </div>
 

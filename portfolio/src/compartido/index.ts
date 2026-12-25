@@ -12,6 +12,7 @@ export { EncabezadoSeccion } from './componentes/EncabezadoSeccion/EncabezadoSec
 export { FondoAmbiente } from './componentes/FondoAmbiente/FondoAmbiente'
 export { GranoPelicula } from './componentes/GranoPelicula/GranoPelicula'
 export {
+  IconoCandado,
   IconoCarpeta,
   IconoCerrar,
   IconoFlecha,

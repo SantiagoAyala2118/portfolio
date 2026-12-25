@@ -67,6 +67,25 @@
   gap: 0.75rem;
 }
 
+/* Ocupa el lugar de los botones cuando el código no es público */
+.avisoPrivado {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  max-width: 38ch;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--tema-linea);
+  border-radius: var(--radio-suave);
+  font-size: 0.85rem;
+  color: var(--tema-texto-secundario);
+}
+
+.avisoPrivado svg {
+  flex: none;
+  margin-top: 0.15em;
+  color: var(--tema-acento);
+}
+
 .secciones {
   display: grid;
   gap: 1.4rem;

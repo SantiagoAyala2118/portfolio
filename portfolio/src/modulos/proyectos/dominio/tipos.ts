@@ -41,6 +41,8 @@ export interface Proyecto {
   capturas?: CapturasProyecto
   /** Enlace directo al repositorio en GitHub, si es público. */
   repositorio?: string
+  /** Muestra un aviso en lugar del enlace, para explicar por qué no está. */
+  repositorioPrivado?: boolean
   /** Enlace al proyecto publicado, si está en línea. */
   sitio?: string
   detalle: DetalleProyecto
