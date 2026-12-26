@@ -18,3 +18,9 @@
   max-width: 44ch;
   color: var(--tema-texto-secundario);
 }
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
