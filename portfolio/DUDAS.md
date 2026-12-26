@@ -9,7 +9,7 @@ Solo queda **contenido real** por definir. El sitio funciona con valores proviso
 | ¿Lucas confirma los textos de AnimaForge? | Basados solo en lo que muestran las capturas. Falta saber si el repositorio es público, para enlazarlo o avisar que es privado | `src/modulos/proyectos/datos/proyectosLucas.ts` |
 | ¿Ramiro reactiva el sitio de Catán Shinobi en Render? | Se quitó "Ver sitio" porque `catan-jqnb.onrender.com` responde **404**. Al reactivarlo, volver a agregar `sitio` | `src/modulos/proyectos/datos/proyectosRamiro.ts` |
 | ¿Cuándo se publica PGD Evita? | Solo enlaza a GitHub, porque falta el permiso para desplegarlo. Al publicarlo, agregar `sitio` | `src/modulos/proyectos/datos/proyectoEvita.ts` |
-| ¿Cuál es la dirección web del portfolio? | El proyecto "Portfolio del equipo" solo enlaza a GitHub. Ya está en línea: falta agregar `sitio` con la URL definitiva | `src/modulos/proyectos/datos/proyectosSantiago.ts` y `src/capturas/portfolio/` |
+| ¿Usamos un dominio propio? | Hoy, la dirección gratuita de Cloudflare (`workers.dev`). Al cambiarla, actualizar `sitio` | `src/modulos/proyectos/datos/proyectosSantiago.ts` |
 | ¿Qué servicios ofrecemos? | Diseño UI/UX, Desarrollo web, Sistemas a medida, Mantenimiento | `src/modulos/inicio/datos/contenidoInicio.ts` |
 | ¿Prometemos "respuesta en menos de 48 h hábiles"? | Sí, en la sección de contacto | `contenidoInicio.ts` |
 | ¿Queremos un formulario de contacto real? | Botón a los perfiles del equipo (Formspree, EmailJS o backend propio son opciones) | `src/modulos/inicio/componentes/SeccionContacto/` |

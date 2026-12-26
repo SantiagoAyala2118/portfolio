@@ -125,6 +125,7 @@ export const proyectosSantiago: Proyecto[] = [
       imagenes: [capturaInicio, capturaRamiro, capturaSantiago, capturaLucas, capturaMaximo],
     },
     repositorio: 'https://github.com/SantiagoAyala2118/portfolio',
+    sitio: 'https://techbarons.santitomayala07.workers.dev/',
     enEquipo: true,
     detalle: {
       problema: {
