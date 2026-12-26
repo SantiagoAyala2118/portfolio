@@ -1,8 +1,8 @@
-# Portfolio del equipo (Cuatro Estudio)
+# TechBarons — Portfolio del equipo
 
 Portfolio colectivo de un equipo freelance de cuatro integrantes. Tiene una página de inicio con el equipo y los servicios, y un perfil por integrante. Al entrar a un perfil, la paleta del sitio cambia levemente al color de esa persona. La estética es plateada y metálica, con animaciones ágiles y poco ruido visual.
 
-> El nombre "Cuatro Estudio", el correo y las redes son **provisorios**. Ver [`DUDAS.md`](./portfolio/DUDAS.md).
+> Falta definir el **correo de contacto** y otros contenidos. Ver [`DUDAS.md`](./portfolio/DUDAS.md).
 
 ## Inicio rápido
 
@@ -34,7 +34,7 @@ Requisitos: **Node 22.22 o superior**; la versión de referencia está en `portf
 |------------|------|------|--------|
 | Santiago Ayala | `santiago-ayala` | `naranja` (en prueba; `grafito` sigue disponible) | `#ff8c5a` |
 | Máximo Colman | `maximo-colman` | `celeste` | `#8ed1f2` |
-| Ramiro Román | `ramiro-roman` | `azul` | `#6e91ff` |
+| Ramiro Roman | `ramiro-roman` | `azul` | `#6e91ff` |
 | Lucas Zigaran | `lucas-zigaran` | `morado` | `#aa8dfa` |
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.

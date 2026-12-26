@@ -12,7 +12,7 @@ import capturaInicio from '../../../capturas/lamarled/inicio.jpg'
 import capturaPiezas from '../../../capturas/lamarled/piezas.jpg'
 import type { Proyecto } from '../dominio/tipos'
 
-/** Proyectos reales de Ramiro Román. */
+/** Proyectos reales de Ramiro Roman. */
 export const proyectosRamiro: Proyecto[] = [
   {
     id: 'ramiro-lamarled',

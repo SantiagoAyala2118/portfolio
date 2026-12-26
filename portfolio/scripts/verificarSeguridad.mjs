@@ -78,7 +78,7 @@ const revisarCabeceras = () => {
   const definidas = regla.map((linea) => linea.trim())
   return cabecerasObligatorias
     .filter((cabecera) => !definidas.includes(cabecera))
-    .map((cabecera) => `${archivoCabeceras} perdió la cabecera ${cabecera}`)
+    .map((cabecera) => `${archivoCabeceras} no tiene la cabecera exacta ${cabecera} (si la cambiaste a propósito, actualiza cabecerasObligatorias)`)
 }
 
 const revisarRecursos = (html) => {
