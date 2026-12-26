@@ -10,5 +10,7 @@
     "directory": "./dist",
     // Las rutas las resuelve React: lo que no es un archivo recibe index.html.
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Obligatorio para las versiones de prueba de cada rama, aunque esté vacío.
+  "previews": {}
 }
