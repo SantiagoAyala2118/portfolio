@@ -98,7 +98,7 @@ app  →  modulos  →  compartido  →  nucleo
 | Patrón | Dónde | Para qué |
 |--------|-------|----------|
 | **Repositorio** | `integrantes/datos/repositorioIntegrantes.ts` | La UI depende de la interfaz `RepositorioIntegrantes`. Pasar a una API o CMS implica cambiar una sola línea. |
-| **Fábrica** | `crearVariablesTema`, `crearTransicion`, `crearVariantesContenedor`, `crearRepositorioEnMemoria`, `crearProyectosDeEjemplo`, `crearRedes` | Construye objetos consistentes sin duplicar la configuración. |
+| **Fábrica** | `crearVariablesTema`, `crearTransicion`, `crearVariantesContenedor`, `crearRepositorioEnMemoria`, `crearRedes` | Construye objetos consistentes sin duplicar la configuración. |
 | **Proveedor (Context)** | `ProveedorTema`, `ProveedorDesplazamiento`, `ProveedorTransicion` | Comparte estado transversal sin pasar props a través de muchos niveles. |
 | **Fachada** | `nucleo/desplazamiento` | Expone `irA / detener / reanudar` y oculta Lenis. |
 | **Contenedor / Presentación** | `paginas/*` y `GaleriaEquipo` / `ListaProyectos` (contenedores) frente a `ColumnaIntegrante`, `TarjetaProyecto` y `PerfilIntegrante` (presentación) | Los datos y las decisiones quedan separados del render. |
@@ -186,7 +186,7 @@ No hace falta tocar ningún componente.
 
 ### Habilitar los proyectos reales
 
-1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y sumarla en `integrantesDatos.ts` después de `proyectoEvita`. Si todavía faltan proyectos, `completarConEjemplos(...)` rellena con los de ejemplo hasta llegar a tres. Si lo hizo todo el equipo, usar `enEquipo: true`.
+1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y sumarla en `integrantesDatos.ts` después de `proyectoEvita`. Si lo hizo todo el equipo, usar `enEquipo: true`.
 2. Completar `repositorio` (GitHub) y/o `sitio` (proyecto publicado): cada botón aparece solo si existe su enlace. Si el código no es público, usar `repositorioPrivado: true` para mostrar el aviso. Cada sección de `detalle` lleva un `texto` y, si hace falta, una lista de `puntos`. Completar `detalle` con Problema, Solución, Arquitectura y Tecnologías.
 3. Opcional: guardar las capturas en `src/capturas/<proyecto>/` y completar `capturas` con su `formato` (`movil`: mosaico de pantallas verticales; `web`: pantallas apaisadas 16:10, de a dos o una sola en grande) y sus `imagenes`. Se convierten a WebP al compilar. Si faltan, se muestra la ilustración según `ilustracion` (`interfaz`, `datos`, `gestion` o `iconos`).
 
@@ -206,24 +206,25 @@ No hace falta tocar ningún componente.
 - Clases de CSS Modules en camelCase: `estilos.columnaActiva`.
 - Las utilidades globales de CSS (`texto-metalico`, `etiqueta-meta`, `contenedor`) usan kebab-case.
 
-## 11. Despliegue (AWS Amplify)
+## 11. Despliegue y seguridad
 
-El paso a paso completo está en [`guia_despliegue.md`](./guia_despliegue.md), en la raíz del repositorio.
+- **[`guia_despliegue.md`](./guia_despliegue.md):** paso a paso para publicar en Cloudflare Pages desde el navegador.
+- **[`analisis_seguridad.md`](./analisis_seguridad.md):** riesgos según el OWASP Top 10:2025, mitigaciones y riesgos aceptados.
 
 | Archivo | Para qué sirve |
 |---------|----------------|
-| `amplify.yml` (raíz) | Build en **Amplify clásico**: monorepo (`appRoot: portfolio`), Node de `.nvmrc` y caché de npm |
-| `customHttp.yml` (raíz) | Cabeceras de seguridad y caché en **Amplify clásico** |
-| `portfolio/amplify.jsonc` | Build y `spa_fallback` en el **nuevo Amplify** |
-| `portfolio/.nvmrc` | Versión de Node usada en Amplify, CI y desarrollo local |
-| `.github/workflows/ci.yml` | En cada push: lint, mayúsculas y build en Linux con Node 22.22 y el de `.nvmrc` |
-
-Una vez desplegado, el archivo del Amplify que no se usó se borra (ver la guía, paso "Limpieza").
+| `portfolio/public/_headers` | Cabeceras HTTP de seguridad. Cloudflare las lee al publicar |
+| `portfolio/.nvmrc` | Versión de Node en desarrollo, en el CI y en Cloudflare |
+| `portfolio/scripts/verificarSeguridad.mjs` | Corre después de cada build y lo corta si no es seguro publicarlo |
+| `.github/workflows/ci.yml` | En cada push y todos los lunes: lint, mayúsculas, build y auditoría de dependencias |
+| `.github/dependabot.yml` | Propone actualizaciones una vez por semana |
 
 **Protecciones incluidas:**
 
-- **SPA:** las rutas como `/equipo/santiago-ayala` se sirven con `index.html` (`spa_fallback` o regla de reescritura).
-- **CSP:** se inyecta como `<meta>` en el `index.html` durante el build (`vite.config.ts`), así funciona en cualquier hosting.
+- **SPA:** las rutas como `/equipo/santiago-ayala` se sirven con `index.html`. Cloudflare lo hace solo mientras no exista un `404.html` en la raíz.
+- **CSP:** se inyecta como `<meta>` en el `index.html` durante el build (`vite.config.ts`). Parte de `default-src 'none'`: para sumar un recurso externo hay que habilitarlo ahí.
+- **Cabeceras HTTP:** impiden mostrar el sitio dentro de otra web y exigen HTTPS (`public/_headers`).
+- **Errores:** `LimiteErrores` (módulo `errores`) evita la pantalla en blanco si algo falla.
 - **Despliegues nuevos:** si alguien tenía el sitio abierto y los archivos cambiaron, la página se recarga una vez (`app/importarConRecarga.ts`).
 
 ## 12. Grafo de módulos

@@ -148,7 +148,7 @@ export const proyectosSantiago: Proyecto[] = [
           },
           {
             titulo: 'Preparado para la nube',
-            texto: 'la configuración para publicarlo en AWS Amplify fue parte del aprendizaje.',
+            texto: 'la configuración para publicarlo en Cloudflare Pages fue parte del aprendizaje.',
           },
         ],
       },
@@ -156,7 +156,7 @@ export const proyectosSantiago: Proyecto[] = [
         texto:
           'Monolito modular en React y TypeScript: cada módulo expone solo su interfaz pública y las capas dependen en un único sentido. Las imágenes se optimizan al compilar, y GitHub Actions controla cada cambio.',
       },
-      tecnologias: ['React', 'TypeScript', 'Vite', 'React Router', 'Motion', 'CSS Modules', 'GitHub Actions', 'AWS Amplify'],
+      tecnologias: ['React', 'TypeScript', 'Vite', 'React Router', 'Motion', 'CSS Modules', 'GitHub Actions', 'Cloudflare Pages'],
     },
   },
 ]

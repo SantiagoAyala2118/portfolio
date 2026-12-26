@@ -2,13 +2,7 @@ import fotoLucas from '../../../integrantes/portfolio-lucas.png'
 import fotoMaximo from '../../../integrantes/portfolio-maximo.png'
 import fotoRamiro from '../../../integrantes/portfolio-ramiro.png'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
-import {
-  completarConEjemplos,
-  proyectoEvita,
-  proyectosLucas,
-  proyectosRamiro,
-  proyectosSantiago,
-} from '../../proyectos'
+import { proyectoEvita, proyectosLucas, proyectosRamiro, proyectosSantiago } from '../../proyectos'
 import type { Integrante, RedSocial, TipoRedSocial } from '../dominio/tipos'
 
 /** Perfiles públicos de cada integrante: única fuente de sus URLs. */
@@ -76,7 +70,7 @@ export const integrantesDatos: Integrante[] = [
     encuadreFoto: '50% 25%',
     idTema: 'celeste',
     redes: crearRedes(perfiles.maximo),
-    proyectos: completarConEjemplos([proyectoEvita], 'maximo', perfiles.maximo.github),
+    proyectos: [proyectoEvita],
   },
   {
     slug: 'ramiro-roman',

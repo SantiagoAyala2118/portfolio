@@ -60,4 +60,8 @@ export const contenidoContacto = {
   pregunta: '¿Un proyecto en mente?',
   invitacion: 'Hablemos.',
   texto: 'Respondemos cada consulta en menos de 48 horas hábiles.',
+  /** Se usan mientras no haya un correo en datosEstudio. */
+  textoSinCorreo:
+    'Escribe a cualquiera del equipo: sus redes están en cada perfil. Respondemos en menos de 48 horas hábiles.',
+  accionSinCorreo: 'Elegir con quién hablar',
 } as const

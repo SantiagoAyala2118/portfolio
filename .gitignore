@@ -4,6 +4,15 @@ graphify-out/.graphify_root
 **/graphify-out/cache/
 portfolio/src/graphify-out/
 
+# Secretos: nunca al repositorio
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
 # Herramientas locales del editor/agente (no forman parte del proyecto)
 .claude/
 .atl/

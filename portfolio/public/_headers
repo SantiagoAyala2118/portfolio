@@ -1,0 +1,15 @@
+# Cabeceras HTTP de Cloudflare Pages. Vite copia este archivo a dist/ y
+# Cloudflare lo lee al publicar; no se sirve como archivo.
+#
+# - La CSP principal va en el index.html (vite.config.ts). Acá solo está
+#   frame-ancestors, que los navegadores ignoran dentro de un <meta>.
+# - No se define Cache-Control a propósito: una ruta inexistente responde con
+#   index.html, y una caché larga en /assets/ podría guardar esa respuesta.
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Strict-Transport-Security: max-age=31536000
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin

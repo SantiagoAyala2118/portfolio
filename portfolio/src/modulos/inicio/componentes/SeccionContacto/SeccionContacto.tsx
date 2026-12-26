@@ -1,16 +1,20 @@
 import {
   BotonMetalico,
   datosEstudio,
+  IconoFlecha,
   IconoFlechaDiagonal,
   Revelar,
   TextoRevelado,
   unirClases,
 } from '../../../../compartido'
-import { seccionesInicio } from '../../../navegacion'
+import { seccionesInicio, useIrASeccion } from '../../../navegacion'
 import { contenidoContacto } from '../../datos/contenidoInicio'
 import estilos from './SeccionContacto.module.css'
 
+/** Con correo configurado abre el cliente de mail; sin él, lleva a los perfiles. */
 export function SeccionContacto() {
+  const irASeccion = useIrASeccion()
+  const { correo } = datosEstudio
   const { id, etiqueta } = seccionesInicio.contacto
 
   return (
@@ -26,10 +30,16 @@ export function SeccionContacto() {
           <TextoRevelado texto={contenidoContacto.invitacion} metalico retraso={0.15} className={estilos.invitacion} />
         </h2>
         <Revelar retraso={0.2} className={estilos.accion}>
-          <p className={estilos.texto}>{contenidoContacto.texto}</p>
-          <BotonMetalico href={`mailto:${datosEstudio.correo}`} icono={<IconoFlechaDiagonal />}>
-            {datosEstudio.correo}
-          </BotonMetalico>
+          <p className={estilos.texto}>{correo ? contenidoContacto.texto : contenidoContacto.textoSinCorreo}</p>
+          {correo ? (
+            <BotonMetalico href={`mailto:${correo}`} icono={<IconoFlechaDiagonal />}>
+              {correo}
+            </BotonMetalico>
+          ) : (
+            <BotonMetalico icono={<IconoFlecha />} onClick={() => irASeccion('equipo')}>
+              {contenidoContacto.accionSinCorreo}
+            </BotonMetalico>
+          )}
         </Revelar>
       </div>
     </section>

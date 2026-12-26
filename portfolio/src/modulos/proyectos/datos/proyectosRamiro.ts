@@ -159,7 +159,6 @@ export const proyectosRamiro: Proyecto[] = [
       formato: 'web',
       imagenes: [capturaPartida, capturaMenu, capturaTutorial, capturaTablero],
     },
-    sitio: 'https://catan-jqnb.onrender.com/',
     repositorio: 'https://github.com/ramirorn/catan',
     detalle: {
       problema: {

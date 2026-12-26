@@ -1,0 +1,25 @@
+# Propone actualizaciones por pull request, una vez por semana y agrupadas.
+# Espera 7 días desde cada publicación: la mayoría de los paquetes maliciosos
+# se detecta y retira en ese plazo. Los parches de seguridad no esperan.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /portfolio
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(dependencias)
+    groups:
+      menores-y-parches:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore(ci)
