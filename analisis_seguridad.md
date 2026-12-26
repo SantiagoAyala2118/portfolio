@@ -17,7 +17,7 @@ Es un sitio **estático**: no tiene backend, login, base de datos, formularios n
 | Nivel | Riesgo | OWASP | Mitigación | Estado |
 |-------|--------|-------|------------|--------|
 | Alto | El correo de contacto usaba un dominio sin registrar: quien lo comprara recibiría los mensajes de los clientes | A06 | Se quitó. El botón lleva a los perfiles hasta tener una casilla real | ✅ Resuelto |
-| Medio | `main` acepta cambios directos, que se publicarían sin revisión | A08 | Regla de protección de rama | ⏳ [Guía, paso 2](./guia_despliegue.md#paso-2--unir-los-cambios-y-proteger-main) |
+| Medio | `main` aceptaba cambios directos, que se publicaban sin revisión | A08 | Regla de protección de rama: pull request y CI obligatorios | ✅ Resuelto |
 | Medio | Una cuenta de GitHub o Cloudflare robada permite publicar cualquier cosa | A07 | Verificación en dos pasos (MFA) | ⏳ [Guía, paso 1](./guia_despliegue.md#paso-1--preparar-las-cuentas) |
 | Medio | Las acciones del CI se fijaban por etiqueta y nadie vigilaba las dependencias | A03 | SHA fijo, instalación sin scripts, `npm audit`, firmas de npm y Dependabot | ✅ Resuelto |
 | Medio | Un error al renderizar dejaba la pantalla en blanco | A10 | `LimiteErrores` muestra una salida sin exponer detalles técnicos | ✅ Resuelto |
