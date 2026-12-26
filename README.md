@@ -34,7 +34,7 @@ Requisitos: **Node 22.22 o superior**; la versión de referencia está en `portf
 |------------|------|------|--------|
 | Santiago Ayala | `santiago-ayala` | `naranja` (en prueba; `grafito` sigue disponible) | `#ff8c5a` |
 | Máximo Colman | `maximo-colman` | `celeste` | `#8ed1f2` |
-| Ramiro Román | `ramiro-roman` | `azul` | `#6e91ff` |
+| Ramiro Roman | `ramiro-roman` | `azul` | `#6e91ff` |
 | Lucas Zigaran | `lucas-zigaran` | `morado` | `#aa8dfa` |
 
 El tema `base` (inicio) usa la paleta de referencia: `FC946D · 100F11 · 191B20 · 2E333A · 3D434A · 60666D · 9A9DA1`.

@@ -1,6 +1,6 @@
 import fotoLucas from '../../../integrantes/portfolio-lucas.png'
 import fotoMaximo from '../../../integrantes/portfolio-maximo.png'
-import fotoRamiro from '../../../integrantes/portfolio-ramiro.png'
+import fotoRamiro from '../../../integrantes/portfolio-ramiro.jpg'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
 import { proyectoEvita, proyectosLucas, proyectosRamiro, proyectosSantiago } from '../../proyectos'
 import type { Integrante, RedSocial, TipoRedSocial } from '../dominio/tipos'
@@ -75,7 +75,7 @@ export const integrantesDatos: Integrante[] = [
   {
     slug: 'ramiro-roman',
     nombre: 'Ramiro',
-    apellido: 'Román',
+    apellido: 'Roman',
     rol: 'DevOps y analista de datos',
     descripcion:
       'Arma el entorno de contenedores y la integración continua, y analiza los datos para construir métricas, estadísticas y mapas de impacto.',
