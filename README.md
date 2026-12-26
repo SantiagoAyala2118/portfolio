@@ -208,11 +208,12 @@ No hace falta tocar ningún componente.
 
 ## 11. Despliegue y seguridad
 
-- **[`guia_despliegue.md`](./guia_despliegue.md):** paso a paso para publicar en Cloudflare Pages desde el navegador.
+- **[`guia_despliegue.md`](./guia_despliegue.md):** paso a paso para publicar en Cloudflare Workers desde el navegador.
 - **[`analisis_seguridad.md`](./analisis_seguridad.md):** riesgos según el OWASP Top 10:2025, mitigaciones y riesgos aceptados.
 
 | Archivo | Para qué sirve |
 |---------|----------------|
+| `portfolio/wrangler.jsonc` | Qué publica Cloudflare: la carpeta `dist/`, como SPA |
 | `portfolio/public/_headers` | Cabeceras HTTP de seguridad. Cloudflare las lee al publicar |
 | `portfolio/.nvmrc` | Versión de Node en desarrollo, en el CI y en Cloudflare |
 | `portfolio/scripts/verificarSeguridad.mjs` | Corre después de cada build y lo corta si no es seguro publicarlo |
@@ -221,7 +222,7 @@ No hace falta tocar ningún componente.
 
 **Protecciones incluidas:**
 
-- **SPA:** las rutas como `/equipo/santiago-ayala` se sirven con `index.html`. Cloudflare lo hace solo mientras no exista un `404.html` en la raíz.
+- **SPA:** las rutas como `/equipo/santiago-ayala` se sirven con `index.html`. Lo define `not_found_handling` en `wrangler.jsonc`.
 - **CSP:** se inyecta como `<meta>` en el `index.html` durante el build (`vite.config.ts`). Parte de `default-src 'none'`: para sumar un recurso externo hay que habilitarlo ahí.
 - **Cabeceras HTTP:** impiden mostrar el sitio dentro de otra web y exigen HTTPS (`public/_headers`).
 - **Errores:** `LimiteErrores` (módulo `errores`) evita la pantalla en blanco si algo falla.

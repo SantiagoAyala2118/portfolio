@@ -20,7 +20,7 @@ const carpetaBuild = resolve(raiz, process.argv[2] ?? 'dist')
 const extensionesPermitidas = new Set(['.html', '.js', '.css', '.webp', '.woff2', '.svg', '.txt'])
 const extensionesDeTexto = new Set(['.html', '.js', '.css', '.svg', '.txt'])
 
-/** Configuración de Cloudflare Pages: no tiene extensión y va en la raíz. */
+/** Cabeceras que lee Cloudflare: no tiene extensión y va en la raíz. */
 const archivoCabeceras = '_headers'
 
 const cabecerasObligatorias = [

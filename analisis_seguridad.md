@@ -31,6 +31,7 @@ Es un sitio **estático**: no tiene backend, login, base de datos, formularios n
 
 - **`style-src 'unsafe-inline'`:** React y Motion animan con estilos en línea. Los scripts en línea sí están bloqueados.
 - **Las versiones de prueba son públicas.** Cloudflare publica cada rama con su propia URL. El repositorio también es público, así que no exponen nada nuevo. Se pueden desactivar (ver la guía).
+- **Cloudflare descarga Wrangler, su herramienta oficial, en cada publicación**, sin una versión fijada por el proyecto. Para fijarla, se puede indicar en el *Deploy command*: `npx wrangler@<versión> deploy`.
 
 ## Las diez categorías
 
