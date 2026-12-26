@@ -41,7 +41,8 @@ const marcadorCharset = '<meta charset="UTF-8" />'
  * Inyecta la CSP como <meta> en el index.html, SOLO al compilar: en
  * desarrollo Vite usa scripts en línea para la recarga en caliente.
  * Ir en el HTML (y no como cabecera HTTP) la hace funcionar en cualquier
- * hosting, incluso donde no se pueden configurar cabeceras.
+ * hosting, incluso donde no se pueden configurar cabeceras. La excepción es
+ * `frame-ancestors`, que solo vale como cabecera y está en public/_headers.
  * Va justo después del charset: una CSP en <meta> solo protege lo que
  * aparece DESPUÉS de ella, así que debe preceder a todos los scripts.
  */

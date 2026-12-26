@@ -3,7 +3,7 @@
  * incluidas) con el archivo en disco.
  *
  * Windows y macOS no distinguen mayúsculas; Linux (el servidor de build) sí.
- * Un "./Modal" que apunta a "modal.tsx" compila en tu PC y rompe en Amplify.
+ * Un "./Modal" que apunta a "modal.tsx" compila en tu PC y rompe al publicar.
  */
 import { readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve, sep } from 'node:path'
