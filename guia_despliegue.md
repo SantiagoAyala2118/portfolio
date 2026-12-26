@@ -1,6 +1,6 @@
-# Guía de despliegue en Cloudflare Pages
+# Guía de despliegue en Cloudflare Workers
 
-Esta guía publica el portfolio en internet con **Cloudflare Pages**. Al terminar tendrás una URL pública terminada en `pages.dev`, que se actualiza sola con cada cambio en `main`.
+Esta guía publica el portfolio en internet con **Cloudflare Workers**. Al terminar tendrás una URL pública terminada en `workers.dev`, que se actualiza sola con cada cambio en `main`.
 
 - **Tiempo:** unos 20 minutos la primera vez.
 - **Instalación:** ninguna. Todo se hace desde el navegador.
@@ -66,15 +66,11 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 
 ## Paso 3 — Conectar GitHub con Cloudflare
 
-1. En <https://dash.cloudflare.com>, ir a **Workers & Pages → Create application**.
-2. **Al final de la pantalla**, elegir el enlace para continuar a **Pages** (*Get started* o *Continue to Pages*).
-3. Elegir **Import an existing Git repository → GitHub**.
-4. GitHub pide instalar la app de Cloudflare. Elegir **Only select repositories** y marcar **solo `portfolio`**.
-5. Seleccionar el repositorio y hacer clic en **Begin setup**.
+1. En <https://dash.cloudflare.com>, ir a **Workers & Pages → Create application** e importar un repositorio de **GitHub**.
+2. GitHub pide instalar la app de Cloudflare. Elegir **Only select repositories** y marcar **solo `portfolio`**.
+3. Seleccionar el repositorio.
 
 > ⚠️ No elijas **All repositories**: le daría acceso a todos tus repositorios, incluso a los que crees en el futuro.
-
-> **¿La pantalla pide un *Deploy command* o menciona `wrangler`?** Estás en Workers, no en Pages. Vuelve al punto 2.
 
 ---
 
@@ -84,23 +80,24 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 
 | Campo | Valor |
 |-------|-------|
-| Project name | El nombre de la URL: `nombre.pages.dev`. **No se puede cambiar después** |
-| Production branch | `main` |
-| Framework preset | *None* |
+| Nombre del proyecto | `techbarons`, igual que `name` en [`wrangler.jsonc`](./portfolio/wrangler.jsonc) |
+| Rama de producción | `main` |
 | Build command | `npm ci --ignore-scripts && npm run build` |
-| Build output directory | `dist` |
-| **Root directory** (en *advanced*) | **`portfolio`** |
+| Deploy command | `npx wrangler deploy` (el valor por defecto) |
+| **Root directory** (o *Path*) | **`portfolio`** |
 
-2. En **Environment variables**, agregar una:
+2. En las **variables de build**, agregar una:
 
 | Variable | Valor | Para qué |
 |----------|-------|----------|
 | `SKIP_DEPENDENCY_INSTALL` | `true` | Evita que Cloudflare instale las dependencias por su cuenta: ya lo hace el *Build command*, sin ejecutar scripts de terceros |
 
-3. Hacer clic en **Save and Deploy** y esperar a que termine.
-4. Copiar la URL pública.
+3. Publicar y esperar a que termine.
+4. Copiar la URL pública: `techbarons.<subdominio>.workers.dev`. El subdominio es de la cuenta y se cambia en **Workers & Pages**, con **Change** junto a **Your subdomain**.
 
 > **Root directory es lo que más se olvida.** Si queda vacío, Cloudflare no encuentra la app, que vive en la subcarpeta `portfolio/`.
+
+> **No borres `portfolio/wrangler.jsonc`.** Sin ese archivo, Cloudflare configura el proyecto por su cuenta y el despliegue falla.
 
 ---
 
@@ -140,16 +137,15 @@ Todo está en **Workers & Pages →** elegir el proyecto.
 
 ### Volver a una versión anterior
 
-**Deployments → All deployments →** menú de tres puntos de la versión buena **→ Rollback to this deployment**. Es inmediato y no hace falta compilar. Después corrige el error con calma, en una rama.
+**Deployments →** menú de tres puntos de la versión buena **→ Rollback**. No hace falta compilar, aunque puede tardar un momento en verse en todos lados. Después corrige el error con calma, en una rama.
 
 ### Ramas y versiones de prueba
 
 Cloudflare también publica **las demás ramas**, cada una con su propia URL. Sirve para probar, pero ten en cuenta:
 
 - **La URL es pública:** no subas a ninguna rama algo que no pueda verse. Los buscadores no la muestran.
-- **Cada publicación cuenta** para el límite de 500 por mes. Para saltear una, incluye `[CF-Pages-Skip]` en el mensaje del commit.
-- **Para no publicarlas:** **Settings → Build → Branch control**, y elegir **None** en las ramas de prueba.
-- **Pull requests desde copias ajenas (*forks*):** Cloudflare no les genera una versión de prueba.
+- **Cada compilación consume minutos** del límite gratuito: 3000 por mes.
+- **Para no publicarlas:** **Settings → Build → Branch control**, y desmarcar **Enable Preview Builds**.
 
 ### Actualizaciones de Dependabot
 
@@ -161,24 +157,26 @@ No actives **Web Analytics** sin avisar al equipo: agrega un script externo que 
 
 ### Dominio propio (opcional)
 
-**Custom domains → Set up a custom domain**, y seguir los pasos de la pantalla.
+Se agrega desde la pestaña **Domains** del proyecto. El dominio tiene que estar administrado en Cloudflare.
 
 ### Dar de baja el sitio
 
-**Settings → General → Delete project**. El código sigue en GitHub. Si había un dominio propio, borra antes su registro CNAME. Quita también el acceso en GitHub: **Settings → Applications → Installed GitHub Apps**.
+Se elimina desde **Settings**. El código sigue en GitHub. Quita también el acceso de Cloudflare en <https://github.com/settings/installations>.
 
 ---
 
 ## Problemas frecuentes
 
-El registro de cada compilación está en **Deployments → View details → Build log**.
+El registro de cada compilación está en **Deployments**, al abrir la compilación.
 
 | Lo que ves | Por qué pasa | Qué hacer |
 |------------|--------------|-----------|
 | No encuentra `package.json` | *Root directory* quedó vacío | Corregirlo en **Settings → Build** y volver a desplegar |
+| `archivo inesperado en el build: wrangler.json` | Falta `portfolio/wrangler.jsonc` y Cloudflare modificó el proyecto por su cuenta | Restaurar ese archivo desde Git |
+| El nombre no coincide con el del Worker | `name` en `wrangler.jsonc` es distinto al del panel | Usar en ambos el mismo nombre |
 | `npm ci` dice que el lockfile no coincide | `package-lock.json` desactualizado | En tu PC, dentro de `portfolio/`: `npm install`, y subir el `package-lock.json` |
 | **`✖ El build no pasó el control de seguridad`** | Falta una cabecera, se agregó un recurso externo, un archivo inesperado o una clave | El mensaje dice cuál. Si es una clave real, **anúlala** en su servicio: borrarla del código no alcanza |
-| **Error 404 al recargar** un perfil | Se agregó un `404.html` en la raíz, que desactiva las rutas de la app | Borrarlo: la página 404 del sitio ya la resuelve React |
+| **Error 404 al recargar** un perfil | Falta `not_found_handling` en `wrangler.jsonc` | Restaurarlo con el valor `single-page-application` |
 | Un recurso nuevo no carga y la consola dice *"Refused to load…"* | La CSP lo bloqueó | Si es necesario y confiable, sumarlo en `politicaSeguridad`, en `portfolio/vite.config.ts` |
 | Aparece "Algo salió mal" | Falló un componente | **F12 → Console** muestra el error. Si es urgente, volver a la versión anterior |
 | No se ven los cambios | El navegador guardó la versión previa | Recargar con **Ctrl + F5** |
@@ -199,9 +197,9 @@ El registro de cada compilación está en **Deployments → View details → Bui
 
 ## Fuentes
 
-- [Conectar un repositorio](https://developers.cloudflare.com/pages/get-started/git-integration/)
-- [Versión de Node y variables de build](https://developers.cloudflare.com/pages/configuration/build-image/)
-- [Cabeceras HTTP](https://developers.cloudflare.com/pages/configuration/headers/)
-- [Rutas de una SPA y caché](https://developers.cloudflare.com/pages/configuration/serving-pages/)
-- [Volver a una versión anterior](https://developers.cloudflare.com/pages/configuration/rollbacks/)
-- [Límites del plan gratuito](https://developers.cloudflare.com/pages/platform/limits/)
+- [Configuración de compilaciones](https://developers.cloudflare.com/workers/ci-cd/builds/configuration/)
+- [Configuración automática y cómo evitarla](https://developers.cloudflare.com/workers/framework-guides/automatic-configuration/#skipping-automatic-configuration)
+- [Rutas de una SPA](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/)
+- [Cabeceras HTTP](https://developers.cloudflare.com/workers/static-assets/headers/)
+- [Volver a una versión anterior](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+- [Límites del plan gratuito](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/)

@@ -1,0 +1,14 @@
+{
+  // Configuración de Cloudflare Workers para publicar el sitio estático.
+  // Sin este archivo, Cloudflare modifica el proyecto por su cuenta al
+  // desplegar y agrega al build archivos que verificarSeguridad rechaza.
+
+  // Debe coincidir con el nombre del proyecto en el panel de Cloudflare.
+  "name": "techbarons",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./dist",
+    // Las rutas las resuelve React: lo que no es un archivo recibe index.html.
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,4 +1,4 @@
-# Cabeceras HTTP de Cloudflare Pages. Vite copia este archivo a dist/ y
+# Cabeceras HTTP para Cloudflare. Vite copia este archivo a dist/ y
 # Cloudflare lo lee al publicar; no se sirve como archivo.
 #
 # - La CSP principal va en el index.html (vite.config.ts). Acá solo está
