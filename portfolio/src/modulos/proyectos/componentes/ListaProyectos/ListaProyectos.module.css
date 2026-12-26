@@ -9,6 +9,11 @@
   gap: clamp(0.85rem, 1.6vw, 1.25rem);
 }
 
+/* Una sola tarjeta conserva su tamaño: no se estira a todo el ancho */
+.grilla:has(> :only-child) {
+  grid-template-columns: minmax(0, 27rem);
+}
+
 /* Con cuatro tarjetas pasa de 1 a 2 y a 4 columnas: nunca deja una sola abajo */
 @media (min-width: 700px) {
   .grilla:has(> :nth-child(4):last-child) {

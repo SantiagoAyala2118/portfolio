@@ -98,7 +98,7 @@ app  →  modulos  →  compartido  →  nucleo
 | Patrón | Dónde | Para qué |
 |--------|-------|----------|
 | **Repositorio** | `integrantes/datos/repositorioIntegrantes.ts` | La UI depende de la interfaz `RepositorioIntegrantes`. Pasar a una API o CMS implica cambiar una sola línea. |
-| **Fábrica** | `crearVariablesTema`, `crearTransicion`, `crearVariantesContenedor`, `crearRepositorioEnMemoria`, `crearProyectosDeEjemplo`, `crearRedes` | Construye objetos consistentes sin duplicar la configuración. |
+| **Fábrica** | `crearVariablesTema`, `crearTransicion`, `crearVariantesContenedor`, `crearRepositorioEnMemoria`, `crearRedes` | Construye objetos consistentes sin duplicar la configuración. |
 | **Proveedor (Context)** | `ProveedorTema`, `ProveedorDesplazamiento`, `ProveedorTransicion` | Comparte estado transversal sin pasar props a través de muchos niveles. |
 | **Fachada** | `nucleo/desplazamiento` | Expone `irA / detener / reanudar` y oculta Lenis. |
 | **Contenedor / Presentación** | `paginas/*` y `GaleriaEquipo` / `ListaProyectos` (contenedores) frente a `ColumnaIntegrante`, `TarjetaProyecto` y `PerfilIntegrante` (presentación) | Los datos y las decisiones quedan separados del render. |
@@ -186,7 +186,7 @@ No hace falta tocar ningún componente.
 
 ### Habilitar los proyectos reales
 
-1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y sumarla en `integrantesDatos.ts` después de `proyectoEvita`. Si todavía faltan proyectos, `completarConEjemplos(...)` rellena con los de ejemplo hasta llegar a tres. Si lo hizo todo el equipo, usar `enEquipo: true`.
+1. Crear `modulos/proyectos/datos/proyectos<Nombre>.ts` con la lista real (ejemplo: `proyectosLucas.ts`), exportarla en el `index.ts` del módulo y sumarla en `integrantesDatos.ts` después de `proyectoEvita`. Si lo hizo todo el equipo, usar `enEquipo: true`.
 2. Completar `repositorio` (GitHub) y/o `sitio` (proyecto publicado): cada botón aparece solo si existe su enlace. Si el código no es público, usar `repositorioPrivado: true` para mostrar el aviso. Cada sección de `detalle` lleva un `texto` y, si hace falta, una lista de `puntos`. Completar `detalle` con Problema, Solución, Arquitectura y Tecnologías.
 3. Opcional: guardar las capturas en `src/capturas/<proyecto>/` y completar `capturas` con su `formato` (`movil`: mosaico de pantallas verticales; `web`: pantallas apaisadas 16:10, de a dos o una sola en grande) y sus `imagenes`. Se convierten a WebP al compilar. Si faltan, se muestra la ilustración según `ilustracion` (`interfaz`, `datos`, `gestion` o `iconos`).
 
