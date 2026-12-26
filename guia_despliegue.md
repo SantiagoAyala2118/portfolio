@@ -1,233 +1,201 @@
 # Guía de despliegue en AWS Amplify
 
-Esta guía lleva el portfolio de tu computadora a internet con **AWS Amplify**. Al terminar vas a tener una URL pública, por ejemplo `https://main.xxxxx.amplifyapp.com`, que se actualiza sola cada vez que se hace push a la rama conectada.
+Esta guía publica el portfolio en internet con **AWS Amplify**. Al terminar tendrás una URL pública terminada en `amplify.app`, que se actualiza sola con cada cambio en `main`.
 
-> **Tiempo estimado:** 15 a 20 minutos la primera vez.
-> **No hace falta tocar código.** Todo lo técnico ya está configurado en el repositorio.
+- **Tiempo:** unos 30 minutos la primera vez.
+- **Instalación:** ninguna. Todo se hace desde el navegador.
+- **Costo:** USD 0 con el plan Basic.
 
----
+> AWS cambia los textos de su consola con frecuencia. Si un botón no se llama igual, busca el más parecido. Pasos contrastados con la documentación oficial el 26/12/2026.
 
-## Resumen en 6 pasos
+## Recorrido
 
-1. Dejar el código en la rama `main`.
-2. Crear la app en Amplify y conectarla a GitHub.
-3. Identificar qué versión de Amplify te tocó (hay dos).
-4. Configurar según tu caso: **Camino A** (clásico) o **Camino B** (nuevo).
-5. Verificar que el sitio funcione.
-6. Limpiar el archivo de configuración que no se usó.
-
----
-
-## Antes de empezar
-
-Necesitas:
-
-- [ ] Una **cuenta de AWS** con acceso a la consola: <https://console.aws.amazon.com>
-- [ ] Acceso al repositorio de GitHub `SantiagoAyala2118/portfolio`
-- [ ] Revisar los precios de Amplify en tu cuenta antes de publicar: <https://aws.amazon.com/amplify/pricing/>
+1. [Preparar las cuentas](#paso-1--preparar-las-cuentas)
+2. [Proteger la rama `main`](#paso-2--proteger-la-rama-main)
+3. [Conectar GitHub con Amplify](#paso-3--conectar-github-con-amplify)
+4. [Configurar y publicar](#paso-4--configurar-y-publicar)
+5. [Verificar](#paso-5--verificar)
+6. [Completar el portfolio](#paso-6--completar-el-portfolio)
 
 ---
 
-## Paso 1 — Dejar el código en `main`
+## Paso 1 — Preparar las cuentas
 
-Amplify publica **una rama**. Hoy el trabajo está en `feat/portfolio-equipo`, y `main` solo tiene el primer commit.
+Quien controla estas cuentas controla el sitio. Es la protección más importante de toda la guía.
 
-1. En GitHub, abrir el repositorio y crear un **Pull Request** de `feat/portfolio-equipo` hacia `main`.
-2. Esperar a que el check **CI** termine en verde: compila el proyecto en Linux, igual que Amplify.
-3. Hacer **Merge**.
+**GitHub**
 
-> Si prefieres publicar la rama de trabajo, se puede: en el Paso 2 eliges `feat/portfolio-equipo` en lugar de `main`.
+- [ ] Activar la verificación en dos pasos: **Settings → Password and authentication**. Conviene que lo hagan los cuatro.
+- [ ] En el repositorio, **Settings → Advanced Security**: activar **Dependabot alerts**, **Dependabot security updates** y **Secret Protection** con **Push protection**, si aparecen disponibles.
 
----
+**AWS** (<https://console.aws.amazon.com>)
 
-## Paso 2 — Crear la app en Amplify
-
-1. Entrar a la consola de AWS y buscar **Amplify** en el buscador de arriba.
-2. Hacer clic en **Create new app** o **Deploy an app** (el nombre del botón puede variar).
-3. Elegir **GitHub** como origen y autorizar a AWS cuando lo pida.
-4. Seleccionar el repositorio **`portfolio`** y la rama **`main`**.
-5. **Detenerse en la pantalla de configuración del build** y seguir con el Paso 3.
+- [ ] Activar MFA en el usuario raíz: nombre de la cuenta, arriba a la derecha → **Security credentials**.
+- [ ] No usar el usuario raíz para el día a día: crear otro usuario, también con MFA, y entrar con ese.
+- [ ] Crear una alerta de gasto: **Billing and Cost Management → Budgets → Create budget → Use a template (simplified) → Zero spend budget**, con tu correo.
 
 ---
 
-## Paso 3 — ¿Qué Amplify te tocó?
+## Paso 2 — Proteger la rama `main`
 
-AWS tiene **dos versiones** de Amplify y no siempre queda claro cuál ofrece la consola. El repositorio está preparado para las dos. Fíjate en la pantalla de configuración:
+Todo lo que llega a `main` se publica. Esta regla obliga a pasar antes por un pull request y por el CI.
 
-| Si la pantalla… | Te tocó… | Sigue |
-|-----------------|----------|-------|
-| Muestra un **YAML de build** (`version: 1`, `frontend`, `phases`…) o pregunta si la app es un **monorepo** | **Amplify clásico** | [Camino A](#camino-a--amplify-clásico) |
-| Pide un **Root directory** y menciona **`amplify.jsonc`**, *install command*, *output directory* | **Nuevo Amplify** | [Camino B](#camino-b--nuevo-amplify) |
-
-> Si no estás seguro, mira si en algún lugar aparece el texto `amplify.yml` (clásico) o `amplify.jsonc` (nuevo).
-
----
-
-## Camino A — Amplify clásico
-
-### A1. Indicar que la app está en una subcarpeta
-
-El código del sitio vive en la carpeta **`portfolio/`**, no en la raíz del repositorio.
-
-1. Marcar **"My app is a monorepo"** (o similar).
-2. En la ruta de la app escribir: **`portfolio`**
-3. Amplify debería crear sola la variable de entorno `AMPLIFY_MONOREPO_APP_ROOT = portfolio`. Si no la ves, agrégala en **Hosting → Environment variables**.
-
-### A2. Confirmar la configuración de build
-
-Amplify detecta el archivo **`amplify.yml`** del repositorio y lo usa en lugar de la configuración de la consola. No hay que escribir nada: solo verificar que el YAML mostrado tenga `appRoot: portfolio` y `baseDirectory: dist`.
-
-### A3. Fijar la versión de Node
-
-El proyecto necesita **Node 22.22 o superior**. El `amplify.yml` ya instala la versión de `portfolio/.nvmrc` (Node 24), pero conviene fijarla también en la consola:
-
-1. Ir a **Hosting → Build settings → Build image settings** (o "Live package updates").
-2. Agregar **Node.js version** con el valor **`24`**.
-
-> ⚠️ No uses `latest`: AWS advierte que hace fallar los builds.
-
-### A4. Desplegar
-
-Hacer clic en **Save and deploy**. El primer build tarda unos minutos. Al terminar aparece la URL pública.
-
-### A5. Agregar la regla para las rutas internas (obligatorio)
-
-Sin esta regla, al recargar o compartir un enlace como `/equipo/santiago-ayala` aparece un **error 404**.
-
-1. Ir a **Hosting → Rewrites and redirects → Manage redirects** (o "Add rewrite").
-2. Agregar una regla con estos valores:
+1. Unir los cambios pendientes: crear un **pull request** de `feat/portfolio-equipo` hacia `main`, esperar el CI en verde y hacer **Merge**.
+2. En el repositorio, ir a **Settings → Rulesets → New ruleset → New branch ruleset**.
+3. Completar:
 
 | Campo | Valor |
 |-------|-------|
-| Source address | `</^[^.]+$\|\.(?!(css\|gif\|ico\|jpg\|js\|png\|txt\|svg\|woff\|woff2\|ttf\|map\|json\|webp)$)([^.]+$)/>` |
-| Target address | `/index.html` |
-| Type | `200 (Rewrite)` |
+| Ruleset name | `proteger-main` |
+| Enforcement status | **Active** |
+| Target branches | **Add a target → Include default branch** |
+| Restrict deletions | Activado |
+| Block force pushes | Activado |
+| Require a pull request before merging | Activado |
+| Require status checks to pass | Activado, con los dos checks de abajo |
 
-> Copia el *Source address* tal cual, sin las barras invertidas (`\`) que aparecen antes de cada `|`: están solo porque esta guía es una tabla de Markdown. El valor completo es:
->
-> ```
-> </^[^.]+$|\.(?!(css|gif|ico|jpg|js|png|txt|svg|woff|woff2|ttf|map|json|webp)$)([^.]+$)/>
-> ```
+4. En los checks, buscar y agregar con **+**:
+   - `Verificar (Node mínimo 22.22)`
+   - `Verificar (Node de .nvmrc)`
+5. Hacer clic en **Create**.
 
-3. Guardar.
-
-### A6. Cabeceras de seguridad
-
-El archivo **`customHttp.yml`** del repositorio ya define las cabeceras de seguridad y de caché, y Amplify clásico las aplica solo. No hay nada que hacer.
-
-➡️ Sigue con el [Paso 5 — Verificar](#paso-5--verificar-que-todo-funcione).
+> El check `Dependencias` queda fuera a propósito: puede fallar por una vulnerabilidad recién publicada, sin relación con tu cambio. Si está en rojo, hay que revisarlo, pero no bloquea.
 
 ---
 
-## Camino B — Nuevo Amplify
+## Paso 3 — Conectar GitHub con Amplify
 
-### B1. Indicar que la app está en una subcarpeta
+1. Abrir la consola del **nuevo Amplify**: <https://us-east-2.console.aws.amazon.com/amplifygen3/home>
+2. En **Create app**, elegir **Deploy from GitHub**.
+3. GitHub pide instalar Amplify en tu cuenta. Elegir **Only select repositories** y marcar **solo `portfolio`**.
 
-En **Root directory** escribir: **`portfolio`**
+> ⚠️ No elijas **All repositories**: le daría acceso a todos tus repositorios, incluso a los que crees en el futuro.
 
-### B2. Confirmar la configuración de build
+> **¿La pantalla menciona "Amplify Hosting" o `amplify.yml`?** Es la versión anterior. Vuelve a entrar con el enlace del punto 1.
 
-El archivo **`portfolio/amplify.jsonc`** ya trae todo. Si la consola muestra campos para completar, deben quedar así:
+---
+
+## Paso 4 — Configurar y publicar
+
+1. Elegir el repositorio **`portfolio`** y completar:
 
 | Campo | Valor |
 |-------|-------|
-| Install command | `npm ci` |
+| Branch | `main` |
+| App name | `portfolio` |
+| **Root directory** | **`portfolio`** (viene como `./` y hay que cambiarlo) |
+| Framework | Vite (debería detectarlo solo) |
+| Install command | `npm ci --ignore-scripts` |
 | Build command | `npm run build` |
 | Output directory | `dist` |
+| Variables de entorno | Ninguna |
+| Rol de IAM | El que viene por defecto |
 
-Las rutas internas (`/equipo/...`) ya están resueltas con `"spa_fallback": "/index.html"` dentro de ese archivo, así que no hay que agregar reglas en la consola.
+2. Hacer clic en **Create and Deploy** y esperar. AWS estima entre 5 y 10 minutos.
+3. Copiar la URL pública.
 
-### B3. Versión de Node
-
-El proyecto necesita **Node 22.22 o superior**. Si la consola ofrece elegir la versión de Node, elige **24**. Si no la ofrece, despliega igual: si la versión no alcanza, el build se detiene con este mensaje, fácil de reconocer:
-
-```
-✖ Node 20.x.x es demasiado viejo: este proyecto necesita Node >=22.22.0.
-```
-
-En ese caso, busca en la configuración de la app la opción de versión de Node o de imagen de build y elige la 24.
-
-### B4. Desplegar
-
-Confirmar con **Deploy** o **Save and deploy**. Al terminar aparece la URL pública.
-
-> ℹ️ El nuevo Amplify no permite cabeceras HTTP personalizadas en sitios estáticos. La política de seguridad principal (CSP) igual está activa, porque viaja dentro del `index.html`.
+Si los comandos no coinciden no pasa nada: `portfolio/amplify.jsonc` tiene prioridad sobre la consola. **Root directory es el único imprescindible**, porque le indica a Amplify dónde está ese archivo.
 
 ---
 
-## Paso 5 — Verificar que todo funcione
+## Paso 5 — Verificar
 
-Abre la URL pública y recorre esta lista:
+**Funcionamiento**
 
 - [ ] La página de inicio carga, con las fotos del equipo.
-- [ ] Al hacer clic en un integrante aparece la transición plateada y se abre su perfil.
-- [ ] **Estando en un perfil, recargar con F5:** el perfil vuelve a cargar, **sin error 404**.
-- [ ] Abrir `/una-ruta-que-no-existe`: aparece la página "Esta página no existe" del sitio, no una de AWS.
-- [ ] Los proyectos abren su modal y el botón "Ver en GitHub" funciona.
-- [ ] En el navegador, **F12 → Console**, no hay errores en rojo.
+- [ ] Al elegir un integrante aparece la transición plateada y se abre su perfil.
+- [ ] En un perfil, **recargar con F5**: vuelve a cargar, sin error 404.
+- [ ] Abrir `/una-ruta-que-no-existe`: aparece "Esta página no existe", la del sitio.
+- [ ] Los proyectos abren su detalle y "Ver en GitHub" funciona.
+- [ ] Se ve bien en el celular.
 
-Si algo falla, mira [Problemas frecuentes](#problemas-frecuentes).
+**Seguridad**
+
+- [ ] La dirección empieza con `https://`.
+- [ ] En **F12 → Console** no hay errores en rojo.
+- [ ] En **F12 → Elements**, dentro de `<head>`, está `Content-Security-Policy` con `default-src 'none'`.
+- [ ] Abrir `/.env` y `/package.json`: no muestran el contenido de ningún archivo.
+- [ ] En **Amplify plan**, el plan es **Basic**.
+
+> Si analizas el sitio en una web como securityheaders.com, la nota será baja. Es esperable: el nuevo Amplify no permite cabeceras propias en sitios estáticos. El motivo por el que se aceptó está en el [análisis de seguridad](./analisis_seguridad.md#riesgos-aceptados).
 
 ---
 
-## Paso 6 — Limpieza
+## Paso 6 — Completar el portfolio
 
-El repositorio tiene la configuración de **los dos** Amplify. Una vez que el sitio funciona, borra la que no usaste:
+Con la URL definitiva:
 
-| Si usaste… | Borrar |
-|------------|--------|
-| **Amplify clásico** (Camino A) | `portfolio/amplify.jsonc` |
-| **Nuevo Amplify** (Camino B) | `amplify.yml` y `customHttp.yml` (en la raíz) |
+1. En `portfolio/src/modulos/proyectos/datos/proyectosSantiago.ts`, agregar `sitio: 'https://…'` al proyecto "Portfolio del equipo".
+2. Revisar los pendientes de [`DUDAS.md`](./portfolio/DUDAS.md): correo de contacto, nombre del estudio y vista previa para redes.
+3. Subir el cambio en una rama y abrir un pull request. Al unirlo a `main`, se publica solo.
 
-Desde la raíz del repositorio, por ejemplo para el **Camino A**:
+---
 
-```bash
-git rm portfolio/amplify.jsonc
-git commit -m "chore(despliegue): quitar la configuracion del nuevo Amplify"
-git push
-```
+## Mantenimiento
 
-Para el **Camino B**:
+### Volver a la versión anterior
 
-```bash
-git rm amplify.yml customHttp.yml
-git commit -m "chore(despliegue): quitar la configuracion de Amplify clasico"
-git push
-```
+Si una publicación sale mal: **Deployments →** elegir el despliegue activo **→ Actions → Rollback**. Tarda entre 5 y 10 segundos y no hace falta compilar. Después corrige el error con calma, en una rama.
 
-Ese push dispara un nuevo despliegue, que debería salir igual de bien. Opcionalmente, también puedes borrar de esta guía la sección del camino que no usaste.
+### Ramas y versiones de prueba
+
+Amplify también publica **las demás ramas** en un entorno `preview`, con su propia URL. Sirve para probar, pero ten en cuenta:
+
+- **La URL es pública:** no subas a ninguna rama algo que no pueda verse.
+- **Cada compilación consume cupo.** Para no publicar un cambio, por ejemplo de documentación, incluye `[skip amplify]` en el mensaje del commit.
+- **Pull requests de desconocidos:** quedan en espera de tu autorización. No los autorices sin leer todo el código: se ejecutaría en tu cuenta.
+
+### Actualizaciones de Dependabot
+
+Una vez por semana puede abrir un pull request con versiones nuevas. Si el CI está en verde, revísalo y únelo. Si actualiza una versión **mayor** (por ejemplo, de la 8 a la 9), prueba antes el sitio.
+
+### Costos
+
+El plan Basic incluye por mes 100 GB de transferencia, 1 millón de solicitudes y 5 vCPU-horas de cómputo, que se usan al compilar. Si el cómputo se agota, **se pausa hasta el mes siguiente, no se cobra**: el riesgo es no poder publicar, no una factura. [Precios actualizados](https://aws.amazon.com/amplify/pricing/).
+
+### Dominio propio (opcional)
+
+**Domains → Add custom domain**, y seguir los registros DNS que indica la consola. El certificado HTTPS se crea y renueva solo.
+
+### Dar de baja el sitio
+
+**Settings → Delete app**. No se puede deshacer, pero el código sigue en GitHub. Quita también el acceso en GitHub: **Settings → Applications → Installed GitHub Apps**.
 
 ---
 
 ## Problemas frecuentes
 
+Los registros de cada compilación están en **Deployments →** elegir el despliegue.
+
 | Lo que ves | Por qué pasa | Qué hacer |
 |------------|--------------|-----------|
-| El build falla con **`✖ Node … es demasiado viejo`** | Amplify usa un Node anterior al 22.22 | Fijar Node **24** (pasos A3 o B3) |
-| El build falla con **`Cannot find package.json`** o no encuentra archivos | Amplify está mirando la raíz del repo y no `portfolio/` | Revisar A1 (`appRoot`) o B1 (*Root directory*) |
-| El build falla en **`npm ci`** diciendo que el lockfile no coincide | `package-lock.json` desactualizado | En tu PC: `cd portfolio`, `npm install`, commit y push del `package-lock.json` |
-| **Error 404 al recargar** un perfil | Falta la regla de reescritura del SPA | Camino A: paso A5. Camino B: verificar que exista `portfolio/amplify.jsonc` |
-| **Pantalla en blanco** y en la consola dice *"Refused to load…"* | La política de seguridad (CSP) bloqueó un recurso nuevo, por ejemplo una fuente o un script externo | Agregar el dominio en `politicaSeguridad`, dentro de `portfolio/vite.config.ts` |
-| Los cambios no aparecen después de desplegar | El navegador muestra una versión en caché | Recargar con **Ctrl + F5** |
-| El check **CI** de GitHub falla | Algún paso falló en Linux | Abrir la pestaña **Actions** del repo: el paso en rojo dice cuál (lint, mayúsculas o build) |
+| No encuentra `package.json` | *Root directory* quedó en `./` | **Settings → Build settings → Source configuration → Edit**: poner `portfolio` y volver a desplegar |
+| `npm ci` dice que el lockfile no coincide | `package-lock.json` desactualizado | En tu PC, dentro de `portfolio/`: `npm install`, y subir el `package-lock.json` |
+| **`✖ El build no pasó el control de seguridad`** | Se agregó un recurso externo, un archivo inesperado o una clave | El mensaje dice cuál. Si es una clave real, **anúlala** en su servicio: borrarla del código no alcanza |
+| **Error 404 al recargar** un perfil | Amplify no leyó `portfolio/amplify.jsonc` | Revisar *Root directory* y que el archivo conserve `spa_fallback` |
+| Un recurso nuevo no carga y la consola dice *"Refused to load…"* | La CSP lo bloqueó | Si es necesario y confiable, sumarlo en `politicaSeguridad`, en `portfolio/vite.config.ts` |
+| Aparece "Algo salió mal" | Falló un componente | **F12 → Console** muestra el error. Si es urgente, volver a la versión anterior |
+| No se ven los cambios | El navegador guardó la versión previa | Recargar con **Ctrl + F5** |
+| El CI falla en GitHub | Un paso falló en Linux | Pestaña **Actions**: el paso en rojo dice cuál |
 
 ---
 
-## Después del primer despliegue
-
-- **Cada push a la rama conectada** despliega una versión nueva automáticamente.
-- **El CI de GitHub** (`.github/workflows/ci.yml`) verifica cada push en Linux. Si el CI está en verde, el build de Amplify casi seguro también lo estará.
-- **Dominio propio (opcional):** en Amplify, **Hosting → Custom domains → Add domain**, y seguir los pasos de DNS que indica la consola.
-
----
-
-## Glosario rápido
+## Glosario
 
 | Término | Qué significa |
 |---------|---------------|
-| **Build** | El proceso que convierte el código en los archivos finales del sitio (carpeta `dist/`) |
-| **SPA** | *Single Page Application*: un solo `index.html` que resuelve todas las rutas en el navegador |
-| **Monorepo / appRoot / Root directory** | La app no está en la raíz del repositorio sino en una subcarpeta (`portfolio/`) |
+| **Build** | Convierte el código en los archivos finales del sitio (carpeta `dist/`) |
+| **CI** | Verificaciones automáticas en cada push |
 | **CSP** | *Content Security Policy*: le indica al navegador qué recursos puede cargar el sitio |
-| **CI** | *Integración continua*: verificaciones automáticas en cada push |
-| **`.nvmrc`** | Archivo con la versión de Node que usa el proyecto |
+| **MFA** | Segundo paso al iniciar sesión, además de la contraseña |
+| **Preview** | Versión de prueba de una rama, con su propia URL |
+| **Root directory** | Subcarpeta del repositorio donde vive la app (`portfolio/`) |
+| **SPA** | Un solo `index.html` que resuelve todas las rutas en el navegador |
+
+## Fuentes
+
+- [Crear y publicar una app](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-your-app-app.html)
+- [Archivo `amplify.jsonc`](https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html)
+- [Publicación continua y ramas](https://docs.aws.amazon.com/amplify/latest/userguide/continuous-deployment.html)
+- [Volver a una versión anterior](https://docs.aws.amazon.com/amplify/latest/userguide/instant-rollback.html)
+- [Planes y límites de gasto](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html)

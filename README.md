@@ -206,24 +206,24 @@ No hace falta tocar ningún componente.
 - Clases de CSS Modules en camelCase: `estilos.columnaActiva`.
 - Las utilidades globales de CSS (`texto-metalico`, `etiqueta-meta`, `contenedor`) usan kebab-case.
 
-## 11. Despliegue (AWS Amplify)
+## 11. Despliegue y seguridad
 
-El paso a paso completo está en [`guia_despliegue.md`](./guia_despliegue.md), en la raíz del repositorio.
+- **[`guia_despliegue.md`](./guia_despliegue.md):** paso a paso para publicar en AWS Amplify desde el navegador.
+- **[`analisis_seguridad.md`](./analisis_seguridad.md):** riesgos según el OWASP Top 10:2025, mitigaciones y riesgos aceptados.
 
 | Archivo | Para qué sirve |
 |---------|----------------|
-| `amplify.yml` (raíz) | Build en **Amplify clásico**: monorepo (`appRoot: portfolio`), Node de `.nvmrc` y caché de npm |
-| `customHttp.yml` (raíz) | Cabeceras de seguridad y caché en **Amplify clásico** |
-| `portfolio/amplify.jsonc` | Build y `spa_fallback` en el **nuevo Amplify** |
-| `portfolio/.nvmrc` | Versión de Node usada en Amplify, CI y desarrollo local |
-| `.github/workflows/ci.yml` | En cada push: lint, mayúsculas y build en Linux con Node 22.22 y el de `.nvmrc` |
-
-Una vez desplegado, el archivo del Amplify que no se usó se borra (ver la guía, paso "Limpieza").
+| `portfolio/amplify.jsonc` | Build y `spa_fallback` en Amplify |
+| `portfolio/.nvmrc` | Versión de Node en el CI y en desarrollo. Amplify usa la misma, la 24 |
+| `portfolio/scripts/verificarSeguridad.mjs` | Corre después de cada build y lo corta si no es seguro publicarlo |
+| `.github/workflows/ci.yml` | En cada push y todos los lunes: lint, mayúsculas, build y auditoría de dependencias |
+| `.github/dependabot.yml` | Propone actualizaciones una vez por semana |
 
 **Protecciones incluidas:**
 
-- **SPA:** las rutas como `/equipo/santiago-ayala` se sirven con `index.html` (`spa_fallback` o regla de reescritura).
-- **CSP:** se inyecta como `<meta>` en el `index.html` durante el build (`vite.config.ts`), así funciona en cualquier hosting.
+- **SPA:** las rutas como `/equipo/santiago-ayala` se sirven con `index.html` (`spa_fallback`).
+- **CSP:** se inyecta como `<meta>` en el `index.html` durante el build (`vite.config.ts`). Parte de `default-src 'none'`: para sumar un recurso externo hay que habilitarlo ahí.
+- **Errores:** `LimiteErrores` (módulo `errores`) evita la pantalla en blanco si algo falla.
 - **Despliegues nuevos:** si alguien tenía el sitio abierto y los archivos cambiaron, la página se recarga una vez (`app/importarConRecarga.ts`).
 
 ## 12. Grafo de módulos
