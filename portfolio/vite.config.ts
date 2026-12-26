@@ -16,22 +16,22 @@ const optimizarImagen = (url: URL) => {
 }
 
 /**
- * Política de seguridad de contenido (CSP): el navegador solo ejecuta y
- * carga recursos del propio sitio.
+ * Política de seguridad de contenido (CSP): todo está prohibido salvo lo que
+ * se habilita acá, y siempre desde el propio sitio. Si se agrega un tipo de
+ * recurso nuevo (video, iframe, formulario) hay que sumar su directiva.
  * - `style-src 'unsafe-inline'`: React y Motion animan con estilos en línea.
  * - `data:`: el grano de película es un SVG embebido y Vite puede embeber
  *   archivos chicos.
  */
 const politicaSeguridad = [
-  "default-src 'self'",
+  "default-src 'none'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self' data:",
   "connect-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
+  "base-uri 'none'",
+  "form-action 'none'",
   'upgrade-insecure-requests',
 ].join('; ')
 
