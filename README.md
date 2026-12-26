@@ -1,8 +1,8 @@
-# Portfolio del equipo (Cuatro Estudio)
+# TechBarons — Portfolio del equipo
 
 Portfolio colectivo de un equipo freelance de cuatro integrantes. Tiene una página de inicio con el equipo y los servicios, y un perfil por integrante. Al entrar a un perfil, la paleta del sitio cambia levemente al color de esa persona. La estética es plateada y metálica, con animaciones ágiles y poco ruido visual.
 
-> El nombre "Cuatro Estudio", el correo y las redes son **provisorios**. Ver [`DUDAS.md`](./portfolio/DUDAS.md).
+> Falta definir el **correo de contacto** y otros contenidos. Ver [`DUDAS.md`](./portfolio/DUDAS.md).
 
 ## Inicio rápido
 

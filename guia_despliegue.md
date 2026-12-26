@@ -126,7 +126,7 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 Con la URL definitiva:
 
 1. En `portfolio/src/modulos/proyectos/datos/proyectosSantiago.ts`, agregar `sitio: 'https://…'` al proyecto "Portfolio del equipo".
-2. Revisar los pendientes de [`DUDAS.md`](./portfolio/DUDAS.md): correo de contacto, nombre del estudio y vista previa para redes.
+2. Revisar los pendientes de [`DUDAS.md`](./portfolio/DUDAS.md): correo de contacto y vista previa para redes.
 3. Subir el cambio en una rama y abrir un pull request. Al unirlo a `main`, se publica solo.
 
 ---

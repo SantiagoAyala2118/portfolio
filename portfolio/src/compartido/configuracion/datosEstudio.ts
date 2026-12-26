@@ -9,14 +9,14 @@ interface DatosEstudio {
 }
 
 /**
- * Datos institucionales del equipo. El nombre es provisorio y el correo está
- * pendiente (ver DUDAS.md). No usar un correo de relleno: quien registre ese
+ * Datos institucionales del equipo. El correo está pendiente (ver
+ * DUDAS.md). No usar un correo de relleno: quien registre ese
  * dominio recibiría los mensajes de los clientes.
  * Las redes sociales son personales: viven en los datos de cada integrante.
  */
 export const datosEstudio: DatosEstudio = {
-  nombre: 'Cuatro Estudio',
-  nombreCorto: 'C4',
+  nombre: 'TechBarons',
+  nombreCorto: 'TB',
   descripcionCorta: 'Diseño y desarrollo digital',
   ubicacion: 'Argentina',
   anio: new Date().getFullYear(),
