@@ -15,8 +15,8 @@ interface DatosEstudio {
  * Las redes sociales son personales: viven en los datos de cada integrante.
  */
 export const datosEstudio: DatosEstudio = {
-  nombre: 'TechBarons',
-  nombreCorto: 'TB',
+  nombre: 'Mate&Deploy',
+  nombreCorto: 'M&D',
   descripcionCorta: 'Diseño y desarrollo digital',
   ubicacion: 'Argentina',
   anio: new Date().getFullYear(),

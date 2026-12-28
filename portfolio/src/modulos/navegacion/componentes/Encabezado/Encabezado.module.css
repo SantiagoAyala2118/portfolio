@@ -64,3 +64,10 @@
     display: none;
   }
 }
+
+/* Sin menú, el espacio va al nombre y al botón: así la flecha no se corta */
+@media (max-width: 520px) {
+  .interior {
+    gap: 0.5rem;
+  }
+}
