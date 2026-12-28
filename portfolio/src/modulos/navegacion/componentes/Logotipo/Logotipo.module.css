@@ -43,6 +43,10 @@
 }
 
 @media (max-width: 520px) {
+  .logotipo {
+    gap: 0.55rem;
+  }
+
   .descripcion {
     display: none;
   }
