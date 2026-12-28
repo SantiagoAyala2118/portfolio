@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { imagetools } from 'vite-imagetools'
+import { generarPaginas } from './scripts/generarPaginas.ts'
 
 /**
  * Ancho máximo (px) de las imágenes de cada carpeta de `src/`.
@@ -63,5 +64,6 @@ export default defineConfig({
     react(),
     imagetools({ defaultDirectives: optimizarImagen }),
     inyectarPoliticaSeguridad(),
+    generarPaginas(),
   ],
 })

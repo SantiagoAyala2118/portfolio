@@ -1,5 +1,6 @@
 import type { Proyecto } from '../../proyectos'
 import type { IdTema } from '../../tema'
+import type { Presentacion } from './presentacion'
 
 export type TipoRedSocial = 'github' | 'linkedin' | 'instagram'
 
@@ -8,12 +9,7 @@ export interface RedSocial {
   url: string
 }
 
-export interface Integrante {
-  slug: string
-  nombre: string
-  apellido: string
-  rol: string
-  descripcion: string
+export interface Integrante extends Presentacion {
   ubicacion: string
   especialidades: string[]
   herramientas: string[]
