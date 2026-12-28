@@ -80,7 +80,7 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 
 | Campo | Valor |
 |-------|-------|
-| Nombre del proyecto | `techbarons`, igual que `name` en [`wrangler.jsonc`](./portfolio/wrangler.jsonc) |
+| Nombre del proyecto | `mateydeploy`, igual que `name` en [`wrangler.jsonc`](./portfolio/wrangler.jsonc) |
 | Rama de producción | `main` |
 | Build command | `npm ci --ignore-scripts && npm run build` |
 | Deploy command | `npx wrangler deploy` (el valor por defecto) |
@@ -96,7 +96,7 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 
 El sitio todavía no tiene dirección pública: `workers.dev` está apagado en `wrangler.jsonc` para no duplicarlo en los buscadores. La dirección se conecta en el paso siguiente.
 
-> El nombre `techbarons` es interno y nadie lo ve. No hace falta cambiarlo. Si lo cambias en el panel, cámbialo también en `wrangler.jsonc`.
+> El nombre `mateydeploy` es interno: nadie lo ve. Si lo cambias en el panel, cámbialo también en `wrangler.jsonc`.
 
 > **Root directory es lo que más se olvida.** Si queda vacío, Cloudflare no encuentra la app, que vive en la subcarpeta `portfolio/`.
 

@@ -4,7 +4,7 @@
   // desplegar y agrega al build archivos que verificarSeguridad rechaza.
 
   // Debe coincidir con el nombre del proyecto en el panel de Cloudflare.
-  "name": "techbarons",
+  "name": "mateydeploy",
   "compatibility_date": "2026-12-17",
   // El sitio se publica solo en mateydeploy.com, que se conecta desde el panel
   // (Settings > Domains & Routes). La dirección gratuita workers.dev queda
