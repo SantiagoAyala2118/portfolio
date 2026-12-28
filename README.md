@@ -2,7 +2,9 @@
 
 Portfolio colectivo de un equipo freelance de cuatro integrantes. Tiene una página de inicio con el equipo y los servicios, y un perfil por integrante. Al entrar a un perfil, la paleta del sitio cambia levemente al color de esa persona. La estética es plateada y metálica, con animaciones ágiles y poco ruido visual.
 
-> Falta definir el **correo de contacto** y otros contenidos. Ver [`DUDAS.md`](./portfolio/DUDAS.md).
+**Sitio:** <https://mateydeploy.com> · **Contacto:** hola@mateydeploy.com
+
+> Falta definir algunos contenidos. Ver [`DUDAS.md`](./portfolio/DUDAS.md).
 
 ## Inicio rápido
 
@@ -56,7 +58,7 @@ src/
 │   ├── animaciones/      Lenguaje de movimiento (curvas, duraciones, variantes)
 │   ├── componentes/      Modal, BotonMetalico, TextoRevelado, Revelar, CintaInfinita…
 │   ├── configuracion/    Datos institucionales del estudio
-│   ├── hooks/            useTituloDocumento, useTeclaEscape, useDestelloPuntero
+│   ├── hooks/            useMetadatosDocumento, useTeclaEscape, useDestelloPuntero
 │   └── utilidades/       unirClases, formato, foco
 ├── modulos/
 │   ├── tema/             Temas, fábrica de variables CSS y contexto
@@ -180,9 +182,9 @@ Bundle principal: ~134 KB gzip. Casi todo el peso corresponde a React DOM, React
 
 1. Copiar su foto en `src/integrantes/`.
 2. Si necesita un color nuevo, agregar el tema en `modulos/tema/dominio/temas.ts`, sumar su id al tipo `IdTema` y registrar las mismas variables en `tokens.css` (solo si se suma un rol nuevo).
-3. Agregar el integrante en `modulos/integrantes/datos/integrantesDatos.ts`.
+3. Agregar su nombre, rol y descripción en `modulos/integrantes/datos/presentaciones.ts`, y el resto de sus datos en `integrantesDatos.ts`.
 
-No hace falta tocar ningún componente.
+No hace falta tocar ningún componente. Su página para buscadores y su lugar en el `sitemap.xml` se generan solos al compilar.
 
 ### Habilitar los proyectos reales
 
@@ -194,9 +196,9 @@ No hace falta tocar ningún componente.
 
 | Qué | Dónde |
 |-----|-------|
-| Nombre del estudio, correo y redes | `compartido/configuracion/datosEstudio.ts` |
+| Nombre del estudio, dirección del sitio y correo | `compartido/configuracion/datosEstudio.ts` |
 | Textos de inicio | `modulos/inicio/datos/contenidoInicio.ts` |
-| Rol y descripción de cada integrante | `modulos/integrantes/datos/integrantesDatos.ts` |
+| Rol y descripción de cada integrante | `modulos/integrantes/datos/presentaciones.ts` |
 
 ## 10. Convenciones
 
@@ -215,6 +217,8 @@ No hace falta tocar ningún componente.
 |---------|----------------|
 | `portfolio/wrangler.jsonc` | Qué publica Cloudflare: la carpeta `dist/`, como SPA |
 | `portfolio/public/_headers` | Cabeceras HTTP de seguridad. Cloudflare las lee al publicar |
+| `portfolio/scripts/generarPaginas.ts` | Al compilar, crea el HTML de cada perfil con su título, descripción y vista previa, además de `sitemap.xml` y `robots.txt` |
+| `portfolio/public/vista-previa.jpg` | Imagen que muestran WhatsApp, LinkedIn y otros al compartir el sitio (1200 × 630) |
 | `portfolio/.nvmrc` | Versión de Node en desarrollo, en el CI y en Cloudflare |
 | `portfolio/scripts/verificarSeguridad.mjs` | Corre después de cada build y lo corta si no es seguro publicarlo |
 | `.github/workflows/ci.yml` | En cada push y todos los lunes: lint, mayúsculas, build y auditoría de dependencias |
