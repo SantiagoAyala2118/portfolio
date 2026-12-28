@@ -9,6 +9,7 @@ import capturaPortada from '../../../capturas/ragnar/portada.jpg'
 import capturaCierre from '../../../capturas/rotiseria/cierreDelDia.png'
 import capturaDashboard from '../../../capturas/rotiseria/dashboard.png'
 import capturaVenta from '../../../capturas/rotiseria/registrarVenta.png'
+import { datosEstudio } from '../../../compartido'
 import type { Proyecto } from '../dominio/tipos'
 
 /**
@@ -125,7 +126,7 @@ export const proyectosSantiago: Proyecto[] = [
       imagenes: [capturaInicio, capturaRamiro, capturaSantiago, capturaLucas, capturaMaximo],
     },
     repositorio: 'https://github.com/SantiagoAyala2118/portfolio',
-    sitio: 'https://techbarons.techbarons-dev.workers.dev/',
+    sitio: datosEstudio.direccion,
     enEquipo: true,
     detalle: {
       problema: {
