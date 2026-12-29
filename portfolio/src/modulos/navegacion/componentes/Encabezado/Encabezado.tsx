@@ -3,6 +3,7 @@ import { BotonMetalico, crearTransicion, duraciones, IconoFlecha, unirClases } f
 import { useDireccionDesplazamiento } from '../../../../nucleo/desplazamiento'
 import { useIrASeccion } from '../../hooks/useIrASeccion'
 import { seccionesInicio, type IdSeccionInicio } from '../../rutas'
+import { EnlaceInstagram } from '../EnlaceInstagram/EnlaceInstagram'
 import { Logotipo } from '../Logotipo/Logotipo'
 import estilos from './Encabezado.module.css'
 
@@ -38,9 +39,12 @@ export function Encabezado() {
             ))}
           </ul>
         </nav>
-        <BotonMetalico variante="contorno" icono={<IconoFlecha />} onClick={() => irASeccion('contacto')}>
-          Hablemos
-        </BotonMetalico>
+        <div className={estilos.acciones}>
+          <EnlaceInstagram />
+          <BotonMetalico variante="contorno" icono={<IconoFlecha />} onClick={() => irASeccion('contacto')}>
+            Hablemos
+          </BotonMetalico>
+        </div>
       </div>
     </m.header>
   )
