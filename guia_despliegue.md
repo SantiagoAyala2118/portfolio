@@ -124,6 +124,9 @@ El dominio `mateydeploy.com` está comprado en la misma cuenta de Cloudflare.
 2. En **Destination addresses**, agregar el Gmail y confirmar el mensaje que llega.
 3. En la pestaña **Routing rules** del dominio, crear la regla `hola` con la acción **Send to an email**.
 4. Probar desde **otra** cuenta: Gmail oculta los mensajes que uno se envía a sí mismo.
+5. En **DNS → Records → Add record**, agregar un registro `TXT` con nombre `_dmarc` y contenido `v=DMARC1; p=reject;`. Les pide a los demás servicios de correo que rechacen los mensajes que simulen salir de `@mateydeploy.com`. No afecta a los que se reciben.
+
+> ⚠️ Con ese registro, nadie puede **enviar** desde `@mateydeploy.com`. Si más adelante quieren responder como `hola@`, primero hay que configurar el servicio de envío (SPF y DKIM).
 
 > **Si el dominio se vence, dejan de funcionar el sitio y el correo.** Deja activada la renovación automática y revisa que la tarjeta siga vigente.
 

@@ -1,6 +1,6 @@
 # Análisis de seguridad
 
-Revisión del portfolio según el [OWASP Top 10:2025](https://top10.owasp.org/2025/). Fecha: 28 de diciembre de 2026.
+Revisión del portfolio según el [OWASP Top 10:2025](https://top10.owasp.org/2025/). Fecha: 29 de diciembre de 2026.
 
 **Resultado:** no quedan riesgos altos en el código. Falta activar algunas protecciones en las cuentas, explicadas en la [guía de despliegue](./guia_despliegue.md).
 
@@ -18,8 +18,8 @@ Es un sitio **estático**: no tiene backend, login, base de datos, formularios n
 |-------|--------|-------|------------|--------|
 | Alto | El correo de contacto usaba un dominio sin registrar: quien lo comprara recibiría los mensajes de los clientes | A06 | Se usa `hola@mateydeploy.com`, en un dominio propio que reenvía al Gmail del equipo | ✅ Resuelto |
 | Alto | Si el dominio se vence o alguien entra a la cuenta que lo administra, se pierden el sitio y el correo | A07 | Renovación automática y verificación en dos pasos en Cloudflare y en el Gmail del equipo | ⏳ A confirmar por el equipo |
-| Medio | `http://mateydeploy.com` muestra el sitio sin cifrar en la primera visita | A04 | Activar **Always Use HTTPS** ([guía, paso 5](./guia_despliegue.md#paso-5--conectar-el-dominio-y-el-correo)) | ⏳ Pendiente en el panel |
-| Bajo | Otra persona podría enviar correos que simulen salir de `@mateydeploy.com` | A02 | Agregar un registro DMARC. El equipo no envía desde el dominio, así que puede rechazar todo | ⏳ Pendiente en el panel |
+| Medio | `http://mateydeploy.com` mostraba el sitio sin cifrar en la primera visita | A04 | **Always Use HTTPS** activado: toda visita pasa a `https://` ([guía, paso 5](./guia_despliegue.md#paso-5--conectar-el-dominio-y-el-correo)) | ✅ Resuelto |
+| Bajo | Otra persona podría enviar correos que simulen salir de `@mateydeploy.com` | A02 | Agregar un registro DMARC que pida rechazarlos ([guía, paso 5](./guia_despliegue.md#paso-5--conectar-el-dominio-y-el-correo)) | ⏳ Pendiente en el panel |
 | Medio | `main` aceptaba cambios directos, que se publicaban sin revisión | A08 | Regla de protección de rama: pull request y CI obligatorios | ✅ Resuelto |
 | Medio | Una cuenta de GitHub o Cloudflare robada permite publicar cualquier cosa | A07 | Verificación en dos pasos (MFA) | ⏳ [Guía, paso 1](./guia_despliegue.md#paso-1--preparar-las-cuentas) |
 | Medio | Las acciones del CI se fijaban por etiqueta y nadie vigilaba las dependencias | A03 | SHA fijo, instalación sin scripts, `npm audit`, firmas de npm y Dependabot | ✅ Resuelto |
@@ -43,7 +43,7 @@ Es un sitio **estático**: no tiene backend, login, base de datos, formularios n
 | **A01** Control de acceso | No aplica: todo el contenido es público |
 | **A02** Configuración insegura | CSP estricta y cabeceras HTTP, ambas verificadas. No se publican mapas de código |
 | **A03** Cadena de suministro | Lockfile, `npm ci --ignore-scripts`, auditoría, firmas y Dependabot |
-| **A04** Fallas criptográficas | HTTPS con HSTS. Falta redirigir `http://` desde el panel. No se encontraron claves en el código ni en el historial |
+| **A04** Fallas criptográficas | Solo HTTPS: `http://` redirige siempre y HSTS lo exige. No se encontraron claves en el código ni en el historial |
 | **A05** Inyección | Sin `innerHTML`, `eval` ni HTML dinámico. La URL solo se compara con los perfiles existentes |
 | **A06** Diseño inseguro | Superficie mínima. No se usan datos de contacto de relleno |
 | **A07** Autenticación | El sitio no tiene login. Se protegen las cuentas que lo publican |
