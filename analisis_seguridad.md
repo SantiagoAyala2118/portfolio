@@ -2,7 +2,7 @@
 
 Revisión del portfolio según el [OWASP Top 10:2025](https://top10.owasp.org/2025/). Fecha: 29 de diciembre de 2026.
 
-**Resultado:** no quedan riesgos altos en el código. Falta activar algunas protecciones en las cuentas, explicadas en la [guía de despliegue](./guia_despliegue.md).
+**Resultado:** no quedan riesgos altos en el código. Falta confirmar la verificación en dos pasos y los avisos en GitHub, explicados en la [guía de despliegue](./guia_despliegue.md).
 
 ## Qué se protege
 
@@ -17,11 +17,11 @@ Es un sitio **estático**: no tiene backend, login, base de datos, formularios n
 | Nivel | Riesgo | OWASP | Mitigación | Estado |
 |-------|--------|-------|------------|--------|
 | Alto | El correo de contacto usaba un dominio sin registrar: quien lo comprara recibiría los mensajes de los clientes | A06 | Se usa `hola@mateydeploy.com`, en un dominio propio que reenvía al Gmail del equipo | ✅ Resuelto |
-| Alto | Si el dominio se vence o alguien entra a la cuenta que lo administra, se pierden el sitio y el correo | A07 | Renovación automática y verificación en dos pasos en Cloudflare y en el Gmail del equipo | ⏳ A confirmar por el equipo |
+| Alto | Si el dominio se vence o alguien entra a la cuenta que lo administra, se pierden el sitio y el correo | A07 | Renovación automática y verificación en dos pasos en Cloudflare y en el Gmail del equipo | ✅ Resuelto |
 | Medio | `http://mateydeploy.com` mostraba el sitio sin cifrar en la primera visita | A04 | **Always Use HTTPS** activado: toda visita pasa a `https://` ([guía, paso 5](./guia_despliegue.md#paso-5--conectar-el-dominio-y-el-correo)) | ✅ Resuelto |
 | Bajo | Otra persona podía enviar correos que simularan salir de `@mateydeploy.com` | A02 | Registro DMARC publicado: pide rechazarlos ([guía, paso 5](./guia_despliegue.md#paso-5--conectar-el-dominio-y-el-correo)) | ✅ Resuelto |
 | Medio | `main` aceptaba cambios directos, que se publicaban sin revisión | A08 | Regla de protección de rama: pull request y CI obligatorios | ✅ Resuelto |
-| Medio | Una cuenta de GitHub o Cloudflare robada permite publicar cualquier cosa | A07 | Verificación en dos pasos (MFA) | ⏳ [Guía, paso 1](./guia_despliegue.md#paso-1--preparar-las-cuentas) |
+| Medio | Una cuenta de GitHub o Cloudflare robada permite publicar cualquier cosa | A07 | Verificación en dos pasos (MFA) | ⏳ Activa en Cloudflare. Falta confirmar GitHub ([guía, paso 1](./guia_despliegue.md#paso-1--preparar-las-cuentas)) |
 | Medio | Las acciones del CI se fijaban por etiqueta y nadie vigilaba las dependencias | A03 | SHA fijo, instalación sin scripts, `npm audit`, firmas de npm y Dependabot | ✅ Resuelto |
 | Medio | Un error al renderizar dejaba la pantalla en blanco | A10 | `LimiteErrores` muestra una salida sin exponer detalles técnicos | ✅ Resuelto |
 | Bajo | Un enlace "Ver sitio" apuntaba a un servicio inexistente | A02 | Se quitó hasta que vuelva a estar en línea | ✅ Resuelto |
