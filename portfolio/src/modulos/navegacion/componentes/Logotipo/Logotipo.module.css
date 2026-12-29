@@ -4,27 +4,18 @@
   gap: 0.8rem;
 }
 
-.monograma {
-  display: grid;
-  place-items: center;
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: 50%;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--paleta-negro);
-  background: var(--metal-gradiente);
-  background-size: 220% 100%;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-  transition:
-    background-position 1s var(--curva-salida),
-    transform var(--duracion-media) var(--curva-salida);
+.simbolo {
+  height: 2.5rem;
+  width: auto;
 }
 
-.logotipo:hover .monograma {
-  background-position: 100% 50%;
-  transform: rotate(-12deg);
+/* La flecha "despega" al pasar el cursor */
+.simbolo path:last-child {
+  transition: transform var(--duracion-media) var(--curva-salida);
+}
+
+.logotipo:hover .simbolo path:last-child {
+  transform: translateY(-9%);
 }
 
 .textos {

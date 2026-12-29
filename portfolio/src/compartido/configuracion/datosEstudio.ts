@@ -1,6 +1,5 @@
 interface DatosEstudio {
   nombre: string
-  nombreCorto: string
   descripcionCorta: string
   /** Texto que muestran los buscadores y las redes al compartir el sitio. */
   descripcion: string
@@ -21,7 +20,6 @@ interface DatosEstudio {
  */
 export const datosEstudio: DatosEstudio = {
   nombre: 'Mate&Deploy',
-  nombreCorto: 'M&D',
   descripcionCorta: 'Diseño y desarrollo digital',
   descripcion:
     'Portfolio colectivo de un equipo freelance de diseño y desarrollo web: interfaces, sitios y sistemas a medida.',
