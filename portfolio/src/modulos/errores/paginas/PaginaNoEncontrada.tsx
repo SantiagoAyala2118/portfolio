@@ -1,4 +1,4 @@
-import { BotonMetalico, IconoFlecha, TextoRevelado, unirClases, useTituloDocumento } from '../../../compartido'
+import { BotonMetalico, IconoFlecha, TextoRevelado, unirClases, useDocumentoSinIndexar } from '../../../compartido'
 import { rutas, useNavegacionConTransicion } from '../../navegacion'
 import { useTemaDePagina } from '../../tema'
 import estilos from './PaginaNoEncontrada.module.css'
@@ -6,7 +6,7 @@ import estilos from './PaginaNoEncontrada.module.css'
 export default function PaginaNoEncontrada() {
   const { navegarA } = useNavegacionConTransicion()
   useTemaDePagina('base')
-  useTituloDocumento('Página no encontrada')
+  useDocumentoSinIndexar('Página no encontrada')
 
   return (
     <main className={unirClases('contenedor', estilos.pagina)}>

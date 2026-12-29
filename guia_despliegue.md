@@ -1,12 +1,12 @@
 # Guía de despliegue en Cloudflare Workers
 
-Esta guía publica el portfolio en internet con **Cloudflare Workers**. Al terminar tendrás una URL pública terminada en `workers.dev`, que se actualiza sola con cada cambio en `main`.
+Esta guía publica el portfolio en internet con **Cloudflare Workers**. El sitio está en <https://mateydeploy.com> y se actualiza solo con cada cambio en `main`.
 
 - **Tiempo:** unos 20 minutos la primera vez.
 - **Instalación:** ninguna. Todo se hace desde el navegador.
-- **Costo:** USD 0 con el plan Free. No hace falta cargar una tarjeta: si te la piden, revisa que no estés contratando un servicio pago.
+- **Costo:** USD 0 con el plan Free. Lo único pago es el dominio, que se renueva una vez por año.
 
-> Los pasos están contrastados con la documentación oficial al 26/12/2026. Si un botón no se llama igual, busca el más parecido.
+> Los pasos están contrastados con la documentación oficial al 28/12/2026. Si un botón no se llama igual, busca el más parecido.
 
 ## Recorrido
 
@@ -14,8 +14,8 @@ Esta guía publica el portfolio en internet con **Cloudflare Workers**. Al termi
 2. [Unir los cambios y proteger `main`](#paso-2--unir-los-cambios-y-proteger-main)
 3. [Conectar GitHub con Cloudflare](#paso-3--conectar-github-con-cloudflare)
 4. [Configurar y publicar](#paso-4--configurar-y-publicar)
-5. [Verificar](#paso-5--verificar)
-6. [Completar el portfolio](#paso-6--completar-el-portfolio)
+5. [Conectar el dominio y el correo](#paso-5--conectar-el-dominio-y-el-correo)
+6. [Verificar](#paso-6--verificar)
 
 ---
 
@@ -80,7 +80,7 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 
 | Campo | Valor |
 |-------|-------|
-| Nombre del proyecto | `techbarons`, igual que `name` en [`wrangler.jsonc`](./portfolio/wrangler.jsonc) |
+| Nombre del proyecto | `mateydeploy`, igual que `name` en [`wrangler.jsonc`](./portfolio/wrangler.jsonc) |
 | Rama de producción | `main` |
 | Build command | `npm ci --ignore-scripts && npm run build` |
 | Deploy command | `npx wrangler deploy` (el valor por defecto) |
@@ -93,7 +93,10 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 | `SKIP_DEPENDENCY_INSTALL` | `true` | Evita que Cloudflare instale las dependencias por su cuenta: ya lo hace el *Build command*, sin ejecutar scripts de terceros |
 
 3. Publicar y esperar a que termine.
-4. Copiar la URL pública: `techbarons.<subdominio>.workers.dev`. El subdominio es de la cuenta y se cambia en **Workers & Pages**, con **Change** junto a **Your subdomain**.
+
+El sitio todavía no tiene dirección pública: `workers.dev` está apagado en `wrangler.jsonc` para no duplicarlo en los buscadores. La dirección se conecta en el paso siguiente.
+
+> El nombre `mateydeploy` es interno: nadie lo ve. Si lo cambias en el panel, cámbialo también en `wrangler.jsonc`.
 
 > **Root directory es lo que más se olvida.** Si queda vacío, Cloudflare no encuentra la app, que vive en la subcarpeta `portfolio/`.
 
@@ -101,7 +104,32 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 
 ---
 
-## Paso 5 — Verificar
+## Paso 5 — Conectar el dominio y el correo
+
+El dominio `mateydeploy.com` está comprado en la misma cuenta de Cloudflare.
+
+**Dominio**
+
+1. En el proyecto, ir a **Settings → Domains & Routes → Add → Custom Domain** y escribir `mateydeploy.com`, sin `www`. Cloudflare crea solo el DNS y el certificado.
+2. En el dominio, ir a **SSL/TLS → Edge Certificates** y activar **Always Use HTTPS**. Sin esto, `http://` muestra el sitio sin cifrar.
+3. En **DNS → Records**, agregar un registro `A` con nombre `www`, dirección `192.0.2.0` y la nube naranja activada. Es una dirección de relleno: solo hace falta para la redirección.
+4. En **Rules**, crear una **Redirect Rule** con la plantilla **Redirect from WWW to root**: de `https://www.*` a `https://${1}`, código `301`.
+5. En **Web Analytics**, abrir **Manage site** y elegir **Disable** (ver [Estadísticas de visitas](#estadísticas-de-visitas)).
+
+**Correo**
+
+`hola@mateydeploy.com` no es una casilla: reenvía los mensajes al Gmail del equipo.
+
+1. En **Compute → Email Service → Email Routing**, elegir **Onboard Domain** y el dominio.
+2. En **Destination addresses**, agregar el Gmail y confirmar el mensaje que llega.
+3. En la pestaña **Routing rules** del dominio, crear la regla `hola` con la acción **Send to an email**.
+4. Probar desde **otra** cuenta: Gmail oculta los mensajes que uno se envía a sí mismo.
+
+> **Si el dominio se vence, dejan de funcionar el sitio y el correo.** Deja activada la renovación automática y revisa que la tarjeta siga vigente.
+
+---
+
+## Paso 6 — Verificar
 
 **Funcionamiento**
 
@@ -114,20 +142,15 @@ Desde ahora, cada cambio pasa por un pull request y por el CI antes de publicars
 
 **Seguridad**
 
-- [ ] La dirección empieza con `https://`.
+- [ ] `http://mateydeploy.com` y `https://www.mateydeploy.com` terminan en `https://mateydeploy.com`.
 - [ ] En **F12 → Console** no hay errores en rojo.
 - [ ] En **F12 → Network**, recargar, elegir la primera fila y buscar en **Response Headers**: están `x-frame-options: DENY` y `strict-transport-security`.
 - [ ] Abrir `/.env` y `/package.json`: aparece una página del sitio, nunca el contenido de un archivo.
 
----
+**Buscadores y redes**
 
-## Paso 6 — Completar el portfolio
-
-Con la URL definitiva:
-
-1. En `portfolio/src/modulos/proyectos/datos/proyectosSantiago.ts`, agregar `sitio: 'https://…'` al proyecto "Portfolio del equipo".
-2. Revisar los pendientes de [`DUDAS.md`](./portfolio/DUDAS.md): correo de contacto y vista previa para redes.
-3. Subir el cambio en una rama y abrir un pull request. Al unirlo a `main`, se publica solo.
+- [ ] Al enviar el enlace por WhatsApp aparece la vista previa. Si muestra una versión vieja, es la memoria de WhatsApp: tarda en renovarse.
+- [ ] En [Google Search Console](https://search.google.com/search-console), agregar `mateydeploy.com` como **Dominio** y enviar `https://mateydeploy.com/sitemap.xml`. Google puede tardar días o semanas en mostrar el sitio.
 
 ---
 
@@ -153,11 +176,11 @@ Una vez por semana puede abrir un pull request con versiones nuevas. Si el CI es
 
 ### Estadísticas de visitas
 
-No actives **Web Analytics** sin avisar al equipo: agrega un script externo que la política de seguridad del sitio bloquea. Para usarlo hay que habilitarlo antes en `politicaSeguridad`, en `portfolio/vite.config.ts`.
+Cloudflare puede activar **Web Analytics** por su cuenta al agregar un dominio. Mantenlo desactivado: agrega un script externo que la política de seguridad del sitio bloquea. Para usarlo hay que habilitarlo antes en `politicaSeguridad`, en `portfolio/vite.config.ts`.
 
-### Dominio propio (opcional)
+### Cambiar de dominio
 
-Se agrega desde la pestaña **Domains** del proyecto. El dominio tiene que estar administrado en Cloudflare.
+Conectarlo como en el [paso 5](#paso-5--conectar-el-dominio-y-el-correo) y actualizar `direccion` y `correo` en `portfolio/src/compartido/configuracion/datosEstudio.ts`. De ahí salen los enlaces, el mapa del sitio y el SEO. La imagen `portfolio/public/vista-previa.jpg` lleva la dirección escrita: hay que rehacerla.
 
 ### Dar de baja el sitio
 
@@ -176,6 +199,7 @@ El registro de cada compilación está en **Deployments**, al abrir la compilaci
 | El nombre no coincide con el del Worker | `name` en `wrangler.jsonc` es distinto al del panel | Usar en ambos el mismo nombre |
 | `npm ci` dice que el lockfile no coincide | `package-lock.json` desactualizado | En tu PC, dentro de `portfolio/`: `npm install`, y subir el `package-lock.json` |
 | **`✖ El build no pasó el control de seguridad`** | Falta una cabecera, se agregó un recurso externo, un archivo inesperado o una clave | El mensaje dice cuál. Si es una clave real, **anúlala** en su servicio: borrarla del código no alcanza |
+| La consola nombra `static.cloudflareinsights.com` | Web Analytics está activado y la CSP lo bloquea. No afecta a las visitas | Desactivarlo (paso 5) |
 | **Error 404 al recargar** un perfil | Falta `not_found_handling` en `wrangler.jsonc` | Restaurarlo con el valor `single-page-application` |
 | Un recurso nuevo no carga y la consola dice *"Refused to load…"* | La CSP lo bloqueó | Si es necesario y confiable, sumarlo en `politicaSeguridad`, en `portfolio/vite.config.ts` |
 | Aparece "Algo salió mal" | Falló un componente | **F12 → Console** muestra el error. Si es urgente, volver a la versión anterior |
@@ -201,5 +225,7 @@ El registro de cada compilación está en **Deployments**, al abrir la compilaci
 - [Configuración automática y cómo evitarla](https://developers.cloudflare.com/workers/framework-guides/automatic-configuration/#skipping-automatic-configuration)
 - [Rutas de una SPA](https://developers.cloudflare.com/workers/static-assets/routing/single-page-application/)
 - [Cabeceras HTTP](https://developers.cloudflare.com/workers/static-assets/headers/)
+- [Dominio propio](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/)
+- [Reenvío de correo](https://developers.cloudflare.com/email-service/get-started/route-emails/)
 - [Volver a una versión anterior](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 - [Límites del plan gratuito](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/)

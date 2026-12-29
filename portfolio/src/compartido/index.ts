@@ -1,6 +1,6 @@
 export * from './animaciones/configuracion'
 export { datosEstudio } from './configuracion/datosEstudio'
-export { useTituloDocumento } from './hooks/useTituloDocumento'
+export { useDocumentoSinIndexar, useMetadatosDocumento } from './hooks/useMetadatosDocumento'
 export { useTeclaEscape } from './hooks/useTeclaEscape'
 export { useDestelloPuntero } from './hooks/useDestelloPuntero'
 export { unirClases } from './utilidades/clases'

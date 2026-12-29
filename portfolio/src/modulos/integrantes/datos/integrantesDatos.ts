@@ -4,6 +4,7 @@ import fotoRamiro from '../../../integrantes/portfolio-ramiro.jpg'
 import fotoSanti from '../../../integrantes/portfolio-santi.png'
 import { proyectoEvita, proyectosLucas, proyectosRamiro, proyectosSantiago } from '../../proyectos'
 import type { Integrante, RedSocial, TipoRedSocial } from '../dominio/tipos'
+import { presentaciones } from './presentaciones'
 
 /** Perfiles públicos de cada integrante: única fuente de sus URLs. */
 const perfiles = {
@@ -36,17 +37,12 @@ const crearRedes = (perfil: Record<TipoRedSocial, string>): RedSocial[] =>
   ordenRedes.map((tipo) => ({ tipo, url: perfil[tipo] }))
 
 /**
- * Fuente de datos estática. Los roles y responsabilidades son los definidos
- * por el equipo; las herramientas siguen siendo provisorias (ver DUDAS.md).
+ * Fuente de datos estática. El nombre, el rol y la descripción están en
+ * presentaciones.ts. Las herramientas siguen siendo provisorias (ver DUDAS.md).
  */
 export const integrantesDatos: Integrante[] = [
   {
-    slug: 'santiago-ayala',
-    nombre: 'Santiago',
-    apellido: 'Ayala',
-    rol: 'Desarrollador backend y analista de seguridad y de negocio',
-    descripcion:
-      'Desarrolla la API de cada proyecto, analiza sus reglas de negocio y releva los riesgos de seguridad según OWASP para aplicar las mitigaciones necesarias.',
+    ...presentaciones.santiago,
     ubicacion: 'Argentina',
     especialidades: ['Desarrollo de APIs', 'Seguridad (OWASP)', 'Reglas de negocio'],
     herramientas: ['Node.js', 'TypeScript', 'SQL'],
@@ -57,12 +53,7 @@ export const integrantesDatos: Integrante[] = [
     proyectos: [proyectoEvita, ...proyectosSantiago],
   },
   {
-    slug: 'maximo-colman',
-    nombre: 'Máximo',
-    apellido: 'Colman',
-    rol: 'Scrum Master y enlace con los interesados',
-    descripcion:
-      'Conduce las entrevistas, releva los requerimientos funcionales y los comunica al equipo y a los interesados, además de acompañar la metodología de trabajo.',
+    ...presentaciones.maximo,
     ubicacion: 'Argentina',
     especialidades: ['Scrum', 'Relevamiento de requerimientos', 'Comunicación con interesados'],
     herramientas: ['Jira', 'Notion', 'Figma'],
@@ -73,12 +64,7 @@ export const integrantesDatos: Integrante[] = [
     proyectos: [proyectoEvita],
   },
   {
-    slug: 'ramiro-roman',
-    nombre: 'Ramiro',
-    apellido: 'Roman',
-    rol: 'DevOps y analista de datos',
-    descripcion:
-      'Arma el entorno de contenedores y la integración continua, y analiza los datos para construir métricas, estadísticas y mapas de impacto.',
+    ...presentaciones.ramiro,
     ubicacion: 'Argentina',
     especialidades: ['Contenedores', 'Integración continua', 'Análisis de datos'],
     herramientas: ['Docker', 'GitHub Actions', 'Python'],
@@ -89,12 +75,7 @@ export const integrantesDatos: Integrante[] = [
     proyectos: [proyectoEvita, ...proyectosRamiro],
   },
   {
-    slug: 'lucas-zigaran',
-    nombre: 'Lucas',
-    apellido: 'Zigaran',
-    rol: 'Desarrollador frontend',
-    descripcion:
-      'Desarrolla interfaces web y móviles: convierte cada idea en pantallas claras, rápidas y accesibles, y cuida la experiencia de quien las usa.',
+    ...presentaciones.lucas,
     ubicacion: 'Argentina',
     especialidades: ['Interfaces web', 'Apps móviles', 'Experiencia de usuario'],
     herramientas: ['React', 'Next.js', 'React Native', 'TypeScript'],

@@ -2,7 +2,8 @@
  * Control de seguridad del build (se ejecuta solo después de `npm run build`).
  *
  * Si algo de esto falla, el build termina con error y NO se publica:
- * - La CSP existe, precede a todo recurso y conserva sus directivas clave.
+ * - En cada página, la CSP existe, precede a todo recurso y conserva sus
+ *   directivas clave.
  * - `_headers` conserva las cabeceras HTTP de seguridad.
  * - El HTML no carga nada de otro dominio ni tiene scripts en línea.
  * - Solo se publican tipos de archivo esperados (sin mapas de código ni .env).
@@ -17,8 +18,8 @@ import { fileURLToPath } from 'node:url'
 const raiz = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const carpetaBuild = resolve(raiz, process.argv[2] ?? 'dist')
 
-const extensionesPermitidas = new Set(['.html', '.js', '.css', '.webp', '.woff2', '.svg', '.txt'])
-const extensionesDeTexto = new Set(['.html', '.js', '.css', '.svg', '.txt'])
+const extensionesPermitidas = new Set(['.html', '.js', '.css', '.webp', '.woff2', '.svg', '.txt', '.xml', '.jpg'])
+const extensionesDeTexto = new Set(['.html', '.js', '.css', '.svg', '.txt', '.xml'])
 
 /** Cabeceras que lee Cloudflare: no tiene extensión y va en la raíz. */
 const archivoCabeceras = '_headers'
@@ -52,18 +53,18 @@ const listarArchivos = (carpeta) =>
     return entrada.isDirectory() ? listarArchivos(ruta) : [ruta]
   })
 
-const revisarPolitica = (html) => {
+const revisarPolitica = (html, nombre) => {
   const etiqueta = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)"/)
-  if (!etiqueta) return ['index.html no tiene la política de seguridad (CSP)']
+  if (!etiqueta) return [`${nombre} no tiene la política de seguridad (CSP)`]
 
   const directivas = etiqueta[1].split(';').map((directiva) => directiva.trim())
   const faltantes = directivasObligatorias
     .filter((directiva) => !directivas.includes(directiva))
-    .map((directiva) => `la CSP perdió la directiva ${directiva}`)
+    .map((directiva) => `la CSP de ${nombre} perdió la directiva ${directiva}`)
 
   const primerRecurso = html.search(/<(?:script|link|style)\b/)
   const llegaTarde = primerRecurso !== -1 && primerRecurso < etiqueta.index
-  return llegaTarde ? [...faltantes, 'la CSP debe ir antes de cualquier script, link o style'] : faltantes
+  return llegaTarde ? [...faltantes, `la CSP de ${nombre} debe ir antes de cualquier script, link o style`] : faltantes
 }
 
 /** Las cabeceras deben estar en la regla `/*`, que alcanza a todo el sitio. */
@@ -81,14 +82,17 @@ const revisarCabeceras = () => {
     .map((cabecera) => `${archivoCabeceras} no tiene la cabecera exacta ${cabecera} (si la cambiaste a propósito, actualiza cabecerasObligatorias)`)
 }
 
-const revisarRecursos = (html) => {
+/** El link canonical solo informa la dirección oficial: el navegador no lo carga. */
+const esCanonico = (etiqueta) => /^<link rel="canonical"/.test(etiqueta)
+
+const revisarRecursos = (html, nombre) => {
   const etiquetas = html.match(/<(?:script|link|img|iframe)\b[^>]*>/g) ?? []
   const externas = etiquetas
-    .filter((etiqueta) => /\b(?:src|href)="(?:[a-z]+:)?\/\//i.test(etiqueta))
-    .map((etiqueta) => `index.html carga un recurso externo: ${etiqueta}`)
+    .filter((etiqueta) => !esCanonico(etiqueta) && /\b(?:src|href)="(?:[a-z]+:)?\/\//i.test(etiqueta))
+    .map((etiqueta) => `${nombre} carga un recurso externo: ${etiqueta}`)
   const enLinea = etiquetas
     .filter((etiqueta) => etiqueta.startsWith('<script') && !/\bsrc=/.test(etiqueta))
-    .map(() => 'index.html tiene un script en línea, que la CSP bloquearía')
+    .map(() => `${nombre} tiene un script en línea, que la CSP bloquearía`)
   return [...externas, ...enLinea]
 }
 
@@ -108,12 +112,18 @@ const revisarArchivo = (ruta) => {
     .map(([tipo]) => `${nombre} contiene una posible ${tipo}`)
 }
 
-const html = readFileSync(join(carpetaBuild, 'index.html'), 'utf8')
+const revisarPagina = (ruta) => {
+  const nombre = relative(carpetaBuild, ruta)
+  const html = readFileSync(ruta, 'utf8')
+  return [...revisarPolitica(html, nombre), ...revisarRecursos(html, nombre)]
+}
+
 const archivos = listarArchivos(carpetaBuild)
+const paginas = archivos.filter((ruta) => extname(ruta) === '.html')
 const errores = [
-  ...revisarPolitica(html),
+  ...(existsSync(join(carpetaBuild, 'index.html')) ? [] : ['falta index.html']),
+  ...paginas.flatMap(revisarPagina),
   ...revisarCabeceras(),
-  ...revisarRecursos(html),
   ...archivos.flatMap(revisarArchivo),
 ]
 

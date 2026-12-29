@@ -1,11 +1,12 @@
 import { useParams } from 'react-router'
-import { unirClases, useTituloDocumento } from '../../../compartido'
+import { unirClases, useMetadatosDocumento } from '../../../compartido'
 import { PaginaNoEncontrada } from '../../errores'
 import { EnlaceTransicion, rutas } from '../../navegacion'
 import { ListaProyectos } from '../../proyectos'
 import { useTemaDePagina } from '../../tema'
 import { NavegacionIntegrantes } from '../componentes/NavegacionIntegrantes/NavegacionIntegrantes'
 import { PerfilIntegrante } from '../componentes/PerfilIntegrante/PerfilIntegrante'
+import { crearPaginaDeIntegrante } from '../dominio/presentacion'
 import { useIntegrante } from '../hooks/useIntegrantes'
 import estilos from './PaginaIntegrante.module.css'
 
@@ -19,7 +20,7 @@ export default function PaginaIntegrante() {
   const integrante = resultado?.integrante
 
   useTemaDePagina(integrante?.idTema ?? 'base')
-  useTituloDocumento(integrante && `${integrante.nombre} ${integrante.apellido}`)
+  useMetadatosDocumento(integrante && crearPaginaDeIntegrante(integrante))
 
   if (!resultado || !integrante) return <PaginaNoEncontrada />
 

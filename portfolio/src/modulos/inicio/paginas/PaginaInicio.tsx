@@ -1,4 +1,5 @@
-import { CintaInfinita, useTituloDocumento } from '../../../compartido'
+import { CintaInfinita, useMetadatosDocumento } from '../../../compartido'
+import { rutas } from '../../navegacion'
 import { useTemaDePagina } from '../../tema'
 import { SeccionContacto } from '../componentes/SeccionContacto/SeccionContacto'
 import { SeccionEquipo } from '../componentes/SeccionEquipo/SeccionEquipo'
@@ -9,7 +10,7 @@ import { palabrasCinta } from '../datos/contenidoInicio'
 /** Página contenedora de inicio: declara su tema y compone las secciones. */
 export default function PaginaInicio() {
   useTemaDePagina('base')
-  useTituloDocumento()
+  useMetadatosDocumento({ ruta: rutas.inicio() })
 
   return (
     <main>
