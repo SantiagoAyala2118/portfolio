@@ -1,0 +1,9 @@
+.simbolo {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.flecha {
+  color: var(--marca-naranja);
+}

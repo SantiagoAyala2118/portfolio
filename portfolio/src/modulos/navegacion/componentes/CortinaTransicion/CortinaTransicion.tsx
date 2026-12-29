@@ -1,6 +1,7 @@
 import { m, type Variants } from 'motion/react'
 import { crearTransicion, curvas, datosEstudio } from '../../../../compartido'
 import { useEstadoCortina } from '../../hooks/useTransicion'
+import { SimboloMarca } from '../SimboloMarca/SimboloMarca'
 import estilos from './CortinaTransicion.module.css'
 
 const cantidadPaneles = 4
@@ -52,6 +53,7 @@ export function CortinaTransicion() {
         />
       ))}
       <m.span className={estilos.marca} variants={variantesMarca} initial="inactiva" animate={fase}>
+        <SimboloMarca unColor className={estilos.simbolo} />
         {datosEstudio.nombre}
       </m.span>
     </div>

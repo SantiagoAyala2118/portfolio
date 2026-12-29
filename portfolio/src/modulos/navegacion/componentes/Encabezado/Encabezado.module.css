@@ -26,6 +26,12 @@
   gap: clamp(1.25rem, 3vw, 2.75rem);
 }
 
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .enlace {
   display: inline-flex;
   align-items: baseline;
@@ -65,9 +71,29 @@
   }
 }
 
-/* Sin menú, el espacio va al nombre y al botón: así la flecha no se corta */
+/* Sin menú, el espacio va al nombre y a las acciones: así el botón no se corta */
 @media (max-width: 520px) {
   .interior {
+    gap: 0.25rem;
+  }
+
+  .acciones {
+    gap: 0;
+  }
+
+  .acciones > a {
+    width: 2rem;
+  }
+
+  .acciones > button {
     gap: 0.5rem;
+    padding-inline: 1rem;
+  }
+}
+
+/* En pantallas muy angostas, el Instagram queda solo en el pie */
+@media (max-width: 350px) {
+  .acciones > a {
+    display: none;
   }
 }

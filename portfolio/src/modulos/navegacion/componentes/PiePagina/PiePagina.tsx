@@ -1,5 +1,6 @@
 import { datosEstudio, LineaAnimada, unirClases } from '../../../../compartido'
 import { useDesplazamiento } from '../../../../nucleo/desplazamiento'
+import { EnlaceInstagram } from '../EnlaceInstagram/EnlaceInstagram'
 import estilos from './PiePagina.module.css'
 
 export function PiePagina() {
@@ -12,6 +13,7 @@ export function PiePagina() {
         <p className="etiqueta-meta">
           © {datosEstudio.anio} — {datosEstudio.nombre}
         </p>
+        <EnlaceInstagram conUsuario />
         <button type="button" className={unirClases('etiqueta-meta', estilos.arriba)} onClick={() => irA(0)}>
           Volver arriba ↑
         </button>

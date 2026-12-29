@@ -196,7 +196,8 @@ No hace falta tocar ningún componente. Su página para buscadores y su lugar en
 
 | Qué | Dónde |
 |-----|-------|
-| Nombre del estudio, dirección del sitio y correo | `compartido/configuracion/datosEstudio.ts` |
+| Nombre del estudio, dirección del sitio, correo e Instagram del equipo | `compartido/configuracion/datosEstudio.ts` |
+| Logo | `modulos/navegacion/componentes/SimboloMarca/SimboloMarca.tsx` y, con los mismos trazos, `public/favicon.svg` |
 | Textos de inicio | `modulos/inicio/datos/contenidoInicio.ts` |
 | Rol y descripción de cada integrante | `modulos/integrantes/datos/presentaciones.ts` |
 
@@ -218,6 +219,7 @@ No hace falta tocar ningún componente. Su página para buscadores y su lugar en
 | `portfolio/wrangler.jsonc` | Qué publica Cloudflare: la carpeta `dist/`, como SPA |
 | `portfolio/public/_headers` | Cabeceras HTTP de seguridad. Cloudflare las lee al publicar |
 | `portfolio/scripts/generarPaginas.ts` | Al compilar, crea el HTML de cada perfil con su título, descripción y vista previa, además de `sitemap.xml` y `robots.txt` |
+| `portfolio/public/favicon.svg` | Ícono de la pestaña, con el símbolo del logo |
 | `portfolio/public/vista-previa.jpg` | Imagen que muestran WhatsApp, LinkedIn y otros al compartir el sitio (1200 × 630) |
 | `portfolio/.nvmrc` | Versión de Node en desarrollo, en el CI y en Cloudflare |
 | `portfolio/scripts/verificarSeguridad.mjs` | Corre después de cada build y lo corta si no es seguro publicarlo |

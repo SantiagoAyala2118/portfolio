@@ -26,6 +26,8 @@
   --paleta-acero: #3d434a;
   --paleta-grafito: #60666d;
   --paleta-plata: #9a9da1;
+  /* Naranja del logo: es de la marca, no del tema de cada perfil */
+  --marca-naranja: #ca784e;
 
   /* Metal: derivado del tema activo para que el brillo herede su matiz */
   --metal-medio: color-mix(in oklab, var(--tema-metal-claro) 55%, var(--tema-metal-oscuro));
