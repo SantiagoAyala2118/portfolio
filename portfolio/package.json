@@ -16,7 +16,7 @@
     "verificar-mayusculas": "node scripts/verificarMayusculas.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource-variable/outfit": "^6.0.0",
     "lenis": "^1.3.32",
     "motion": "^15.0.3",
     "react": "^19.3.1",
